@@ -1,0 +1,35 @@
+{
+  "descriptionHash": "4A14EF91A3090C2FE5DEA8BE95CE5BD67B9980C42859D32F064EE9620464BACA1E0F1FC5F43B3CD7AC762CFBC3C55FC9ACAA06E4652DFB50C179F09B9C8C11FC",
+  "descriptionLocation": "../../spec/openapi.json",
+  "lockFileVersion": "1.0.0",
+  "kiotaVersion": "1.39.0",
+  "clientClassName": "MarketCanopyClient",
+  "typeAccessModifier": "Public",
+  "clientNamespaceName": "github.com/marketcanopy/sdk-go/client",
+  "language": "Go",
+  "usesBackingStore": false,
+  "excludeBackwardCompatible": true,
+  "includeAdditionalData": true,
+  "disableSSLValidation": false,
+  "serializers": [
+    "Microsoft.Kiota.Serialization.Json.JsonSerializationWriterFactory",
+    "Microsoft.Kiota.Serialization.Text.TextSerializationWriterFactory",
+    "Microsoft.Kiota.Serialization.Form.FormSerializationWriterFactory",
+    "Microsoft.Kiota.Serialization.Multipart.MultipartSerializationWriterFactory"
+  ],
+  "deserializers": [
+    "Microsoft.Kiota.Serialization.Json.JsonParseNodeFactory",
+    "Microsoft.Kiota.Serialization.Text.TextParseNodeFactory",
+    "Microsoft.Kiota.Serialization.Form.FormParseNodeFactory"
+  ],
+  "structuredMimeTypes": [
+    "application/json",
+    "text/plain;q=0.9",
+    "application/x-www-form-urlencoded;q=0.2",
+    "multipart/form-data;q=0.1"
+  ],
+  "includePatterns": [],
+  "excludePatterns": [],
+  "disabledValidationRules": [],
+  "allowedExternalOrigins": []
+}
