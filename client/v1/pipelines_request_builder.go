@@ -66,6 +66,7 @@ func NewPipelinesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee2633
 // returns a PipelinesListResponseable when successful
 // returns a ErrorEnvelopeResponse error when the service returns a 401 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 403 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 422 status code
 func (m *PipelinesRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[PipelinesRequestBuilderGetQueryParameters]) (i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.PipelinesListResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -74,6 +75,7 @@ func (m *PipelinesRequestBuilder) Get(ctx context.Context, requestConfiguration 
 	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
 		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"403": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"422": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 	}
 	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreatePipelinesListResponseFromDiscriminatorValue, errorMapping)
 	if err != nil {
@@ -87,6 +89,8 @@ func (m *PipelinesRequestBuilder) Get(ctx context.Context, requestConfiguration 
 
 // Post claims one unit of the plan's `crm.pipelines` quantity atomically. Lead-only in v1.Requires the API key permission `stages.create`.
 // returns a PipelineGetResponseable when successful
+// returns a ErrorEnvelopeResponse error when the service returns a 401 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 403 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 409 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 422 status code
 func (m *PipelinesRequestBuilder) Post(ctx context.Context, body i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreatePipelineDtoable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.PipelineGetResponseable, error) {
@@ -95,6 +99,8 @@ func (m *PipelinesRequestBuilder) Post(ctx context.Context, body i33036dd3eaabb9
 		return nil, err
 	}
 	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"403": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"409": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"422": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 	}

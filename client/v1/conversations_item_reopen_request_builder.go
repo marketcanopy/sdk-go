@@ -36,12 +36,22 @@ func NewConversationsItemReopenRequestBuilder(rawUrl string, requestAdapter i2ae
 
 // Post reopens a closed thread, clearing its closed markers. The inverse of close.Requires the API key permission `conversations.patch`.
 // returns a ConversationResponseable when successful
+// returns a ErrorEnvelopeResponse error when the service returns a 401 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 403 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 404 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 422 status code
 func (m *ConversationsItemReopenRequestBuilder) Post(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ConversationsItemReopenRequestBuilderPostQueryParameters]) (i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.ConversationResponseable, error) {
 	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateConversationResponseFromDiscriminatorValue, nil)
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"403": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"404": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"422": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateConversationResponseFromDiscriminatorValue, errorMapping)
 	if err != nil {
 		return nil, err
 	}

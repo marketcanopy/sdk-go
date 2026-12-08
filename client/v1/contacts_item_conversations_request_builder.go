@@ -32,6 +32,7 @@ func NewContactsItemConversationsRequestBuilder(rawUrl string, requestAdapter i2
 // Get lists every conversation thread belonging to this contact across all channels (email, SMS, chat), newest first. Returns threads, not individual messages.Requires the API key permission `conversations.get`.
 // returns a []ConversationResponseable when successful
 // returns a ErrorEnvelopeResponse error when the service returns a 401 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 403 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 404 status code
 func (m *ContactsItemConversationsRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) ([]i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.ConversationResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
@@ -40,6 +41,7 @@ func (m *ContactsItemConversationsRequestBuilder) Get(ctx context.Context, reque
 	}
 	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
 		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"403": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"404": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 	}
 	res, err := m.BaseRequestBuilder.RequestAdapter.SendCollection(ctx, requestInfo, i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateConversationResponseFromDiscriminatorValue, errorMapping)

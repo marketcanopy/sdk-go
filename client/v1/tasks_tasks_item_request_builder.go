@@ -30,12 +30,20 @@ func NewTasksTasksItemRequestBuilder(rawUrl string, requestAdapter i2ae4187f7dae
 }
 
 // Delete deletes the task.Requires the API key permission `tasks.delete`.
+// returns a ErrorEnvelopeResponse error when the service returns a 401 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 403 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 404 status code
 func (m *TasksTasksItemRequestBuilder) Delete(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) error {
 	requestInfo, err := m.ToDeleteRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return err
 	}
-	err = m.BaseRequestBuilder.RequestAdapter.SendNoContent(ctx, requestInfo, nil)
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"403": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"404": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+	}
+	err = m.BaseRequestBuilder.RequestAdapter.SendNoContent(ctx, requestInfo, errorMapping)
 	if err != nil {
 		return err
 	}
@@ -73,6 +81,7 @@ func (m *TasksTasksItemRequestBuilder) Get(ctx context.Context, requestConfigura
 // returns a ErrorEnvelopeResponse error when the service returns a 401 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 403 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 404 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 422 status code
 func (m *TasksTasksItemRequestBuilder) Patch(ctx context.Context, body i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.UpdateTaskDtoable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.TaskGetResponseable, error) {
 	requestInfo, err := m.ToPatchRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
@@ -83,6 +92,7 @@ func (m *TasksTasksItemRequestBuilder) Patch(ctx context.Context, body i33036dd3
 		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"403": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"404": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"422": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 	}
 	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateTaskGetResponseFromDiscriminatorValue, errorMapping)
 	if err != nil {
@@ -111,6 +121,7 @@ func (m *TasksTasksItemRequestBuilder) Stage() *TasksItemStageRequestBuilder {
 func (m *TasksTasksItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DELETE, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ConfigureRequestInformation(requestInfo, requestConfiguration)
+	requestInfo.Headers.TryAdd("Accept", "application/json")
 	return requestInfo, nil
 }
 

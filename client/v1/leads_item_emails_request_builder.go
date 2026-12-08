@@ -65,6 +65,7 @@ func NewLeadsItemEmailsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7da
 // returns a ErrorEnvelopeResponse error when the service returns a 401 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 403 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 404 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 422 status code
 func (m *LeadsItemEmailsRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[LeadsItemEmailsRequestBuilderGetQueryParameters]) (i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.EmailLogsListResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -75,6 +76,7 @@ func (m *LeadsItemEmailsRequestBuilder) Get(ctx context.Context, requestConfigur
 		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"403": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"404": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"422": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 	}
 	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateEmailLogsListResponseFromDiscriminatorValue, errorMapping)
 	if err != nil {

@@ -10,6 +10,8 @@ import (
 type SiteBrandSocialResponse struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// BBB business profile; when set, checkout shows the BBB Accredited Business seal linking to it
+	bbb *string
 	// The facebook property
 	facebook *string
 	// The instagram property
@@ -39,6 +41,12 @@ func (m *SiteBrandSocialResponse) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetBbb gets the bbb property value. BBB business profile; when set, checkout shows the BBB Accredited Business seal linking to it
+// returns a *string when successful
+func (m *SiteBrandSocialResponse) GetBbb() *string {
+	return m.bbb
+}
+
 // GetFacebook gets the facebook property value. The facebook property
 // returns a *string when successful
 func (m *SiteBrandSocialResponse) GetFacebook() *string {
@@ -49,6 +57,16 @@ func (m *SiteBrandSocialResponse) GetFacebook() *string {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *SiteBrandSocialResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["bbb"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetBbb(val)
+		}
+		return nil
+	}
 	res["facebook"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -113,6 +131,12 @@ func (m *SiteBrandSocialResponse) GetTwitter() *string {
 // Serialize serializes information the current object
 func (m *SiteBrandSocialResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteStringValue("bbb", m.GetBbb())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("facebook", m.GetFacebook())
 		if err != nil {
 			return err
@@ -150,6 +174,11 @@ func (m *SiteBrandSocialResponse) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetBbb sets the bbb property value. BBB business profile; when set, checkout shows the BBB Accredited Business seal linking to it
+func (m *SiteBrandSocialResponse) SetBbb(value *string) {
+	m.bbb = value
+}
+
 // SetFacebook sets the facebook property value. The facebook property
 func (m *SiteBrandSocialResponse) SetFacebook(value *string) {
 	m.facebook = value
@@ -173,10 +202,12 @@ func (m *SiteBrandSocialResponse) SetTwitter(value *string) {
 type SiteBrandSocialResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetBbb() *string
 	GetFacebook() *string
 	GetInstagram() *string
 	GetLinkedin() *string
 	GetTwitter() *string
+	SetBbb(value *string)
 	SetFacebook(value *string)
 	SetInstagram(value *string)
 	SetLinkedin(value *string)

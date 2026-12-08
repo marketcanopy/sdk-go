@@ -31,14 +31,20 @@ func NewTasksItemStageRequestBuilder(rawUrl string, requestAdapter i2ae4187f7dae
 
 // Patch moves the task to a different Kanban column and derives its status from the target stage category (open, active, closed). Use this rather than the generic update route so the status stays consistent with the board.Requires the API key permission `tasks.patch`.
 // returns a TaskGetResponseable when successful
+// returns a ErrorEnvelopeResponse error when the service returns a 401 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 403 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 404 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 422 status code
 func (m *TasksItemStageRequestBuilder) Patch(ctx context.Context, body i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.MoveTaskStageDtoable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.TaskGetResponseable, error) {
 	requestInfo, err := m.ToPatchRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
 	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"403": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"404": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"422": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 	}
 	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateTaskGetResponseFromDiscriminatorValue, errorMapping)
 	if err != nil {

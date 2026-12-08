@@ -32,7 +32,9 @@ func NewContactsItemMergeRequestBuilder(rawUrl string, requestAdapter i2ae4187f7
 // Post one-way merge (ADR-0089): `:id` is the surviving base contact and `mergeeId` is tombstoned into it. Base fields win, blanks fill from the mergee, and identities + conversations move to the base. Optional `overwrite` fields are re-patched onto the base afterwards.
 // returns a ContactResponseable when successful
 // returns a ErrorEnvelopeResponse error when the service returns a 400 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 401 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 404 status code
+// returns a ErrorEnvelopeResponse error when the service returns a 422 status code
 func (m *ContactsItemMergeRequestBuilder) Post(ctx context.Context, body i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.MergeContactable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.ContactResponseable, error) {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
@@ -40,7 +42,9 @@ func (m *ContactsItemMergeRequestBuilder) Post(ctx context.Context, body i33036d
 	}
 	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
 		"400": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"401": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 		"404": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
+		"422": i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateErrorEnvelopeResponseFromDiscriminatorValue,
 	}
 	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.CreateContactResponseFromDiscriminatorValue, errorMapping)
 	if err != nil {

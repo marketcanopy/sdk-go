@@ -24,7 +24,7 @@ type EmailLogListItem struct {
 	// The messageId property
 	messageId *string
 	// The provider property
-	provider *string
+	provider EmailLogListItem_providerable
 	// The recipientEmail property
 	recipientEmail *string
 	// The sentAt property
@@ -143,12 +143,12 @@ func (m *EmailLogListItem) GetFieldDeserializers() map[string]func(i878a80d2330e
 		return nil
 	}
 	res["provider"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
+		val, err := n.GetObjectValue(CreateEmailLogListItem_providerFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetProvider(val)
+			m.SetProvider(val.(EmailLogListItem_providerable))
 		}
 		return nil
 	}
@@ -208,8 +208,8 @@ func (m *EmailLogListItem) GetMessageId() *string {
 }
 
 // GetProvider gets the provider property value. The provider property
-// returns a *string when successful
-func (m *EmailLogListItem) GetProvider() *string {
+// returns a EmailLogListItem_providerable when successful
+func (m *EmailLogListItem) GetProvider() EmailLogListItem_providerable {
 	return m.provider
 }
 
@@ -276,7 +276,7 @@ func (m *EmailLogListItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 		}
 	}
 	{
-		err := writer.WriteStringValue("provider", m.GetProvider())
+		err := writer.WriteObjectValue("provider", m.GetProvider())
 		if err != nil {
 			return err
 		}
@@ -351,7 +351,7 @@ func (m *EmailLogListItem) SetMessageId(value *string) {
 }
 
 // SetProvider sets the provider property value. The provider property
-func (m *EmailLogListItem) SetProvider(value *string) {
+func (m *EmailLogListItem) SetProvider(value EmailLogListItem_providerable) {
 	m.provider = value
 }
 
@@ -384,7 +384,7 @@ type EmailLogListItemable interface {
 	GetDeliveredAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetId() *string
 	GetMessageId() *string
-	GetProvider() *string
+	GetProvider() EmailLogListItem_providerable
 	GetRecipientEmail() *string
 	GetSentAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetStatus() *EmailLogListItem_status
@@ -395,7 +395,7 @@ type EmailLogListItemable interface {
 	SetDeliveredAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetId(value *string)
 	SetMessageId(value *string)
-	SetProvider(value *string)
+	SetProvider(value EmailLogListItem_providerable)
 	SetRecipientEmail(value *string)
 	SetSentAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetStatus(value *EmailLogListItem_status)

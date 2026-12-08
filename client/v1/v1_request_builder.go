@@ -18,10 +18,40 @@ func (m *V1RequestBuilder) Activities() *ActivitiesRequestBuilder {
 	return NewActivitiesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Applications the applications property
+// returns a *ApplicationsRequestBuilder when successful
+func (m *V1RequestBuilder) Applications() *ApplicationsRequestBuilder {
+	return NewApplicationsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Audit the audit property
+// returns a *AuditRequestBuilder when successful
+func (m *V1RequestBuilder) Audit() *AuditRequestBuilder {
+	return NewAuditRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// AutomationRules the automationRules property
+// returns a *AutomationRulesRequestBuilder when successful
+func (m *V1RequestBuilder) AutomationRules() *AutomationRulesRequestBuilder {
+	return NewAutomationRulesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Blogs the blogs property
 // returns a *BlogsRequestBuilder when successful
 func (m *V1RequestBuilder) Blogs() *BlogsRequestBuilder {
 	return NewBlogsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// CannedMessages the cannedMessages property
+// returns a *CannedMessagesRequestBuilder when successful
+func (m *V1RequestBuilder) CannedMessages() *CannedMessagesRequestBuilder {
+	return NewCannedMessagesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Cdrs the cdrs property
+// returns a *CdrsRequestBuilder when successful
+func (m *V1RequestBuilder) Cdrs() *CdrsRequestBuilder {
+	return NewCdrsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // NewV1RequestBuilderInternal instantiates a new V1RequestBuilder and sets the default values.
@@ -51,10 +81,76 @@ func (m *V1RequestBuilder) Conversations() *ConversationsRequestBuilder {
 	return NewConversationsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// EmailTemplates the emailTemplates property
+// returns a *EmailTemplatesRequestBuilder when successful
+func (m *V1RequestBuilder) EmailTemplates() *EmailTemplatesRequestBuilder {
+	return NewEmailTemplatesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// ErrorCodes the errorCodes property
+// returns a *ErrorCodesRequestBuilder when successful
+func (m *V1RequestBuilder) ErrorCodes() *ErrorCodesRequestBuilder {
+	return NewErrorCodesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Fields the fields property
+// returns a *FieldsRequestBuilder when successful
+func (m *V1RequestBuilder) Fields() *FieldsRequestBuilder {
+	return NewFieldsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// FieldSets the fieldSets property
+// returns a *FieldSetsRequestBuilder when successful
+func (m *V1RequestBuilder) FieldSets() *FieldSetsRequestBuilder {
+	return NewFieldSetsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Files the files property
+// returns a *FilesRequestBuilder when successful
+func (m *V1RequestBuilder) Files() *FilesRequestBuilder {
+	return NewFilesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Firewall the firewall property
+// returns a *FirewallRequestBuilder when successful
+func (m *V1RequestBuilder) Firewall() *FirewallRequestBuilder {
+	return NewFirewallRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Forms the forms property
 // returns a *FormsRequestBuilder when successful
 func (m *V1RequestBuilder) Forms() *FormsRequestBuilder {
 	return NewFormsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Invoices the invoices property
+// returns a *InvoicesRequestBuilder when successful
+func (m *V1RequestBuilder) Invoices() *InvoicesRequestBuilder {
+	return NewInvoicesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Knowledge the knowledge property
+// returns a *KnowledgeRequestBuilder when successful
+func (m *V1RequestBuilder) Knowledge() *KnowledgeRequestBuilder {
+	return NewKnowledgeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// KnowledgeCorpora the knowledgeCorpora property
+// returns a *KnowledgeCorporaRequestBuilder when successful
+func (m *V1RequestBuilder) KnowledgeCorpora() *KnowledgeCorporaRequestBuilder {
+	return NewKnowledgeCorporaRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// KnowledgeDocuments the knowledgeDocuments property
+// returns a *KnowledgeDocumentsRequestBuilder when successful
+func (m *V1RequestBuilder) KnowledgeDocuments() *KnowledgeDocumentsRequestBuilder {
+	return NewKnowledgeDocumentsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// LeadImports the leadImports property
+// returns a *LeadImportsRequestBuilder when successful
+func (m *V1RequestBuilder) LeadImports() *LeadImportsRequestBuilder {
+	return NewLeadImportsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Leads the leads property
@@ -63,10 +159,58 @@ func (m *V1RequestBuilder) Leads() *LeadsRequestBuilder {
 	return NewLeadsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Metering the metering property
+// returns a *MeteringRequestBuilder when successful
+func (m *V1RequestBuilder) Metering() *MeteringRequestBuilder {
+	return NewMeteringRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// OneZerodlc the OneZerodlc property
+// returns a *OneZerodlcRequestBuilder when successful
+func (m *V1RequestBuilder) OneZerodlc() *OneZerodlcRequestBuilder {
+	return NewOneZerodlcRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Organizations the organizations property
+// returns a *OrganizationsRequestBuilder when successful
+func (m *V1RequestBuilder) Organizations() *OrganizationsRequestBuilder {
+	return NewOrganizationsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// PhoneNumbers the phoneNumbers property
+// returns a *PhoneNumbersRequestBuilder when successful
+func (m *V1RequestBuilder) PhoneNumbers() *PhoneNumbersRequestBuilder {
+	return NewPhoneNumbersRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Pipelines the pipelines property
 // returns a *PipelinesRequestBuilder when successful
 func (m *V1RequestBuilder) Pipelines() *PipelinesRequestBuilder {
 	return NewPipelinesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Policies the policies property
+// returns a *PoliciesRequestBuilder when successful
+func (m *V1RequestBuilder) Policies() *PoliciesRequestBuilder {
+	return NewPoliciesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Reports the reports property
+// returns a *ReportsRequestBuilder when successful
+func (m *V1RequestBuilder) Reports() *ReportsRequestBuilder {
+	return NewReportsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Scheduling the scheduling property
+// returns a *SchedulingRequestBuilder when successful
+func (m *V1RequestBuilder) Scheduling() *SchedulingRequestBuilder {
+	return NewSchedulingRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Sms the sms property
+// returns a *SmsRequestBuilder when successful
+func (m *V1RequestBuilder) Sms() *SmsRequestBuilder {
+	return NewSmsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Stages the stages property
@@ -87,8 +231,44 @@ func (m *V1RequestBuilder) Tasks() *TasksRequestBuilder {
 	return NewTasksRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// TeamChat the teamChat property
+// returns a *TeamChatRequestBuilder when successful
+func (m *V1RequestBuilder) TeamChat() *TeamChatRequestBuilder {
+	return NewTeamChatRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Teams the teams property
+// returns a *TeamsRequestBuilder when successful
+func (m *V1RequestBuilder) Teams() *TeamsRequestBuilder {
+	return NewTeamsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Users the users property
+// returns a *UsersRequestBuilder when successful
+func (m *V1RequestBuilder) Users() *UsersRequestBuilder {
+	return NewUsersRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Voip the voip property
+// returns a *VoipRequestBuilder when successful
+func (m *V1RequestBuilder) Voip() *VoipRequestBuilder {
+	return NewVoipRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Webhooks the webhooks property
 // returns a *WebhooksRequestBuilder when successful
 func (m *V1RequestBuilder) Webhooks() *WebhooksRequestBuilder {
 	return NewWebhooksRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// WorkflowRuns the workflowRuns property
+// returns a *WorkflowRunsRequestBuilder when successful
+func (m *V1RequestBuilder) WorkflowRuns() *WorkflowRunsRequestBuilder {
+	return NewWorkflowRunsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Workflows the workflows property
+// returns a *WorkflowsRequestBuilder when successful
+func (m *V1RequestBuilder) Workflows() *WorkflowsRequestBuilder {
+	return NewWorkflowsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
