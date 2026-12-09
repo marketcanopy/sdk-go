@@ -207,6 +207,12 @@ func (m *V1RequestBuilder) Scheduling() *SchedulingRequestBuilder {
 	return NewSchedulingRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// SlaPolicies the slaPolicies property
+// returns a *SlaPoliciesRequestBuilder when successful
+func (m *V1RequestBuilder) SlaPolicies() *SlaPoliciesRequestBuilder {
+	return NewSlaPoliciesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Sms the sms property
 // returns a *SmsRequestBuilder when successful
 func (m *V1RequestBuilder) Sms() *SmsRequestBuilder {

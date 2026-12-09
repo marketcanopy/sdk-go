@@ -30,6 +30,10 @@ type PoliciesRequestBuilderGetQueryParameters struct {
 	ExpirationDateFrom *string "uriparametername:\"expirationDateFrom\""
 	// Filter by policy expirationDate (inclusive upper bound, ISO date)
 	ExpirationDateTo *string "uriparametername:\"expirationDateTo\""
+	// Saved view ID (refType `policy`) to apply. ANDed with the other filters.
+	FilterId *string "uriparametername:\"filterId\""
+	// 'due': a follow-up date at or before now. 'snoozed': a follow-up date after now.
+	FollowUp *i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.RenewalFollowUpFilter "uriparametername:\"followUp\""
 	// Items per page
 	Limit *float64 "uriparametername:\"limit\""
 	// Page number (1-indexed)
@@ -38,6 +42,12 @@ type PoliciesRequestBuilderGetQueryParameters struct {
 	// Repeatable relations to populate. Example: ?populate=quoteId&populate=applicationId. When quoteId is included, the service also populates nested carrierAppointmentId and its carrierId (no extra populate tokens).
 	Populate []i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.PoliciesPopulateParam "uriparametername:\"populate\""
 	QuoteId  *string                                                                                   "uriparametername:\"quoteId\""
+	// Renewal owner: 'me' (the caller), 'unassigned', or a user id.
+	RenewalOwnerId *string "uriparametername:\"renewalOwnerId\""
+	// Repeatable renewal work stages. A policy whose renewal work was never set is not_started.
+	RenewalStage []i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.PolicyRenewalWorkStage "uriparametername:\"renewalStage\""
+	// Only policies whose expirationDate is between now and this many days from now.
+	RenewingWithinDays *float64 "uriparametername:\"renewingWithinDays\""
 	// Search query
 	Search *string "uriparametername:\"search\""
 	// Sort field
@@ -63,7 +73,7 @@ func (m *PoliciesRequestBuilder) ById(id string) *PoliciesPoliciesItemRequestBui
 // NewPoliciesRequestBuilderInternal instantiates a new PoliciesRequestBuilder and sets the default values.
 func NewPoliciesRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *PoliciesRequestBuilder {
 	m := &PoliciesRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/policies{?applicationId*,contactId*,customerOrganizationId*,dateFrom*,dateTo*,expirationDateFrom*,expirationDateTo*,limit*,page*,policyNumber*,populate*,quoteId*,search*,sortBy*,sortOrder*,status*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/policies{?applicationId*,contactId*,customerOrganizationId*,dateFrom*,dateTo*,expirationDateFrom*,expirationDateTo*,filterId*,followUp*,limit*,page*,policyNumber*,populate*,quoteId*,renewalOwnerId*,renewalStage*,renewingWithinDays*,search*,sortBy*,sortOrder*,status*}", pathParameters),
 	}
 	return m
 }

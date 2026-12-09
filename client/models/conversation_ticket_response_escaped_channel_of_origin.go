@@ -9,10 +9,11 @@ const (
 	SMS_CONVERSATIONTICKETRESPONSE_CHANNELOFORIGIN ConversationTicketResponse_channelOfOrigin = iota
 	LIVECHAT_CONVERSATIONTICKETRESPONSE_CHANNELOFORIGIN
 	EMAIL_CONVERSATIONTICKETRESPONSE_CHANNELOFORIGIN
+	MESSAGING_CONVERSATIONTICKETRESPONSE_CHANNELOFORIGIN
 )
 
 func (i ConversationTicketResponse_channelOfOrigin) String() string {
-	return []string{"sms", "livechat", "email"}[i]
+	return []string{"sms", "livechat", "email", "messaging"}[i]
 }
 
 func ParseConversationTicketResponse_channelOfOrigin(v string) (any, error) {
@@ -24,6 +25,8 @@ func ParseConversationTicketResponse_channelOfOrigin(v string) (any, error) {
 		result = LIVECHAT_CONVERSATIONTICKETRESPONSE_CHANNELOFORIGIN
 	case "email":
 		result = EMAIL_CONVERSATIONTICKETRESPONSE_CHANNELOFORIGIN
+	case "messaging":
+		result = MESSAGING_CONVERSATIONTICKETRESPONSE_CHANNELOFORIGIN
 	default:
 		return nil, nil
 	}

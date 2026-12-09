@@ -63,6 +63,8 @@ type ConversationResponse struct {
 	lastReadAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Total messages on the thread (all purposes and directions)
 	messageCount *float64
+	// Messaging channel of a messaging thread (ADR 0682)
+	messagingChannelId *string
 	// The organizationId property
 	organizationId *string
 	// The orgPhoneE164 property
@@ -77,6 +79,8 @@ type ConversationResponse struct {
 	refId *string
 	// The refType property
 	refType *ConversationResponse_refType
+	// The satisfaction property
+	satisfaction ConversationSatisfactionable
 	// The status property
 	status *string
 	// The subject property
@@ -476,6 +480,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["messagingChannelId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMessagingChannelId(val)
+		}
+		return nil
+	}
 	res["organizationId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -543,6 +557,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetRefType(val.(*ConversationResponse_refType))
+		}
+		return nil
+	}
+	res["satisfaction"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateConversationSatisfactionFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSatisfaction(val.(ConversationSatisfactionable))
 		}
 		return nil
 	}
@@ -699,6 +723,12 @@ func (m *ConversationResponse) GetMessageCount() *float64 {
 	return m.messageCount
 }
 
+// GetMessagingChannelId gets the messagingChannelId property value. Messaging channel of a messaging thread (ADR 0682)
+// returns a *string when successful
+func (m *ConversationResponse) GetMessagingChannelId() *string {
+	return m.messagingChannelId
+}
+
 // GetOrganizationId gets the organizationId property value. The organizationId property
 // returns a *string when successful
 func (m *ConversationResponse) GetOrganizationId() *string {
@@ -739,6 +769,12 @@ func (m *ConversationResponse) GetRefId() *string {
 // returns a *ConversationResponse_refType when successful
 func (m *ConversationResponse) GetRefType() *ConversationResponse_refType {
 	return m.refType
+}
+
+// GetSatisfaction gets the satisfaction property value. The satisfaction property
+// returns a ConversationSatisfactionable when successful
+func (m *ConversationResponse) GetSatisfaction() ConversationSatisfactionable {
+	return m.satisfaction
 }
 
 // GetStatus gets the status property value. The status property
@@ -955,6 +991,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 		}
 	}
 	{
+		err := writer.WriteStringValue("messagingChannelId", m.GetMessagingChannelId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("organizationId", m.GetOrganizationId())
 		if err != nil {
 			return err
@@ -994,6 +1036,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	if m.GetRefType() != nil {
 		cast := (*m.GetRefType()).String()
 		err := writer.WriteStringValue("refType", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("satisfaction", m.GetSatisfaction())
 		if err != nil {
 			return err
 		}
@@ -1197,6 +1245,11 @@ func (m *ConversationResponse) SetMessageCount(value *float64) {
 	m.messageCount = value
 }
 
+// SetMessagingChannelId sets the messagingChannelId property value. Messaging channel of a messaging thread (ADR 0682)
+func (m *ConversationResponse) SetMessagingChannelId(value *string) {
+	m.messagingChannelId = value
+}
+
 // SetOrganizationId sets the organizationId property value. The organizationId property
 func (m *ConversationResponse) SetOrganizationId(value *string) {
 	m.organizationId = value
@@ -1230,6 +1283,11 @@ func (m *ConversationResponse) SetRefId(value *string) {
 // SetRefType sets the refType property value. The refType property
 func (m *ConversationResponse) SetRefType(value *ConversationResponse_refType) {
 	m.refType = value
+}
+
+// SetSatisfaction sets the satisfaction property value. The satisfaction property
+func (m *ConversationResponse) SetSatisfaction(value ConversationSatisfactionable) {
+	m.satisfaction = value
 }
 
 // SetStatus sets the status property value. The status property
@@ -1306,6 +1364,7 @@ type ConversationResponseable interface {
 	GetLastMessagePreview() *string
 	GetLastReadAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetMessageCount() *float64
+	GetMessagingChannelId() *string
 	GetOrganizationId() *string
 	GetOrgPhoneE164() *string
 	GetPinned() *bool
@@ -1313,6 +1372,7 @@ type ConversationResponseable interface {
 	GetPriority() *ConversationResponse_priority
 	GetRefId() *string
 	GetRefType() *ConversationResponse_refType
+	GetSatisfaction() ConversationSatisfactionable
 	GetStatus() *string
 	GetSubject() *string
 	GetSummaryTitle() *string
@@ -1348,6 +1408,7 @@ type ConversationResponseable interface {
 	SetLastMessagePreview(value *string)
 	SetLastReadAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetMessageCount(value *float64)
+	SetMessagingChannelId(value *string)
 	SetOrganizationId(value *string)
 	SetOrgPhoneE164(value *string)
 	SetPinned(value *bool)
@@ -1355,6 +1416,7 @@ type ConversationResponseable interface {
 	SetPriority(value *ConversationResponse_priority)
 	SetRefId(value *string)
 	SetRefType(value *ConversationResponse_refType)
+	SetSatisfaction(value ConversationSatisfactionable)
 	SetStatus(value *string)
 	SetSubject(value *string)
 	SetSummaryTitle(value *string)

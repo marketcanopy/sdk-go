@@ -41,6 +41,8 @@ type CdrVoipMeta struct {
 	correlationRole *CdrVoipMeta_correlationRole
 	// Set once a metered call has been debited from the prepaid balance (KAN-409). Idempotency guard so a duplicate finalize never double-debits.
 	costSettled *bool
+	// The caller's answer to the queue's keypad survey after the agent hung up, 1 to 5 (ADR 0676 decision 4). Absent when no survey was answered.
+	csat *float64
 	// Resolved routing destination type (VoipDestination.type)
 	destinationType *string
 	// Dialed User id (ObjectId as string) when the caller dialed a user directly rather than via an extension or a DID. Distinct from `userRef`, which is the user who PLACED the call — on a user-to-user call both are set and they are different people. Lets the initial-verb resolver re-derive `{ type: "user", ref }` at call start, so a direct dial rings and falls back to voicemail exactly like dialing that user's extension.
@@ -210,6 +212,12 @@ func (m *CdrVoipMeta) GetCorrelationRole() *CdrVoipMeta_correlationRole {
 // returns a *bool when successful
 func (m *CdrVoipMeta) GetCostSettled() *bool {
 	return m.costSettled
+}
+
+// GetCsat gets the csat property value. The caller's answer to the queue's keypad survey after the agent hung up, 1 to 5 (ADR 0676 decision 4). Absent when no survey was answered.
+// returns a *float64 when successful
+func (m *CdrVoipMeta) GetCsat() *float64 {
+	return m.csat
 }
 
 // GetDestinationType gets the destinationType property value. Resolved routing destination type (VoipDestination.type)
@@ -393,6 +401,16 @@ func (m *CdrVoipMeta) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		if val != nil {
 			m.SetCostSettled(val)
+		}
+		return nil
+	}
+	res["csat"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCsat(val)
 		}
 		return nil
 	}
@@ -951,6 +969,12 @@ func (m *CdrVoipMeta) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 		}
 	}
 	{
+		err := writer.WriteFloat64Value("csat", m.GetCsat())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("destinationType", m.GetDestinationType())
 		if err != nil {
 			return err
@@ -1219,6 +1243,11 @@ func (m *CdrVoipMeta) SetCostSettled(value *bool) {
 	m.costSettled = value
 }
 
+// SetCsat sets the csat property value. The caller's answer to the queue's keypad survey after the agent hung up, 1 to 5 (ADR 0676 decision 4). Absent when no survey was answered.
+func (m *CdrVoipMeta) SetCsat(value *float64) {
+	m.csat = value
+}
+
 // SetDestinationType sets the destinationType property value. Resolved routing destination type (VoipDestination.type)
 func (m *CdrVoipMeta) SetDestinationType(value *string) {
 	m.destinationType = value
@@ -1387,6 +1416,7 @@ type CdrVoipMetaable interface {
 	GetCnam() CdrCnamMetaable
 	GetCorrelationRole() *CdrVoipMeta_correlationRole
 	GetCostSettled() *bool
+	GetCsat() *float64
 	GetDestinationType() *string
 	GetDestinationUserRef() *string
 	GetEmergencyCall() *bool
@@ -1432,6 +1462,7 @@ type CdrVoipMetaable interface {
 	SetCnam(value CdrCnamMetaable)
 	SetCorrelationRole(value *CdrVoipMeta_correlationRole)
 	SetCostSettled(value *bool)
+	SetCsat(value *float64)
 	SetDestinationType(value *string)
 	SetDestinationUserRef(value *string)
 	SetEmergencyCall(value *bool)

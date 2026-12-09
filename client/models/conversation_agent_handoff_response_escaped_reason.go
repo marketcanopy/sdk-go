@@ -12,10 +12,11 @@ const (
 	OPTED_OUT_CONVERSATIONAGENTHANDOFFRESPONSE_REASON
 	SENDER_UNREGISTERED_CONVERSATIONAGENTHANDOFFRESPONSE_REASON
 	APPROVAL_EXPIRED_CONVERSATIONAGENTHANDOFFRESPONSE_REASON
+	SEND_FAILED_CONVERSATIONAGENTHANDOFFRESPONSE_REASON
 )
 
 func (i ConversationAgentHandoffResponse_reason) String() string {
-	return []string{"staff_replied", "wants_person", "opt_out", "opted_out", "sender_unregistered", "approval_expired"}[i]
+	return []string{"staff_replied", "wants_person", "opt_out", "opted_out", "sender_unregistered", "approval_expired", "send_failed"}[i]
 }
 
 func ParseConversationAgentHandoffResponse_reason(v string) (any, error) {
@@ -33,6 +34,8 @@ func ParseConversationAgentHandoffResponse_reason(v string) (any, error) {
 		result = SENDER_UNREGISTERED_CONVERSATIONAGENTHANDOFFRESPONSE_REASON
 	case "approval_expired":
 		result = APPROVAL_EXPIRED_CONVERSATIONAGENTHANDOFFRESPONSE_REASON
+	case "send_failed":
+		result = SEND_FAILED_CONVERSATIONAGENTHANDOFFRESPONSE_REASON
 	default:
 		return nil, nil
 	}

@@ -27,6 +27,8 @@ type ProductTemplate struct {
 	description *string
 	// Per-product document settings: how bound policy documents are emailed to the customer (attach vs. mail + download link), product-specific instructions, and which document types are visible in the customer portal. May be overridden per Product.
 	documentSettings DocumentSettingsable
+	// Product-specific text for customer emails (renewal reminders, carrier non-renewal) for products built from this template; each section may be overridden per Product.
+	emailContent ProductEmailContentable
 	// Single FieldSet reference (stages handled via FieldSetItem.requiredAtStageId)
 	fieldSetId *string
 	// Default FulfillmentProfile for products built from this template. Surfaces selectable shipping/fulfillment options at checkout. May be overridden per Product via `Product.fulfillmentProfileId`.
@@ -126,6 +128,12 @@ func (m *ProductTemplate) GetDocumentSettings() DocumentSettingsable {
 	return m.documentSettings
 }
 
+// GetEmailContent gets the emailContent property value. Product-specific text for customer emails (renewal reminders, carrier non-renewal) for products built from this template; each section may be overridden per Product.
+// returns a ProductEmailContentable when successful
+func (m *ProductTemplate) GetEmailContent() ProductEmailContentable {
+	return m.emailContent
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *ProductTemplate) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -207,6 +215,16 @@ func (m *ProductTemplate) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		if val != nil {
 			m.SetDocumentSettings(val.(DocumentSettingsable))
+		}
+		return nil
+	}
+	res["emailContent"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateProductEmailContentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEmailContent(val.(ProductEmailContentable))
 		}
 		return nil
 	}
@@ -494,6 +512,12 @@ func (m *ProductTemplate) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 		}
 	}
 	{
+		err := writer.WriteObjectValue("emailContent", m.GetEmailContent())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("fieldSetId", m.GetFieldSetId())
 		if err != nil {
 			return err
@@ -632,6 +656,11 @@ func (m *ProductTemplate) SetDocumentSettings(value DocumentSettingsable) {
 	m.documentSettings = value
 }
 
+// SetEmailContent sets the emailContent property value. Product-specific text for customer emails (renewal reminders, carrier non-renewal) for products built from this template; each section may be overridden per Product.
+func (m *ProductTemplate) SetEmailContent(value ProductEmailContentable) {
+	m.emailContent = value
+}
+
 // SetFieldSetId sets the fieldSetId property value. Single FieldSet reference (stages handled via FieldSetItem.requiredAtStageId)
 func (m *ProductTemplate) SetFieldSetId(value *string) {
 	m.fieldSetId = value
@@ -713,6 +742,7 @@ type ProductTemplateable interface {
 	GetCreatedBy() *string
 	GetDescription() *string
 	GetDocumentSettings() DocumentSettingsable
+	GetEmailContent() ProductEmailContentable
 	GetFieldSetId() *string
 	GetFulfillmentProfileId() *string
 	GetId() *string
@@ -735,6 +765,7 @@ type ProductTemplateable interface {
 	SetCreatedBy(value *string)
 	SetDescription(value *string)
 	SetDocumentSettings(value DocumentSettingsable)
+	SetEmailContent(value ProductEmailContentable)
 	SetFieldSetId(value *string)
 	SetFulfillmentProfileId(value *string)
 	SetId(value *string)

@@ -39,6 +39,8 @@ type InsuranceProduct struct {
 	displaySettings DisplaySettingsable
 	// Optional override of the ProductTemplate document settings (email delivery + customer-portal visibility + product-specific instructions).
 	documentSettings DocumentSettingsable
+	// Optional override of the ProductTemplate email content; each empty section inherits from the template.
+	emailContent ProductEmailContentable
 	// Populated FieldSet (only when requested via ?populate=fieldSetId). Uses the same shape as public forms fieldSet.
 	fieldSet InsuranceProduct_fieldSetable
 	// Optional FieldSet ID override. If set, this value is used instead of ProductTemplate.fieldSetId when resolving a derived field set.
@@ -212,6 +214,12 @@ func (m *InsuranceProduct) GetDocumentSettings() DocumentSettingsable {
 	return m.documentSettings
 }
 
+// GetEmailContent gets the emailContent property value. Optional override of the ProductTemplate email content; each empty section inherits from the template.
+// returns a ProductEmailContentable when successful
+func (m *InsuranceProduct) GetEmailContent() ProductEmailContentable {
+	return m.emailContent
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *InsuranceProduct) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -359,6 +367,16 @@ func (m *InsuranceProduct) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		if val != nil {
 			m.SetDocumentSettings(val.(DocumentSettingsable))
+		}
+		return nil
+	}
+	res["emailContent"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateProductEmailContentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEmailContent(val.(ProductEmailContentable))
 		}
 		return nil
 	}
@@ -952,6 +970,12 @@ func (m *InsuranceProduct) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 		}
 	}
 	{
+		err := writer.WriteObjectValue("emailContent", m.GetEmailContent())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("fieldSet", m.GetFieldSet())
 		if err != nil {
 			return err
@@ -1217,6 +1241,11 @@ func (m *InsuranceProduct) SetDocumentSettings(value DocumentSettingsable) {
 	m.documentSettings = value
 }
 
+// SetEmailContent sets the emailContent property value. Optional override of the ProductTemplate email content; each empty section inherits from the template.
+func (m *InsuranceProduct) SetEmailContent(value ProductEmailContentable) {
+	m.emailContent = value
+}
+
 // SetFieldSet sets the fieldSet property value. Populated FieldSet (only when requested via ?populate=fieldSetId). Uses the same shape as public forms fieldSet.
 func (m *InsuranceProduct) SetFieldSet(value InsuranceProduct_fieldSetable) {
 	m.fieldSet = value
@@ -1379,6 +1408,7 @@ type InsuranceProductable interface {
 	GetDescription() *string
 	GetDisplaySettings() DisplaySettingsable
 	GetDocumentSettings() DocumentSettingsable
+	GetEmailContent() ProductEmailContentable
 	GetFieldSet() InsuranceProduct_fieldSetable
 	GetFieldSetId() *string
 	GetFulfillmentProfileId() *string
@@ -1422,6 +1452,7 @@ type InsuranceProductable interface {
 	SetDescription(value *string)
 	SetDisplaySettings(value DisplaySettingsable)
 	SetDocumentSettings(value DocumentSettingsable)
+	SetEmailContent(value ProductEmailContentable)
 	SetFieldSet(value InsuranceProduct_fieldSetable)
 	SetFieldSetId(value *string)
 	SetFulfillmentProfileId(value *string)

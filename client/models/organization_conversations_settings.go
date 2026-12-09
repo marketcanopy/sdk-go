@@ -12,6 +12,8 @@ type OrganizationConversationsSettings struct {
 	additionalData map[string]any
 	// Conversations copilot operational knobs (reply chip debounce + auto-send governance).
 	copilot OrganizationConversationsCopilotable
+	// Customer satisfaction survey and AI conversation score (ADR 0681).
+	satisfaction OrganizationConversationsSatisfactionable
 	// Email template used to wrap outbound ticket-update emails (ref: EmailTemplate). Points at a system template (or the org override of one). When unset, the system default ticket template is used.
 	ticketEmailTemplateId *string
 }
@@ -55,6 +57,16 @@ func (m *OrganizationConversationsSettings) GetFieldDeserializers() map[string]f
 		}
 		return nil
 	}
+	res["satisfaction"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateOrganizationConversationsSatisfactionFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSatisfaction(val.(OrganizationConversationsSatisfactionable))
+		}
+		return nil
+	}
 	res["ticketEmailTemplateId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -68,6 +80,12 @@ func (m *OrganizationConversationsSettings) GetFieldDeserializers() map[string]f
 	return res
 }
 
+// GetSatisfaction gets the satisfaction property value. Customer satisfaction survey and AI conversation score (ADR 0681).
+// returns a OrganizationConversationsSatisfactionable when successful
+func (m *OrganizationConversationsSettings) GetSatisfaction() OrganizationConversationsSatisfactionable {
+	return m.satisfaction
+}
+
 // GetTicketEmailTemplateId gets the ticketEmailTemplateId property value. Email template used to wrap outbound ticket-update emails (ref: EmailTemplate). Points at a system template (or the org override of one). When unset, the system default ticket template is used.
 // returns a *string when successful
 func (m *OrganizationConversationsSettings) GetTicketEmailTemplateId() *string {
@@ -78,6 +96,12 @@ func (m *OrganizationConversationsSettings) GetTicketEmailTemplateId() *string {
 func (m *OrganizationConversationsSettings) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteObjectValue("copilot", m.GetCopilot())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("satisfaction", m.GetSatisfaction())
 		if err != nil {
 			return err
 		}
@@ -107,6 +131,11 @@ func (m *OrganizationConversationsSettings) SetCopilot(value OrganizationConvers
 	m.copilot = value
 }
 
+// SetSatisfaction sets the satisfaction property value. Customer satisfaction survey and AI conversation score (ADR 0681).
+func (m *OrganizationConversationsSettings) SetSatisfaction(value OrganizationConversationsSatisfactionable) {
+	m.satisfaction = value
+}
+
 // SetTicketEmailTemplateId sets the ticketEmailTemplateId property value. Email template used to wrap outbound ticket-update emails (ref: EmailTemplate). Points at a system template (or the org override of one). When unset, the system default ticket template is used.
 func (m *OrganizationConversationsSettings) SetTicketEmailTemplateId(value *string) {
 	m.ticketEmailTemplateId = value
@@ -116,7 +145,9 @@ type OrganizationConversationsSettingsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCopilot() OrganizationConversationsCopilotable
+	GetSatisfaction() OrganizationConversationsSatisfactionable
 	GetTicketEmailTemplateId() *string
 	SetCopilot(value OrganizationConversationsCopilotable)
+	SetSatisfaction(value OrganizationConversationsSatisfactionable)
 	SetTicketEmailTemplateId(value *string)
 }

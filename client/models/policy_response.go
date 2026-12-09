@@ -51,6 +51,8 @@ type PolicyResponse struct {
 	renewalEligibility PolicyRenewalEligibilityable
 	// Renewal engine state (engine-managed). Present when renewal automation has run or defaulted.
 	renewalState PolicyRenewalStateDtoable
+	// Renewal work tracked by staff: stage, owner and follow-up. Stage is not_started until someone sets it.
+	renewalWork PolicyRenewalWorkable
 	// The status property
 	status *PolicyStatus
 	// The updatedAt property
@@ -328,6 +330,16 @@ func (m *PolicyResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["renewalWork"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreatePolicyRenewalWorkFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRenewalWork(val.(PolicyRenewalWorkable))
+		}
+		return nil
+	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParsePolicyStatus)
 		if err != nil {
@@ -421,6 +433,12 @@ func (m *PolicyResponse) GetRenewalEligibility() PolicyRenewalEligibilityable {
 // returns a PolicyRenewalStateDtoable when successful
 func (m *PolicyResponse) GetRenewalState() PolicyRenewalStateDtoable {
 	return m.renewalState
+}
+
+// GetRenewalWork gets the renewalWork property value. Renewal work tracked by staff: stage, owner and follow-up. Stage is not_started until someone sets it.
+// returns a PolicyRenewalWorkable when successful
+func (m *PolicyResponse) GetRenewalWork() PolicyRenewalWorkable {
+	return m.renewalWork
 }
 
 // GetStatus gets the status property value. The status property
@@ -557,6 +575,12 @@ func (m *PolicyResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 			return err
 		}
 	}
+	{
+		err := writer.WriteObjectValue("renewalWork", m.GetRenewalWork())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetStatus() != nil {
 		cast := (*m.GetStatus()).String()
 		err := writer.WriteStringValue("status", &cast)
@@ -684,6 +708,11 @@ func (m *PolicyResponse) SetRenewalState(value PolicyRenewalStateDtoable) {
 	m.renewalState = value
 }
 
+// SetRenewalWork sets the renewalWork property value. Renewal work tracked by staff: stage, owner and follow-up. Stage is not_started until someone sets it.
+func (m *PolicyResponse) SetRenewalWork(value PolicyRenewalWorkable) {
+	m.renewalWork = value
+}
+
 // SetStatus sets the status property value. The status property
 func (m *PolicyResponse) SetStatus(value *PolicyStatus) {
 	m.status = value
@@ -717,6 +746,7 @@ type PolicyResponseable interface {
 	GetReinstatement() PolicyReinstatementDtoable
 	GetRenewalEligibility() PolicyRenewalEligibilityable
 	GetRenewalState() PolicyRenewalStateDtoable
+	GetRenewalWork() PolicyRenewalWorkable
 	GetStatus() *PolicyStatus
 	GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetApplication(value ApplicationResponseable)
@@ -739,6 +769,7 @@ type PolicyResponseable interface {
 	SetReinstatement(value PolicyReinstatementDtoable)
 	SetRenewalEligibility(value PolicyRenewalEligibilityable)
 	SetRenewalState(value PolicyRenewalStateDtoable)
+	SetRenewalWork(value PolicyRenewalWorkable)
 	SetStatus(value *PolicyStatus)
 	SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }

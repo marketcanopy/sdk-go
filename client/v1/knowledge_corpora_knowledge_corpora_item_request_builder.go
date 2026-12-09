@@ -75,7 +75,7 @@ func (m *KnowledgeCorporaKnowledgeCorporaItemRequestBuilder) Get(ctx context.Con
 	return res.(i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.KnowledgeCorpusGetResponseable), nil
 }
 
-// Patch name, description, status, digest and retrieval settings. Set `shared: true` to clear the owning profile and make an agent-owned library a shared one; the embeddings are reused, so it costs no re-ingestion.Requires the API key permission `knowledge_libraries.patch`.
+// Patch name, description, status, digest, retrieval and website settings. Set `shared: true` to clear the owning profile and make an agent-owned library a shared one; the embeddings are reused, so it costs no re-ingestion. A changed `website` is read at once; `website: null` stops reading the sites.Requires the API key permission `knowledge_libraries.patch`.
 // returns a KnowledgeCorpusGetResponseable when successful
 // returns a ErrorEnvelopeResponse error when the service returns a 401 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 403 status code
@@ -108,6 +108,12 @@ func (m *KnowledgeCorporaKnowledgeCorporaItemRequestBuilder) Search() *Knowledge
 	return NewKnowledgeCorporaItemSearchRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Sync the sync property
+// returns a *KnowledgeCorporaItemSyncRequestBuilder when successful
+func (m *KnowledgeCorporaKnowledgeCorporaItemRequestBuilder) Sync() *KnowledgeCorporaItemSyncRequestBuilder {
+	return NewKnowledgeCorporaItemSyncRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToDeleteRequestInformation documents that belong only to this library are deleted with it, including their indexed chunks. A document also filed in another library is detached, not deleted.Requires the API key permission `knowledge_libraries.delete`.
 // returns a *RequestInformation when successful
 func (m *KnowledgeCorporaKnowledgeCorporaItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
@@ -126,7 +132,7 @@ func (m *KnowledgeCorporaKnowledgeCorporaItemRequestBuilder) ToGetRequestInforma
 	return requestInfo, nil
 }
 
-// ToPatchRequestInformation name, description, status, digest and retrieval settings. Set `shared: true` to clear the owning profile and make an agent-owned library a shared one; the embeddings are reused, so it costs no re-ingestion.Requires the API key permission `knowledge_libraries.patch`.
+// ToPatchRequestInformation name, description, status, digest, retrieval and website settings. Set `shared: true` to clear the owning profile and make an agent-owned library a shared one; the embeddings are reused, so it costs no re-ingestion. A changed `website` is read at once; `website: null` stops reading the sites.Requires the API key permission `knowledge_libraries.patch`.
 // returns a *RequestInformation when successful
 func (m *KnowledgeCorporaKnowledgeCorporaItemRequestBuilder) ToPatchRequestInformation(ctx context.Context, body i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.UpdateKnowledgeCorpusable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.PATCH, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

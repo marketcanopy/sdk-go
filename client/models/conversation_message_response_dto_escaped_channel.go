@@ -9,10 +9,11 @@ const (
 	SMS_CONVERSATIONMESSAGERESPONSEDTO_CHANNEL ConversationMessageResponseDto_channel = iota
 	LIVECHAT_CONVERSATIONMESSAGERESPONSEDTO_CHANNEL
 	EMAIL_CONVERSATIONMESSAGERESPONSEDTO_CHANNEL
+	MESSAGING_CONVERSATIONMESSAGERESPONSEDTO_CHANNEL
 )
 
 func (i ConversationMessageResponseDto_channel) String() string {
-	return []string{"sms", "livechat", "email"}[i]
+	return []string{"sms", "livechat", "email", "messaging"}[i]
 }
 
 func ParseConversationMessageResponseDto_channel(v string) (any, error) {
@@ -24,6 +25,8 @@ func ParseConversationMessageResponseDto_channel(v string) (any, error) {
 		result = LIVECHAT_CONVERSATIONMESSAGERESPONSEDTO_CHANNEL
 	case "email":
 		result = EMAIL_CONVERSATIONMESSAGERESPONSEDTO_CHANNEL
+	case "messaging":
+		result = MESSAGING_CONVERSATIONMESSAGERESPONSEDTO_CHANNEL
 	default:
 		return nil, nil
 	}

@@ -14,6 +14,8 @@ type RenewalLeadDays struct {
 	billingLeadDays *float64
 	// Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
 	noticeLeadDays *float64
+	// Days before the policy expiration date that a customer with no card on file is asked to pay by, in the renewal reminder. Unset inherits from the template, then uses the charge day (billingLeadDays).
+	payByLeadDays *float64
 }
 
 // NewRenewalLeadDays instantiates a new RenewalLeadDays and sets the default values.
@@ -65,6 +67,16 @@ func (m *RenewalLeadDays) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		return nil
 	}
+	res["payByLeadDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPayByLeadDays(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -72,6 +84,12 @@ func (m *RenewalLeadDays) GetFieldDeserializers() map[string]func(i878a80d2330e8
 // returns a *float64 when successful
 func (m *RenewalLeadDays) GetNoticeLeadDays() *float64 {
 	return m.noticeLeadDays
+}
+
+// GetPayByLeadDays gets the payByLeadDays property value. Days before the policy expiration date that a customer with no card on file is asked to pay by, in the renewal reminder. Unset inherits from the template, then uses the charge day (billingLeadDays).
+// returns a *float64 when successful
+func (m *RenewalLeadDays) GetPayByLeadDays() *float64 {
+	return m.payByLeadDays
 }
 
 // Serialize serializes information the current object
@@ -84,6 +102,12 @@ func (m *RenewalLeadDays) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 	}
 	{
 		err := writer.WriteFloat64Value("noticeLeadDays", m.GetNoticeLeadDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteFloat64Value("payByLeadDays", m.GetPayByLeadDays())
 		if err != nil {
 			return err
 		}
@@ -112,11 +136,18 @@ func (m *RenewalLeadDays) SetNoticeLeadDays(value *float64) {
 	m.noticeLeadDays = value
 }
 
+// SetPayByLeadDays sets the payByLeadDays property value. Days before the policy expiration date that a customer with no card on file is asked to pay by, in the renewal reminder. Unset inherits from the template, then uses the charge day (billingLeadDays).
+func (m *RenewalLeadDays) SetPayByLeadDays(value *float64) {
+	m.payByLeadDays = value
+}
+
 type RenewalLeadDaysable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetBillingLeadDays() *float64
 	GetNoticeLeadDays() *float64
+	GetPayByLeadDays() *float64
 	SetBillingLeadDays(value *float64)
 	SetNoticeLeadDays(value *float64)
+	SetPayByLeadDays(value *float64)
 }

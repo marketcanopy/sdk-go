@@ -10,12 +10,16 @@ import (
 type ConversationChannelFactsDto struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// The AI satisfaction estimate, never mixed with csat
+	aiScore ConversationAiScoreFactsDtoable
 	// The botAuthoredReplies property
 	botAuthoredReplies *float64
 	// The channel property
 	channel *string
 	// The closed property
 	closed *float64
+	// The customers' own ratings (ADR 0681)
+	csat ConversationCsatFactsDtoable
 	// The firstResponse property
 	firstResponse DistributionSummaryDtoable
 	// Null when the organization has no business-hours schedule.
@@ -51,6 +55,12 @@ func (m *ConversationChannelFactsDto) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetAiScore gets the aiScore property value. The AI satisfaction estimate, never mixed with csat
+// returns a ConversationAiScoreFactsDtoable when successful
+func (m *ConversationChannelFactsDto) GetAiScore() ConversationAiScoreFactsDtoable {
+	return m.aiScore
+}
+
 // GetBotAuthoredReplies gets the botAuthoredReplies property value. The botAuthoredReplies property
 // returns a *float64 when successful
 func (m *ConversationChannelFactsDto) GetBotAuthoredReplies() *float64 {
@@ -69,10 +79,26 @@ func (m *ConversationChannelFactsDto) GetClosed() *float64 {
 	return m.closed
 }
 
+// GetCsat gets the csat property value. The customers' own ratings (ADR 0681)
+// returns a ConversationCsatFactsDtoable when successful
+func (m *ConversationChannelFactsDto) GetCsat() ConversationCsatFactsDtoable {
+	return m.csat
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *ConversationChannelFactsDto) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["aiScore"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateConversationAiScoreFactsDtoFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAiScore(val.(ConversationAiScoreFactsDtoable))
+		}
+		return nil
+	}
 	res["botAuthoredReplies"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetFloat64Value()
 		if err != nil {
@@ -100,6 +126,16 @@ func (m *ConversationChannelFactsDto) GetFieldDeserializers() map[string]func(i8
 		}
 		if val != nil {
 			m.SetClosed(val)
+		}
+		return nil
+	}
+	res["csat"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateConversationCsatFactsDtoFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCsat(val.(ConversationCsatFactsDtoable))
 		}
 		return nil
 	}
@@ -221,6 +257,12 @@ func (m *ConversationChannelFactsDto) GetResolution() DistributionSummaryDtoable
 // Serialize serializes information the current object
 func (m *ConversationChannelFactsDto) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteObjectValue("aiScore", m.GetAiScore())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteFloat64Value("botAuthoredReplies", m.GetBotAuthoredReplies())
 		if err != nil {
 			return err
@@ -234,6 +276,12 @@ func (m *ConversationChannelFactsDto) Serialize(writer i878a80d2330e89d26896388a
 	}
 	{
 		err := writer.WriteFloat64Value("closed", m.GetClosed())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("csat", m.GetCsat())
 		if err != nil {
 			return err
 		}
@@ -294,6 +342,11 @@ func (m *ConversationChannelFactsDto) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetAiScore sets the aiScore property value. The AI satisfaction estimate, never mixed with csat
+func (m *ConversationChannelFactsDto) SetAiScore(value ConversationAiScoreFactsDtoable) {
+	m.aiScore = value
+}
+
 // SetBotAuthoredReplies sets the botAuthoredReplies property value. The botAuthoredReplies property
 func (m *ConversationChannelFactsDto) SetBotAuthoredReplies(value *float64) {
 	m.botAuthoredReplies = value
@@ -307,6 +360,11 @@ func (m *ConversationChannelFactsDto) SetChannel(value *string) {
 // SetClosed sets the closed property value. The closed property
 func (m *ConversationChannelFactsDto) SetClosed(value *float64) {
 	m.closed = value
+}
+
+// SetCsat sets the csat property value. The customers' own ratings (ADR 0681)
+func (m *ConversationChannelFactsDto) SetCsat(value ConversationCsatFactsDtoable) {
+	m.csat = value
 }
 
 // SetFirstResponse sets the firstResponse property value. The firstResponse property
@@ -347,9 +405,11 @@ func (m *ConversationChannelFactsDto) SetResolution(value DistributionSummaryDto
 type ConversationChannelFactsDtoable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAiScore() ConversationAiScoreFactsDtoable
 	GetBotAuthoredReplies() *float64
 	GetChannel() *string
 	GetClosed() *float64
+	GetCsat() ConversationCsatFactsDtoable
 	GetFirstResponse() DistributionSummaryDtoable
 	GetFirstResponseBusinessHours() ConversationChannelFactsDto_firstResponseBusinessHoursable
 	GetHandoffRate() RateDtoable
@@ -357,9 +417,11 @@ type ConversationChannelFactsDtoable interface {
 	GetOpened() *float64
 	GetReopenRate() RateDtoable
 	GetResolution() DistributionSummaryDtoable
+	SetAiScore(value ConversationAiScoreFactsDtoable)
 	SetBotAuthoredReplies(value *float64)
 	SetChannel(value *string)
 	SetClosed(value *float64)
+	SetCsat(value ConversationCsatFactsDtoable)
 	SetFirstResponse(value DistributionSummaryDtoable)
 	SetFirstResponseBusinessHours(value ConversationChannelFactsDto_firstResponseBusinessHoursable)
 	SetHandoffRate(value RateDtoable)

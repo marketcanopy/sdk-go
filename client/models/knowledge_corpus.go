@@ -53,6 +53,8 @@ type KnowledgeCorpus struct {
 	totalBytes *float64
 	// The updatedAt property
 	updatedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Set for a website library: the sites it reads.
+	website KnowledgeCorpusWebsiteable
 }
 
 // NewKnowledgeCorpus instantiates a new KnowledgeCorpus and sets the default values.
@@ -342,6 +344,16 @@ func (m *KnowledgeCorpus) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		return nil
 	}
+	res["website"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateKnowledgeCorpusWebsiteFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetWebsite(val.(KnowledgeCorpusWebsiteable))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -415,6 +427,12 @@ func (m *KnowledgeCorpus) GetTotalBytes() *float64 {
 // returns a *Time when successful
 func (m *KnowledgeCorpus) GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.updatedAt
+}
+
+// GetWebsite gets the website property value. Set for a website library: the sites it reads.
+// returns a KnowledgeCorpusWebsiteable when successful
+func (m *KnowledgeCorpus) GetWebsite() KnowledgeCorpusWebsiteable {
+	return m.website
 }
 
 // Serialize serializes information the current object
@@ -547,6 +565,12 @@ func (m *KnowledgeCorpus) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 		}
 	}
 	{
+		err := writer.WriteObjectValue("website", m.GetWebsite())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteAdditionalData(m.GetAdditionalData())
 		if err != nil {
 			return err
@@ -665,6 +689,11 @@ func (m *KnowledgeCorpus) SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a
 	m.updatedAt = value
 }
 
+// SetWebsite sets the website property value. Set for a website library: the sites it reads.
+func (m *KnowledgeCorpus) SetWebsite(value KnowledgeCorpusWebsiteable) {
+	m.website = value
+}
+
 type KnowledgeCorpusable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -689,6 +718,7 @@ type KnowledgeCorpusable interface {
 	GetTopK() *float64
 	GetTotalBytes() *float64
 	GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetWebsite() KnowledgeCorpusWebsiteable
 	SetChunkCount(value *float64)
 	SetChunkerVersion(value *string)
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
@@ -710,4 +740,5 @@ type KnowledgeCorpusable interface {
 	SetTopK(value *float64)
 	SetTotalBytes(value *float64)
 	SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetWebsite(value KnowledgeCorpusWebsiteable)
 }

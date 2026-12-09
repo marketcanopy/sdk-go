@@ -72,6 +72,12 @@ func (m *ReportsConversationsRequestBuilder) Get(ctx context.Context, requestCon
 	return res.(i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.ConversationFactsEnvelopeDtoable), nil
 }
 
+// Satisfaction the satisfaction property
+// returns a *ReportsConversationsSatisfactionRequestBuilder when successful
+func (m *ReportsConversationsRequestBuilder) Satisfaction() *ReportsConversationsSatisfactionRequestBuilder {
+	return NewReportsConversationsSatisfactionRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToGetRequestInformation requires the API key permission `reports.get`.
 // returns a *RequestInformation when successful
 func (m *ReportsConversationsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ReportsConversationsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {

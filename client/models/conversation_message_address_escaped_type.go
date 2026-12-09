@@ -8,10 +8,11 @@ type ConversationMessageAddress_type int
 const (
 	PHONE_CONVERSATIONMESSAGEADDRESS_TYPE ConversationMessageAddress_type = iota
 	EMAIL_CONVERSATIONMESSAGEADDRESS_TYPE
+	MESSAGING_CONVERSATIONMESSAGEADDRESS_TYPE
 )
 
 func (i ConversationMessageAddress_type) String() string {
-	return []string{"phone", "email"}[i]
+	return []string{"phone", "email", "messaging"}[i]
 }
 
 func ParseConversationMessageAddress_type(v string) (any, error) {
@@ -21,6 +22,8 @@ func ParseConversationMessageAddress_type(v string) (any, error) {
 		result = PHONE_CONVERSATIONMESSAGEADDRESS_TYPE
 	case "email":
 		result = EMAIL_CONVERSATIONMESSAGEADDRESS_TYPE
+	case "messaging":
+		result = MESSAGING_CONVERSATIONMESSAGEADDRESS_TYPE
 	default:
 		return nil, nil
 	}

@@ -22,6 +22,8 @@ type UpdateKnowledgeCorpus struct {
 	shared *bool
 	// The status property
 	status *UpdateKnowledgeCorpus_status
+	// The website property
+	website UpdateKnowledgeCorpus_websiteable
 }
 
 // NewUpdateKnowledgeCorpus instantiates a new UpdateKnowledgeCorpus and sets the default values.
@@ -119,6 +121,16 @@ func (m *UpdateKnowledgeCorpus) GetFieldDeserializers() map[string]func(i878a80d
 		}
 		return nil
 	}
+	res["website"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateUpdateKnowledgeCorpus_websiteFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetWebsite(val.(UpdateKnowledgeCorpus_websiteable))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -144,6 +156,12 @@ func (m *UpdateKnowledgeCorpus) GetShared() *bool {
 // returns a *UpdateKnowledgeCorpus_status when successful
 func (m *UpdateKnowledgeCorpus) GetStatus() *UpdateKnowledgeCorpus_status {
 	return m.status
+}
+
+// GetWebsite gets the website property value. The website property
+// returns a UpdateKnowledgeCorpus_websiteable when successful
+func (m *UpdateKnowledgeCorpus) GetWebsite() UpdateKnowledgeCorpus_websiteable {
+	return m.website
 }
 
 // Serialize serializes information the current object
@@ -181,6 +199,12 @@ func (m *UpdateKnowledgeCorpus) Serialize(writer i878a80d2330e89d26896388a3f487e
 	if m.GetStatus() != nil {
 		cast := (*m.GetStatus()).String()
 		err := writer.WriteStringValue("status", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("website", m.GetWebsite())
 		if err != nil {
 			return err
 		}
@@ -229,6 +253,11 @@ func (m *UpdateKnowledgeCorpus) SetStatus(value *UpdateKnowledgeCorpus_status) {
 	m.status = value
 }
 
+// SetWebsite sets the website property value. The website property
+func (m *UpdateKnowledgeCorpus) SetWebsite(value UpdateKnowledgeCorpus_websiteable) {
+	m.website = value
+}
+
 type UpdateKnowledgeCorpusable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -238,10 +267,12 @@ type UpdateKnowledgeCorpusable interface {
 	GetRetrieval() KnowledgeCorpusRetrievalSettingsable
 	GetShared() *bool
 	GetStatus() *UpdateKnowledgeCorpus_status
+	GetWebsite() UpdateKnowledgeCorpus_websiteable
 	SetDescription(value *string)
 	SetDigest(value *string)
 	SetName(value *string)
 	SetRetrieval(value KnowledgeCorpusRetrievalSettingsable)
 	SetShared(value *bool)
 	SetStatus(value *UpdateKnowledgeCorpus_status)
+	SetWebsite(value UpdateKnowledgeCorpus_websiteable)
 }

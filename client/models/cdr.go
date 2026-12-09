@@ -29,6 +29,8 @@ type Cdr struct {
 	createdAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// User who created this record
 	createdBy *string
+	// The crmLog property
+	crmLog []CdrCrmLogEntryable
 	// Whether this record is deleted
 	deleted *bool
 	// When this record was deleted
@@ -204,6 +206,12 @@ func (m *Cdr) GetCreatedBy() *string {
 	return m.createdBy
 }
 
+// GetCrmLog gets the crmLog property value. The crmLog property
+// returns a []CdrCrmLogEntryable when successful
+func (m *Cdr) GetCrmLog() []CdrCrmLogEntryable {
+	return m.crmLog
+}
+
 // GetDeleted gets the deleted property value. Whether this record is deleted
 // returns a *bool when successful
 func (m *Cdr) GetDeleted() *bool {
@@ -361,6 +369,22 @@ func (m *Cdr) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3
 		}
 		if val != nil {
 			m.SetCreatedBy(val)
+		}
+		return nil
+	}
+	res["crmLog"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateCdrCrmLogEntryFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]CdrCrmLogEntryable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(CdrCrmLogEntryable)
+				}
+			}
+			m.SetCrmLog(res)
 		}
 		return nil
 	}
@@ -1090,6 +1114,18 @@ func (m *Cdr) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493
 			return err
 		}
 	}
+	if m.GetCrmLog() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetCrmLog()))
+		for i, v := range m.GetCrmLog() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("crmLog", cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteBoolValue("deleted", m.GetDeleted())
 		if err != nil {
@@ -1431,6 +1467,11 @@ func (m *Cdr) SetCreatedBy(value *string) {
 	m.createdBy = value
 }
 
+// SetCrmLog sets the crmLog property value. The crmLog property
+func (m *Cdr) SetCrmLog(value []CdrCrmLogEntryable) {
+	m.crmLog = value
+}
+
 // SetDeleted sets the deleted property value. Whether this record is deleted
 func (m *Cdr) SetDeleted(value *bool) {
 	m.deleted = value
@@ -1668,6 +1709,7 @@ type Cdrable interface {
 	GetCountTowardConcurrency() *bool
 	GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetCreatedBy() *string
+	GetCrmLog() []CdrCrmLogEntryable
 	GetDeleted() *bool
 	GetDeletedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetDeletedBy() *string
@@ -1722,6 +1764,7 @@ type Cdrable interface {
 	SetCountTowardConcurrency(value *bool)
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetCreatedBy(value *string)
+	SetCrmLog(value []CdrCrmLogEntryable)
 	SetDeleted(value *bool)
 	SetDeletedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetDeletedBy(value *string)
