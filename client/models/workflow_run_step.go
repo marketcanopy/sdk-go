@@ -40,6 +40,8 @@ type WorkflowRunStep struct {
 	nodeType *string
 	// Output data produced by the node (opaque JSON). Only present when includePayloads=true.
 	outputData WorkflowRunStep_outputDataable
+	// True when the node was pinned in a test run: outputData is its pinned output and the node did not run
+	pinned *bool
 	// Node config after {{expressions}} were interpolated (opaque JSON). Only present when includePayloads=true.
 	resolvedConfig WorkflowRunStep_resolvedConfigable
 	// The startedAt property
@@ -265,6 +267,16 @@ func (m *WorkflowRunStep) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		return nil
 	}
+	res["pinned"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPinned(val)
+		}
+		return nil
+	}
 	res["resolvedConfig"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateWorkflowRunStep_resolvedConfigFromDiscriminatorValue)
 		if err != nil {
@@ -354,6 +366,12 @@ func (m *WorkflowRunStep) GetNodeType() *string {
 // returns a WorkflowRunStep_outputDataable when successful
 func (m *WorkflowRunStep) GetOutputData() WorkflowRunStep_outputDataable {
 	return m.outputData
+}
+
+// GetPinned gets the pinned property value. True when the node was pinned in a test run: outputData is its pinned output and the node did not run
+// returns a *bool when successful
+func (m *WorkflowRunStep) GetPinned() *bool {
+	return m.pinned
 }
 
 // GetResolvedConfig gets the resolvedConfig property value. Node config after {{expressions}} were interpolated (opaque JSON). Only present when includePayloads=true.
@@ -473,6 +491,12 @@ func (m *WorkflowRunStep) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 		}
 	}
 	{
+		err := writer.WriteBoolValue("pinned", m.GetPinned())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("resolvedConfig", m.GetResolvedConfig())
 		if err != nil {
 			return err
@@ -586,6 +610,11 @@ func (m *WorkflowRunStep) SetOutputData(value WorkflowRunStep_outputDataable) {
 	m.outputData = value
 }
 
+// SetPinned sets the pinned property value. True when the node was pinned in a test run: outputData is its pinned output and the node did not run
+func (m *WorkflowRunStep) SetPinned(value *bool) {
+	m.pinned = value
+}
+
 // SetResolvedConfig sets the resolvedConfig property value. Node config after {{expressions}} were interpolated (opaque JSON). Only present when includePayloads=true.
 func (m *WorkflowRunStep) SetResolvedConfig(value WorkflowRunStep_resolvedConfigable) {
 	m.resolvedConfig = value
@@ -624,6 +653,7 @@ type WorkflowRunStepable interface {
 	GetNodeLabel() *string
 	GetNodeType() *string
 	GetOutputData() WorkflowRunStep_outputDataable
+	GetPinned() *bool
 	GetResolvedConfig() WorkflowRunStep_resolvedConfigable
 	GetStartedAt() *string
 	GetStatus() *WorkflowRunStep_status
@@ -643,6 +673,7 @@ type WorkflowRunStepable interface {
 	SetNodeLabel(value *string)
 	SetNodeType(value *string)
 	SetOutputData(value WorkflowRunStep_outputDataable)
+	SetPinned(value *bool)
 	SetResolvedConfig(value WorkflowRunStep_resolvedConfigable)
 	SetStartedAt(value *string)
 	SetStatus(value *WorkflowRunStep_status)

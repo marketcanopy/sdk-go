@@ -14,6 +14,8 @@ type WorkflowNodeData struct {
 	config WorkflowNodeData_configable
 	// Optional display name override
 	label *string
+	// Output pinned to the node: test runs and single steps use it instead of running the node; live runs ignore it. Absent or null means not pinned. Not allowed on triggers, conditions, switches or End, and at most 256 KB as JSON.
+	pinnedOutput WorkflowNodeData_pinnedOutputable
 }
 
 // NewWorkflowNodeData instantiates a new WorkflowNodeData and sets the default values.
@@ -65,6 +67,16 @@ func (m *WorkflowNodeData) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["pinnedOutput"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateWorkflowNodeData_pinnedOutputFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPinnedOutput(val.(WorkflowNodeData_pinnedOutputable))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -72,6 +84,12 @@ func (m *WorkflowNodeData) GetFieldDeserializers() map[string]func(i878a80d2330e
 // returns a *string when successful
 func (m *WorkflowNodeData) GetLabel() *string {
 	return m.label
+}
+
+// GetPinnedOutput gets the pinnedOutput property value. Output pinned to the node: test runs and single steps use it instead of running the node; live runs ignore it. Absent or null means not pinned. Not allowed on triggers, conditions, switches or End, and at most 256 KB as JSON.
+// returns a WorkflowNodeData_pinnedOutputable when successful
+func (m *WorkflowNodeData) GetPinnedOutput() WorkflowNodeData_pinnedOutputable {
+	return m.pinnedOutput
 }
 
 // Serialize serializes information the current object
@@ -84,6 +102,12 @@ func (m *WorkflowNodeData) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 	}
 	{
 		err := writer.WriteStringValue("label", m.GetLabel())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("pinnedOutput", m.GetPinnedOutput())
 		if err != nil {
 			return err
 		}
@@ -112,11 +136,18 @@ func (m *WorkflowNodeData) SetLabel(value *string) {
 	m.label = value
 }
 
+// SetPinnedOutput sets the pinnedOutput property value. Output pinned to the node: test runs and single steps use it instead of running the node; live runs ignore it. Absent or null means not pinned. Not allowed on triggers, conditions, switches or End, and at most 256 KB as JSON.
+func (m *WorkflowNodeData) SetPinnedOutput(value WorkflowNodeData_pinnedOutputable) {
+	m.pinnedOutput = value
+}
+
 type WorkflowNodeDataable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetConfig() WorkflowNodeData_configable
 	GetLabel() *string
+	GetPinnedOutput() WorkflowNodeData_pinnedOutputable
 	SetConfig(value WorkflowNodeData_configable)
 	SetLabel(value *string)
+	SetPinnedOutput(value WorkflowNodeData_pinnedOutputable)
 }
