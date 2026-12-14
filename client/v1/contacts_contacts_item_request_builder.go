@@ -128,6 +128,12 @@ func (m *ContactsContactsItemRequestBuilder) Patch(ctx context.Context, body i33
 	return res.(i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.ContactResponseable), nil
 }
 
+// Timeline the timeline property
+// returns a *ContactsItemTimelineRequestBuilder when successful
+func (m *ContactsContactsItemRequestBuilder) Timeline() *ContactsItemTimelineRequestBuilder {
+	return NewContactsItemTimelineRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToDeleteRequestInformation delete an unreferenced Contact (soft delete)
 // returns a *RequestInformation when successful
 func (m *ContactsContactsItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {

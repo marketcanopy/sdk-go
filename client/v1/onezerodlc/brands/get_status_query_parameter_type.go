@@ -8,6 +8,7 @@ type GetStatusQueryParameterType int
 const (
 	DRAFT_GETSTATUSQUERYPARAMETERTYPE GetStatusQueryParameterType = iota
 	PENDING_GETSTATUSQUERYPARAMETERTYPE
+	REGISTRY_GETSTATUSQUERYPARAMETERTYPE
 	CHANGES_GETSTATUSQUERYPARAMETERTYPE
 	FAILED_GETSTATUSQUERYPARAMETERTYPE
 	REGISTERED_GETSTATUSQUERYPARAMETERTYPE
@@ -15,7 +16,7 @@ const (
 )
 
 func (i GetStatusQueryParameterType) String() string {
-	return []string{"draft", "pending", "changes", "failed", "registered", "suspended"}[i]
+	return []string{"draft", "pending", "registry", "changes", "failed", "registered", "suspended"}[i]
 }
 
 func ParseGetStatusQueryParameterType(v string) (any, error) {
@@ -25,6 +26,8 @@ func ParseGetStatusQueryParameterType(v string) (any, error) {
 		result = DRAFT_GETSTATUSQUERYPARAMETERTYPE
 	case "pending":
 		result = PENDING_GETSTATUSQUERYPARAMETERTYPE
+	case "registry":
+		result = REGISTRY_GETSTATUSQUERYPARAMETERTYPE
 	case "changes":
 		result = CHANGES_GETSTATUSQUERYPARAMETERTYPE
 	case "failed":

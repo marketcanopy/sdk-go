@@ -8,7 +8,7 @@ import (
 	i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e "time"
 )
 
-type LeadImportStatus struct {
+type RecordImportPreview struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The createdAt property
@@ -31,6 +31,8 @@ type LeadImportStatus struct {
 	headers []string
 	// The id property
 	id *string
+	// The previewErrors property
+	previewErrors []RecordImportPreviewErrorable
 	// The previewInvalidRows property
 	previewInvalidRows *float64
 	// The previewValidRows property
@@ -44,65 +46,73 @@ type LeadImportStatus struct {
 	// The startedAt property
 	startedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The status property
-	status *LeadImportStatus_status
+	status *RecordImportPreview_status
+	// The target property
+	target *RecordImportPreview_target
 	// The totalRows property
 	totalRows *float64
+	// The undoneAt property
+	undoneAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// The undoneRows property
+	undoneRows *float64
 	// The updatedAt property
 	updatedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Rows that matched and updated a record
+	updatedRows *float64
 }
 
-// NewLeadImportStatus instantiates a new LeadImportStatus and sets the default values.
-func NewLeadImportStatus() *LeadImportStatus {
-	m := &LeadImportStatus{}
+// NewRecordImportPreview instantiates a new RecordImportPreview and sets the default values.
+func NewRecordImportPreview() *RecordImportPreview {
+	m := &RecordImportPreview{}
 	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
-// CreateLeadImportStatusFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateRecordImportPreviewFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateLeadImportStatusFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewLeadImportStatus(), nil
+func CreateRecordImportPreviewFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewRecordImportPreview(), nil
 }
 
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *LeadImportStatus) GetAdditionalData() map[string]any {
+func (m *RecordImportPreview) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
 // GetCreatedAt gets the createdAt property value. The createdAt property
 // returns a *Time when successful
-func (m *LeadImportStatus) GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+func (m *RecordImportPreview) GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.createdAt
 }
 
 // GetCreatedRows gets the createdRows property value. The createdRows property
 // returns a *float64 when successful
-func (m *LeadImportStatus) GetCreatedRows() *float64 {
+func (m *RecordImportPreview) GetCreatedRows() *float64 {
 	return m.createdRows
 }
 
 // GetErrorRows gets the errorRows property value. The errorRows property
 // returns a *float64 when successful
-func (m *LeadImportStatus) GetErrorRows() *float64 {
+func (m *RecordImportPreview) GetErrorRows() *float64 {
 	return m.errorRows
 }
 
 // GetFailureCode gets the failureCode property value. The failureCode property
 // returns a *string when successful
-func (m *LeadImportStatus) GetFailureCode() *string {
+func (m *RecordImportPreview) GetFailureCode() *string {
 	return m.failureCode
 }
 
 // GetFailureMessage gets the failureMessage property value. The failureMessage property
 // returns a *string when successful
-func (m *LeadImportStatus) GetFailureMessage() *string {
+func (m *RecordImportPreview) GetFailureMessage() *string {
 	return m.failureMessage
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *LeadImportStatus) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *RecordImportPreview) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["createdAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
@@ -210,6 +220,22 @@ func (m *LeadImportStatus) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["previewErrors"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateRecordImportPreviewErrorFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]RecordImportPreviewErrorable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(RecordImportPreviewErrorable)
+				}
+			}
+			m.SetPreviewErrors(res)
+		}
+		return nil
+	}
 	res["previewInvalidRows"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetFloat64Value()
 		if err != nil {
@@ -271,12 +297,22 @@ func (m *LeadImportStatus) GetFieldDeserializers() map[string]func(i878a80d2330e
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseLeadImportStatus_status)
+		val, err := n.GetEnumValue(ParseRecordImportPreview_status)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(*LeadImportStatus_status))
+			m.SetStatus(val.(*RecordImportPreview_status))
+		}
+		return nil
+	}
+	res["target"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseRecordImportPreview_target)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTarget(val.(*RecordImportPreview_target))
 		}
 		return nil
 	}
@@ -290,6 +326,26 @@ func (m *LeadImportStatus) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["undoneAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUndoneAt(val)
+		}
+		return nil
+	}
+	res["undoneRows"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUndoneRows(val)
+		}
+		return nil
+	}
 	res["updatedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -300,95 +356,135 @@ func (m *LeadImportStatus) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["updatedRows"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUpdatedRows(val)
+		}
+		return nil
+	}
 	return res
 }
 
 // GetFileId gets the fileId property value. The fileId property
 // returns a *string when successful
-func (m *LeadImportStatus) GetFileId() *string {
+func (m *RecordImportPreview) GetFileId() *string {
 	return m.fileId
 }
 
 // GetFileName gets the fileName property value. The fileName property
 // returns a *string when successful
-func (m *LeadImportStatus) GetFileName() *string {
+func (m *RecordImportPreview) GetFileName() *string {
 	return m.fileName
 }
 
 // GetFinishedAt gets the finishedAt property value. The finishedAt property
 // returns a *Time when successful
-func (m *LeadImportStatus) GetFinishedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+func (m *RecordImportPreview) GetFinishedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.finishedAt
 }
 
 // GetHeaders gets the headers property value. The headers property
 // returns a []string when successful
-func (m *LeadImportStatus) GetHeaders() []string {
+func (m *RecordImportPreview) GetHeaders() []string {
 	return m.headers
 }
 
 // GetId gets the id property value. The id property
 // returns a *string when successful
-func (m *LeadImportStatus) GetId() *string {
+func (m *RecordImportPreview) GetId() *string {
 	return m.id
+}
+
+// GetPreviewErrors gets the previewErrors property value. The previewErrors property
+// returns a []RecordImportPreviewErrorable when successful
+func (m *RecordImportPreview) GetPreviewErrors() []RecordImportPreviewErrorable {
+	return m.previewErrors
 }
 
 // GetPreviewInvalidRows gets the previewInvalidRows property value. The previewInvalidRows property
 // returns a *float64 when successful
-func (m *LeadImportStatus) GetPreviewInvalidRows() *float64 {
+func (m *RecordImportPreview) GetPreviewInvalidRows() *float64 {
 	return m.previewInvalidRows
 }
 
 // GetPreviewValidRows gets the previewValidRows property value. The previewValidRows property
 // returns a *float64 when successful
-func (m *LeadImportStatus) GetPreviewValidRows() *float64 {
+func (m *RecordImportPreview) GetPreviewValidRows() *float64 {
 	return m.previewValidRows
 }
 
 // GetProcessedRows gets the processedRows property value. The processedRows property
 // returns a *float64 when successful
-func (m *LeadImportStatus) GetProcessedRows() *float64 {
+func (m *RecordImportPreview) GetProcessedRows() *float64 {
 	return m.processedRows
 }
 
 // GetQueuedAt gets the queuedAt property value. The queuedAt property
 // returns a *Time when successful
-func (m *LeadImportStatus) GetQueuedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+func (m *RecordImportPreview) GetQueuedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.queuedAt
 }
 
 // GetSkippedRows gets the skippedRows property value. The skippedRows property
 // returns a *float64 when successful
-func (m *LeadImportStatus) GetSkippedRows() *float64 {
+func (m *RecordImportPreview) GetSkippedRows() *float64 {
 	return m.skippedRows
 }
 
 // GetStartedAt gets the startedAt property value. The startedAt property
 // returns a *Time when successful
-func (m *LeadImportStatus) GetStartedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+func (m *RecordImportPreview) GetStartedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.startedAt
 }
 
 // GetStatus gets the status property value. The status property
-// returns a *LeadImportStatus_status when successful
-func (m *LeadImportStatus) GetStatus() *LeadImportStatus_status {
+// returns a *RecordImportPreview_status when successful
+func (m *RecordImportPreview) GetStatus() *RecordImportPreview_status {
 	return m.status
+}
+
+// GetTarget gets the target property value. The target property
+// returns a *RecordImportPreview_target when successful
+func (m *RecordImportPreview) GetTarget() *RecordImportPreview_target {
+	return m.target
 }
 
 // GetTotalRows gets the totalRows property value. The totalRows property
 // returns a *float64 when successful
-func (m *LeadImportStatus) GetTotalRows() *float64 {
+func (m *RecordImportPreview) GetTotalRows() *float64 {
 	return m.totalRows
+}
+
+// GetUndoneAt gets the undoneAt property value. The undoneAt property
+// returns a *Time when successful
+func (m *RecordImportPreview) GetUndoneAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.undoneAt
+}
+
+// GetUndoneRows gets the undoneRows property value. The undoneRows property
+// returns a *float64 when successful
+func (m *RecordImportPreview) GetUndoneRows() *float64 {
+	return m.undoneRows
 }
 
 // GetUpdatedAt gets the updatedAt property value. The updatedAt property
 // returns a *Time when successful
-func (m *LeadImportStatus) GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+func (m *RecordImportPreview) GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.updatedAt
 }
 
+// GetUpdatedRows gets the updatedRows property value. Rows that matched and updated a record
+// returns a *float64 when successful
+func (m *RecordImportPreview) GetUpdatedRows() *float64 {
+	return m.updatedRows
+}
+
 // Serialize serializes information the current object
-func (m *LeadImportStatus) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *RecordImportPreview) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteTimeValue("createdAt", m.GetCreatedAt())
 		if err != nil {
@@ -449,6 +545,18 @@ func (m *LeadImportStatus) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 			return err
 		}
 	}
+	if m.GetPreviewErrors() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetPreviewErrors()))
+		for i, v := range m.GetPreviewErrors() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("previewErrors", cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteFloat64Value("previewInvalidRows", m.GetPreviewInvalidRows())
 		if err != nil {
@@ -492,6 +600,13 @@ func (m *LeadImportStatus) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 			return err
 		}
 	}
+	if m.GetTarget() != nil {
+		cast := (*m.GetTarget()).String()
+		err := writer.WriteStringValue("target", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteFloat64Value("totalRows", m.GetTotalRows())
 		if err != nil {
@@ -499,7 +614,25 @@ func (m *LeadImportStatus) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 		}
 	}
 	{
+		err := writer.WriteTimeValue("undoneAt", m.GetUndoneAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteFloat64Value("undoneRows", m.GetUndoneRows())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteTimeValue("updatedAt", m.GetUpdatedAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteFloat64Value("updatedRows", m.GetUpdatedRows())
 		if err != nil {
 			return err
 		}
@@ -514,106 +647,131 @@ func (m *LeadImportStatus) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 }
 
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *LeadImportStatus) SetAdditionalData(value map[string]any) {
+func (m *RecordImportPreview) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
 // SetCreatedAt sets the createdAt property value. The createdAt property
-func (m *LeadImportStatus) SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+func (m *RecordImportPreview) SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.createdAt = value
 }
 
 // SetCreatedRows sets the createdRows property value. The createdRows property
-func (m *LeadImportStatus) SetCreatedRows(value *float64) {
+func (m *RecordImportPreview) SetCreatedRows(value *float64) {
 	m.createdRows = value
 }
 
 // SetErrorRows sets the errorRows property value. The errorRows property
-func (m *LeadImportStatus) SetErrorRows(value *float64) {
+func (m *RecordImportPreview) SetErrorRows(value *float64) {
 	m.errorRows = value
 }
 
 // SetFailureCode sets the failureCode property value. The failureCode property
-func (m *LeadImportStatus) SetFailureCode(value *string) {
+func (m *RecordImportPreview) SetFailureCode(value *string) {
 	m.failureCode = value
 }
 
 // SetFailureMessage sets the failureMessage property value. The failureMessage property
-func (m *LeadImportStatus) SetFailureMessage(value *string) {
+func (m *RecordImportPreview) SetFailureMessage(value *string) {
 	m.failureMessage = value
 }
 
 // SetFileId sets the fileId property value. The fileId property
-func (m *LeadImportStatus) SetFileId(value *string) {
+func (m *RecordImportPreview) SetFileId(value *string) {
 	m.fileId = value
 }
 
 // SetFileName sets the fileName property value. The fileName property
-func (m *LeadImportStatus) SetFileName(value *string) {
+func (m *RecordImportPreview) SetFileName(value *string) {
 	m.fileName = value
 }
 
 // SetFinishedAt sets the finishedAt property value. The finishedAt property
-func (m *LeadImportStatus) SetFinishedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+func (m *RecordImportPreview) SetFinishedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.finishedAt = value
 }
 
 // SetHeaders sets the headers property value. The headers property
-func (m *LeadImportStatus) SetHeaders(value []string) {
+func (m *RecordImportPreview) SetHeaders(value []string) {
 	m.headers = value
 }
 
 // SetId sets the id property value. The id property
-func (m *LeadImportStatus) SetId(value *string) {
+func (m *RecordImportPreview) SetId(value *string) {
 	m.id = value
 }
 
+// SetPreviewErrors sets the previewErrors property value. The previewErrors property
+func (m *RecordImportPreview) SetPreviewErrors(value []RecordImportPreviewErrorable) {
+	m.previewErrors = value
+}
+
 // SetPreviewInvalidRows sets the previewInvalidRows property value. The previewInvalidRows property
-func (m *LeadImportStatus) SetPreviewInvalidRows(value *float64) {
+func (m *RecordImportPreview) SetPreviewInvalidRows(value *float64) {
 	m.previewInvalidRows = value
 }
 
 // SetPreviewValidRows sets the previewValidRows property value. The previewValidRows property
-func (m *LeadImportStatus) SetPreviewValidRows(value *float64) {
+func (m *RecordImportPreview) SetPreviewValidRows(value *float64) {
 	m.previewValidRows = value
 }
 
 // SetProcessedRows sets the processedRows property value. The processedRows property
-func (m *LeadImportStatus) SetProcessedRows(value *float64) {
+func (m *RecordImportPreview) SetProcessedRows(value *float64) {
 	m.processedRows = value
 }
 
 // SetQueuedAt sets the queuedAt property value. The queuedAt property
-func (m *LeadImportStatus) SetQueuedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+func (m *RecordImportPreview) SetQueuedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.queuedAt = value
 }
 
 // SetSkippedRows sets the skippedRows property value. The skippedRows property
-func (m *LeadImportStatus) SetSkippedRows(value *float64) {
+func (m *RecordImportPreview) SetSkippedRows(value *float64) {
 	m.skippedRows = value
 }
 
 // SetStartedAt sets the startedAt property value. The startedAt property
-func (m *LeadImportStatus) SetStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+func (m *RecordImportPreview) SetStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startedAt = value
 }
 
 // SetStatus sets the status property value. The status property
-func (m *LeadImportStatus) SetStatus(value *LeadImportStatus_status) {
+func (m *RecordImportPreview) SetStatus(value *RecordImportPreview_status) {
 	m.status = value
 }
 
+// SetTarget sets the target property value. The target property
+func (m *RecordImportPreview) SetTarget(value *RecordImportPreview_target) {
+	m.target = value
+}
+
 // SetTotalRows sets the totalRows property value. The totalRows property
-func (m *LeadImportStatus) SetTotalRows(value *float64) {
+func (m *RecordImportPreview) SetTotalRows(value *float64) {
 	m.totalRows = value
 }
 
+// SetUndoneAt sets the undoneAt property value. The undoneAt property
+func (m *RecordImportPreview) SetUndoneAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.undoneAt = value
+}
+
+// SetUndoneRows sets the undoneRows property value. The undoneRows property
+func (m *RecordImportPreview) SetUndoneRows(value *float64) {
+	m.undoneRows = value
+}
+
 // SetUpdatedAt sets the updatedAt property value. The updatedAt property
-func (m *LeadImportStatus) SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+func (m *RecordImportPreview) SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.updatedAt = value
 }
 
-type LeadImportStatusable interface {
+// SetUpdatedRows sets the updatedRows property value. Rows that matched and updated a record
+func (m *RecordImportPreview) SetUpdatedRows(value *float64) {
+	m.updatedRows = value
+}
+
+type RecordImportPreviewable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -626,15 +784,20 @@ type LeadImportStatusable interface {
 	GetFinishedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetHeaders() []string
 	GetId() *string
+	GetPreviewErrors() []RecordImportPreviewErrorable
 	GetPreviewInvalidRows() *float64
 	GetPreviewValidRows() *float64
 	GetProcessedRows() *float64
 	GetQueuedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetSkippedRows() *float64
 	GetStartedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	GetStatus() *LeadImportStatus_status
+	GetStatus() *RecordImportPreview_status
+	GetTarget() *RecordImportPreview_target
 	GetTotalRows() *float64
+	GetUndoneAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetUndoneRows() *float64
 	GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetUpdatedRows() *float64
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetCreatedRows(value *float64)
 	SetErrorRows(value *float64)
@@ -645,13 +808,18 @@ type LeadImportStatusable interface {
 	SetFinishedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetHeaders(value []string)
 	SetId(value *string)
+	SetPreviewErrors(value []RecordImportPreviewErrorable)
 	SetPreviewInvalidRows(value *float64)
 	SetPreviewValidRows(value *float64)
 	SetProcessedRows(value *float64)
 	SetQueuedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetSkippedRows(value *float64)
 	SetStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
-	SetStatus(value *LeadImportStatus_status)
+	SetStatus(value *RecordImportPreview_status)
+	SetTarget(value *RecordImportPreview_target)
 	SetTotalRows(value *float64)
+	SetUndoneAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetUndoneRows(value *float64)
 	SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetUpdatedRows(value *float64)
 }

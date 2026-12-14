@@ -10,6 +10,8 @@ import (
 type MergeContact struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Fields whose value comes from the mergee instead of the base (ADR 0694 decision 2's side-by-side merge). Other fields keep the base's value and fill its blanks from the mergee.
+	keepFromMergee []MergeContact_keepFromMergee
 	// Contact to merge into the base (tombstoned afterwards)
 	mergeeId *string
 	// The overwrite property
@@ -39,6 +41,22 @@ func (m *MergeContact) GetAdditionalData() map[string]any {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *MergeContact) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["keepFromMergee"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfEnumValues(ParseMergeContact_keepFromMergee)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]MergeContact_keepFromMergee, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*MergeContact_keepFromMergee))
+				}
+			}
+			m.SetKeepFromMergee(res)
+		}
+		return nil
+	}
 	res["mergeeId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -62,6 +80,12 @@ func (m *MergeContact) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 	return res
 }
 
+// GetKeepFromMergee gets the keepFromMergee property value. Fields whose value comes from the mergee instead of the base (ADR 0694 decision 2's side-by-side merge). Other fields keep the base's value and fill its blanks from the mergee.
+// returns a []MergeContact_keepFromMergee when successful
+func (m *MergeContact) GetKeepFromMergee() []MergeContact_keepFromMergee {
+	return m.keepFromMergee
+}
+
 // GetMergeeId gets the mergeeId property value. Contact to merge into the base (tombstoned afterwards)
 // returns a *string when successful
 func (m *MergeContact) GetMergeeId() *string {
@@ -76,6 +100,12 @@ func (m *MergeContact) GetOverwrite() MergeContactOverwriteable {
 
 // Serialize serializes information the current object
 func (m *MergeContact) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetKeepFromMergee() != nil {
+		err := writer.WriteCollectionOfStringValues("keepFromMergee", SerializeMergeContact_keepFromMergee(m.GetKeepFromMergee()))
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteStringValue("mergeeId", m.GetMergeeId())
 		if err != nil {
@@ -102,6 +132,11 @@ func (m *MergeContact) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetKeepFromMergee sets the keepFromMergee property value. Fields whose value comes from the mergee instead of the base (ADR 0694 decision 2's side-by-side merge). Other fields keep the base's value and fill its blanks from the mergee.
+func (m *MergeContact) SetKeepFromMergee(value []MergeContact_keepFromMergee) {
+	m.keepFromMergee = value
+}
+
 // SetMergeeId sets the mergeeId property value. Contact to merge into the base (tombstoned afterwards)
 func (m *MergeContact) SetMergeeId(value *string) {
 	m.mergeeId = value
@@ -115,8 +150,10 @@ func (m *MergeContact) SetOverwrite(value MergeContactOverwriteable) {
 type MergeContactable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetKeepFromMergee() []MergeContact_keepFromMergee
 	GetMergeeId() *string
 	GetOverwrite() MergeContactOverwriteable
+	SetKeepFromMergee(value []MergeContact_keepFromMergee)
 	SetMergeeId(value *string)
 	SetOverwrite(value MergeContactOverwriteable)
 }

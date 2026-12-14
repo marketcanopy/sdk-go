@@ -26,6 +26,8 @@ type CreateContact struct {
 	lastName *string
 	// The middleName property
 	middleName *string
+	// Owner: an active member of the organization (ADR 0694 decision 1). Defaults to the member creating the contact.
+	ownerUserId *string
 	// The primaryEmail property
 	primaryEmail *string
 	// The primaryPhoneE164 property
@@ -165,6 +167,16 @@ func (m *CreateContact) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		return nil
 	}
+	res["ownerUserId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOwnerUserId(val)
+		}
+		return nil
+	}
 	res["primaryEmail"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -204,6 +216,12 @@ func (m *CreateContact) GetLastName() *string {
 // returns a *string when successful
 func (m *CreateContact) GetMiddleName() *string {
 	return m.middleName
+}
+
+// GetOwnerUserId gets the ownerUserId property value. Owner: an active member of the organization (ADR 0694 decision 1). Defaults to the member creating the contact.
+// returns a *string when successful
+func (m *CreateContact) GetOwnerUserId() *string {
+	return m.ownerUserId
 }
 
 // GetPrimaryEmail gets the primaryEmail property value. The primaryEmail property
@@ -264,6 +282,12 @@ func (m *CreateContact) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 	}
 	{
 		err := writer.WriteStringValue("middleName", m.GetMiddleName())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("ownerUserId", m.GetOwnerUserId())
 		if err != nil {
 			return err
 		}
@@ -334,6 +358,11 @@ func (m *CreateContact) SetMiddleName(value *string) {
 	m.middleName = value
 }
 
+// SetOwnerUserId sets the ownerUserId property value. Owner: an active member of the organization (ADR 0694 decision 1). Defaults to the member creating the contact.
+func (m *CreateContact) SetOwnerUserId(value *string) {
+	m.ownerUserId = value
+}
+
 // SetPrimaryEmail sets the primaryEmail property value. The primaryEmail property
 func (m *CreateContact) SetPrimaryEmail(value *string) {
 	m.primaryEmail = value
@@ -355,6 +384,7 @@ type CreateContactable interface {
 	GetFirstName() *string
 	GetLastName() *string
 	GetMiddleName() *string
+	GetOwnerUserId() *string
 	GetPrimaryEmail() *string
 	GetPrimaryPhoneE164() *string
 	SetAddress(value PostalAddressDtoable)
@@ -365,6 +395,7 @@ type CreateContactable interface {
 	SetFirstName(value *string)
 	SetLastName(value *string)
 	SetMiddleName(value *string)
+	SetOwnerUserId(value *string)
 	SetPrimaryEmail(value *string)
 	SetPrimaryPhoneE164(value *string)
 }

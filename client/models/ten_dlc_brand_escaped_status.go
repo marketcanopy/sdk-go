@@ -8,6 +8,7 @@ type TenDlcBrand_status int
 const (
 	DRAFT_TENDLCBRAND_STATUS TenDlcBrand_status = iota
 	PENDING_TENDLCBRAND_STATUS
+	REGISTRY_TENDLCBRAND_STATUS
 	CHANGES_TENDLCBRAND_STATUS
 	FAILED_TENDLCBRAND_STATUS
 	REGISTERED_TENDLCBRAND_STATUS
@@ -15,7 +16,7 @@ const (
 )
 
 func (i TenDlcBrand_status) String() string {
-	return []string{"draft", "pending", "changes", "failed", "registered", "suspended"}[i]
+	return []string{"draft", "pending", "registry", "changes", "failed", "registered", "suspended"}[i]
 }
 
 func ParseTenDlcBrand_status(v string) (any, error) {
@@ -25,6 +26,8 @@ func ParseTenDlcBrand_status(v string) (any, error) {
 		result = DRAFT_TENDLCBRAND_STATUS
 	case "pending":
 		result = PENDING_TENDLCBRAND_STATUS
+	case "registry":
+		result = REGISTRY_TENDLCBRAND_STATUS
 	case "changes":
 		result = CHANGES_TENDLCBRAND_STATUS
 	case "failed":

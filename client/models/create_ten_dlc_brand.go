@@ -26,6 +26,8 @@ type CreateTenDlcBrand struct {
 	organizationId *string
 	// Required to submit (not for a draft or a mock brand): how to pay the registration fee
 	payment TenDlcPaymentInputable
+	// The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+	phone *string
 	// The state property
 	state *string
 	// The stockExchange property
@@ -165,6 +167,16 @@ func (m *CreateTenDlcBrand) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["phone"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPhone(val)
+		}
+		return nil
+	}
 	res["state"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -268,6 +280,12 @@ func (m *CreateTenDlcBrand) GetPayment() TenDlcPaymentInputable {
 	return m.payment
 }
 
+// GetPhone gets the phone property value. The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+// returns a *string when successful
+func (m *CreateTenDlcBrand) GetPhone() *string {
+	return m.phone
+}
+
 // GetState gets the state property value. The state property
 // returns a *string when successful
 func (m *CreateTenDlcBrand) GetState() *string {
@@ -357,6 +375,12 @@ func (m *CreateTenDlcBrand) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 	}
 	{
 		err := writer.WriteObjectValue("payment", m.GetPayment())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("phone", m.GetPhone())
 		if err != nil {
 			return err
 		}
@@ -457,6 +481,11 @@ func (m *CreateTenDlcBrand) SetPayment(value TenDlcPaymentInputable) {
 	m.payment = value
 }
 
+// SetPhone sets the phone property value. The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+func (m *CreateTenDlcBrand) SetPhone(value *string) {
+	m.phone = value
+}
+
 // SetState sets the state property value. The state property
 func (m *CreateTenDlcBrand) SetState(value *string) {
 	m.state = value
@@ -503,6 +532,7 @@ type CreateTenDlcBrandable interface {
 	GetMock() *bool
 	GetOrganizationId() *string
 	GetPayment() TenDlcPaymentInputable
+	GetPhone() *string
 	GetState() *string
 	GetStockExchange() *string
 	GetStockSymbol() *string
@@ -518,6 +548,7 @@ type CreateTenDlcBrandable interface {
 	SetMock(value *bool)
 	SetOrganizationId(value *string)
 	SetPayment(value TenDlcPaymentInputable)
+	SetPhone(value *string)
 	SetState(value *string)
 	SetStockExchange(value *string)
 	SetStockSymbol(value *string)

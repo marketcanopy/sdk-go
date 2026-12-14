@@ -7,11 +7,11 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type LeadImportPreviewError struct {
+type RecordImportPreviewError struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The category property
-	category *LeadImportPreviewError_category
+	category *RecordImportPreviewError_category
 	// The code property
 	code *string
 	// The field property
@@ -26,54 +26,54 @@ type LeadImportPreviewError struct {
 	value *string
 }
 
-// NewLeadImportPreviewError instantiates a new LeadImportPreviewError and sets the default values.
-func NewLeadImportPreviewError() *LeadImportPreviewError {
-	m := &LeadImportPreviewError{}
+// NewRecordImportPreviewError instantiates a new RecordImportPreviewError and sets the default values.
+func NewRecordImportPreviewError() *RecordImportPreviewError {
+	m := &RecordImportPreviewError{}
 	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
-// CreateLeadImportPreviewErrorFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateRecordImportPreviewErrorFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateLeadImportPreviewErrorFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewLeadImportPreviewError(), nil
+func CreateRecordImportPreviewErrorFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewRecordImportPreviewError(), nil
 }
 
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *LeadImportPreviewError) GetAdditionalData() map[string]any {
+func (m *RecordImportPreviewError) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
 // GetCategory gets the category property value. The category property
-// returns a *LeadImportPreviewError_category when successful
-func (m *LeadImportPreviewError) GetCategory() *LeadImportPreviewError_category {
+// returns a *RecordImportPreviewError_category when successful
+func (m *RecordImportPreviewError) GetCategory() *RecordImportPreviewError_category {
 	return m.category
 }
 
 // GetCode gets the code property value. The code property
 // returns a *string when successful
-func (m *LeadImportPreviewError) GetCode() *string {
+func (m *RecordImportPreviewError) GetCode() *string {
 	return m.code
 }
 
 // GetField gets the field property value. The field property
 // returns a *string when successful
-func (m *LeadImportPreviewError) GetField() *string {
+func (m *RecordImportPreviewError) GetField() *string {
 	return m.field
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *LeadImportPreviewError) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *RecordImportPreviewError) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["category"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseLeadImportPreviewError_category)
+		val, err := n.GetEnumValue(ParseRecordImportPreviewError_category)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCategory(val.(*LeadImportPreviewError_category))
+			m.SetCategory(val.(*RecordImportPreviewError_category))
 		}
 		return nil
 	}
@@ -142,30 +142,30 @@ func (m *LeadImportPreviewError) GetFieldDeserializers() map[string]func(i878a80
 
 // GetMessage gets the message property value. The message property
 // returns a *string when successful
-func (m *LeadImportPreviewError) GetMessage() *string {
+func (m *RecordImportPreviewError) GetMessage() *string {
 	return m.message
 }
 
 // GetRowNumber gets the rowNumber property value. The rowNumber property
 // returns a *float64 when successful
-func (m *LeadImportPreviewError) GetRowNumber() *float64 {
+func (m *RecordImportPreviewError) GetRowNumber() *float64 {
 	return m.rowNumber
 }
 
 // GetSourceLine gets the sourceLine property value. The sourceLine property
 // returns a *float64 when successful
-func (m *LeadImportPreviewError) GetSourceLine() *float64 {
+func (m *RecordImportPreviewError) GetSourceLine() *float64 {
 	return m.sourceLine
 }
 
 // GetValue gets the value property value. The value property
 // returns a *string when successful
-func (m *LeadImportPreviewError) GetValue() *string {
+func (m *RecordImportPreviewError) GetValue() *string {
 	return m.value
 }
 
 // Serialize serializes information the current object
-func (m *LeadImportPreviewError) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *RecordImportPreviewError) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetCategory() != nil {
 		cast := (*m.GetCategory()).String()
 		err := writer.WriteStringValue("category", &cast)
@@ -219,56 +219,56 @@ func (m *LeadImportPreviewError) Serialize(writer i878a80d2330e89d26896388a3f487
 }
 
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *LeadImportPreviewError) SetAdditionalData(value map[string]any) {
+func (m *RecordImportPreviewError) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
 // SetCategory sets the category property value. The category property
-func (m *LeadImportPreviewError) SetCategory(value *LeadImportPreviewError_category) {
+func (m *RecordImportPreviewError) SetCategory(value *RecordImportPreviewError_category) {
 	m.category = value
 }
 
 // SetCode sets the code property value. The code property
-func (m *LeadImportPreviewError) SetCode(value *string) {
+func (m *RecordImportPreviewError) SetCode(value *string) {
 	m.code = value
 }
 
 // SetField sets the field property value. The field property
-func (m *LeadImportPreviewError) SetField(value *string) {
+func (m *RecordImportPreviewError) SetField(value *string) {
 	m.field = value
 }
 
 // SetMessage sets the message property value. The message property
-func (m *LeadImportPreviewError) SetMessage(value *string) {
+func (m *RecordImportPreviewError) SetMessage(value *string) {
 	m.message = value
 }
 
 // SetRowNumber sets the rowNumber property value. The rowNumber property
-func (m *LeadImportPreviewError) SetRowNumber(value *float64) {
+func (m *RecordImportPreviewError) SetRowNumber(value *float64) {
 	m.rowNumber = value
 }
 
 // SetSourceLine sets the sourceLine property value. The sourceLine property
-func (m *LeadImportPreviewError) SetSourceLine(value *float64) {
+func (m *RecordImportPreviewError) SetSourceLine(value *float64) {
 	m.sourceLine = value
 }
 
 // SetValue sets the value property value. The value property
-func (m *LeadImportPreviewError) SetValue(value *string) {
+func (m *RecordImportPreviewError) SetValue(value *string) {
 	m.value = value
 }
 
-type LeadImportPreviewErrorable interface {
+type RecordImportPreviewErrorable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetCategory() *LeadImportPreviewError_category
+	GetCategory() *RecordImportPreviewError_category
 	GetCode() *string
 	GetField() *string
 	GetMessage() *string
 	GetRowNumber() *float64
 	GetSourceLine() *float64
 	GetValue() *string
-	SetCategory(value *LeadImportPreviewError_category)
+	SetCategory(value *RecordImportPreviewError_category)
 	SetCode(value *string)
 	SetField(value *string)
 	SetMessage(value *string)

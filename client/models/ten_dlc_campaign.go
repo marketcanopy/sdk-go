@@ -68,6 +68,8 @@ type TenDlcCampaign struct {
 	payment TenDlcCampaign_paymentable
 	// The privacyPolicyUrl property
 	privacyPolicyUrl *string
+	// Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+	registration TenDlcCampaign_registrationable
 	// The rejection property
 	rejection TenDlcCampaign_rejectionable
 	// The sampleMessages property
@@ -477,6 +479,16 @@ func (m *TenDlcCampaign) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["registration"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateTenDlcCampaign_registrationFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRegistration(val.(TenDlcCampaign_registrationable))
+		}
+		return nil
+	}
 	res["rejection"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateTenDlcCampaign_rejectionFromDiscriminatorValue)
 		if err != nil {
@@ -678,6 +690,12 @@ func (m *TenDlcCampaign) GetPayment() TenDlcCampaign_paymentable {
 // returns a *string when successful
 func (m *TenDlcCampaign) GetPrivacyPolicyUrl() *string {
 	return m.privacyPolicyUrl
+}
+
+// GetRegistration gets the registration property value. Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+// returns a TenDlcCampaign_registrationable when successful
+func (m *TenDlcCampaign) GetRegistration() TenDlcCampaign_registrationable {
+	return m.registration
 }
 
 // GetRejection gets the rejection property value. The rejection property
@@ -917,6 +935,12 @@ func (m *TenDlcCampaign) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	{
+		err := writer.WriteObjectValue("registration", m.GetRegistration())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("rejection", m.GetRejection())
 		if err != nil {
 			return err
@@ -1125,6 +1149,11 @@ func (m *TenDlcCampaign) SetPrivacyPolicyUrl(value *string) {
 	m.privacyPolicyUrl = value
 }
 
+// SetRegistration sets the registration property value. Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+func (m *TenDlcCampaign) SetRegistration(value TenDlcCampaign_registrationable) {
+	m.registration = value
+}
+
 // SetRejection sets the rejection property value. The rejection property
 func (m *TenDlcCampaign) SetRejection(value TenDlcCampaign_rejectionable) {
 	m.rejection = value
@@ -1197,6 +1226,7 @@ type TenDlcCampaignable interface {
 	GetOrganizationName() *string
 	GetPayment() TenDlcCampaign_paymentable
 	GetPrivacyPolicyUrl() *string
+	GetRegistration() TenDlcCampaign_registrationable
 	GetRejection() TenDlcCampaign_rejectionable
 	GetSampleMessages() []string
 	GetStatus() *TenDlcCampaign_status
@@ -1234,6 +1264,7 @@ type TenDlcCampaignable interface {
 	SetOrganizationName(value *string)
 	SetPayment(value TenDlcCampaign_paymentable)
 	SetPrivacyPolicyUrl(value *string)
+	SetRegistration(value TenDlcCampaign_registrationable)
 	SetRejection(value TenDlcCampaign_rejectionable)
 	SetSampleMessages(value []string)
 	SetStatus(value *TenDlcCampaign_status)

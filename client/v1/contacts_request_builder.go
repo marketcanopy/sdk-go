@@ -27,8 +27,12 @@ type ContactsRequestBuilderGetQueryParameters struct {
 	DateTo *string "uriparametername:\"dateTo\""
 	// Exact E.164 match against the contact fax number (ADR 0406 decision 11).
 	FaxPhone *string "uriparametername:\"faxPhone\""
+	// Saved contact view to apply (ADR 0694 decision 3): a saved view id of refType `contact`
+	FilterId *string "uriparametername:\"filterId\""
 	// Items per page
 	Limit *float64 "uriparametername:\"limit\""
+	// Owner filter (ADR 0694 decision 1): a member id, `me` for the caller, or `none` for contacts with no owner
+	OwnerUserId *string "uriparametername:\"ownerUserId\""
 	// Page number (1-indexed)
 	Page *float64 "uriparametername:\"page\""
 	// Search query
@@ -37,6 +41,12 @@ type ContactsRequestBuilderGetQueryParameters struct {
 	SortBy *string "uriparametername:\"sortBy\""
 	// Sort order
 	SortOrder *ie3cdb0f34e9baec22e0541d46e26a02f1836b9edc0267921ec40d088afdf69ac.GetSortOrderQueryParameterType "uriparametername:\"sortOrder\""
+}
+
+// Bulk the bulk property
+// returns a *ContactsBulkRequestBuilder when successful
+func (m *ContactsRequestBuilder) Bulk() *ContactsBulkRequestBuilder {
+	return NewContactsBulkRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // ByApplication the byApplication property
@@ -67,7 +77,7 @@ func (m *ContactsRequestBuilder) ByLead() *ContactsByLeadRequestBuilder {
 // NewContactsRequestBuilderInternal instantiates a new ContactsRequestBuilder and sets the default values.
 func NewContactsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ContactsRequestBuilder {
 	m := &ContactsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/contacts{?contactPhone*,createdBy*,dateFrom*,dateTo*,faxPhone*,limit*,page*,search*,sortBy*,sortOrder*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/contacts{?contactPhone*,createdBy*,dateFrom*,dateTo*,faxPhone*,filterId*,limit*,ownerUserId*,page*,search*,sortBy*,sortOrder*}", pathParameters),
 	}
 	return m
 }
@@ -77,6 +87,18 @@ func NewContactsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
 	urlParams := make(map[string]string)
 	urlParams["request-raw-url"] = rawUrl
 	return NewContactsRequestBuilderInternal(urlParams, requestAdapter)
+}
+
+// Duplicates the duplicates property
+// returns a *ContactsDuplicatesRequestBuilder when successful
+func (m *ContactsRequestBuilder) Duplicates() *ContactsDuplicatesRequestBuilder {
+	return NewContactsDuplicatesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Export the export property
+// returns a *ContactsExportRequestBuilder when successful
+func (m *ContactsRequestBuilder) Export() *ContactsExportRequestBuilder {
+	return NewContactsExportRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Get lists contacts across the organization with pagination and search. For the contact attached to a specific lead or application, use the by-lead or by-application routes instead.
@@ -100,6 +122,12 @@ func (m *ContactsRequestBuilder) Get(ctx context.Context, requestConfiguration *
 		return nil, nil
 	}
 	return res.(i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.ContactsListResponseable), nil
+}
+
+// Jobs the jobs property
+// returns a *ContactsJobsRequestBuilder when successful
+func (m *ContactsRequestBuilder) Jobs() *ContactsJobsRequestBuilder {
+	return NewContactsJobsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Post creates a standalone contact record. Contacts created as a side effect of a lead or application are written by those flows, not here.

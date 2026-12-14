@@ -20,6 +20,8 @@ type UpdateTenDlcBrand struct {
 	legalForm *UpdateTenDlcBrand_legalForm
 	// The legalName property
 	legalName *string
+	// The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+	phone *string
 	// The state property
 	state *string
 	// The stockExchange property
@@ -127,6 +129,16 @@ func (m *UpdateTenDlcBrand) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["phone"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPhone(val)
+		}
+		return nil
+	}
 	res["state"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -212,6 +224,12 @@ func (m *UpdateTenDlcBrand) GetLegalName() *string {
 	return m.legalName
 }
 
+// GetPhone gets the phone property value. The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+// returns a *string when successful
+func (m *UpdateTenDlcBrand) GetPhone() *string {
+	return m.phone
+}
+
 // GetState gets the state property value. The state property
 // returns a *string when successful
 func (m *UpdateTenDlcBrand) GetState() *string {
@@ -283,6 +301,12 @@ func (m *UpdateTenDlcBrand) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 	}
 	{
 		err := writer.WriteStringValue("legalName", m.GetLegalName())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("phone", m.GetPhone())
 		if err != nil {
 			return err
 		}
@@ -368,6 +392,11 @@ func (m *UpdateTenDlcBrand) SetLegalName(value *string) {
 	m.legalName = value
 }
 
+// SetPhone sets the phone property value. The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+func (m *UpdateTenDlcBrand) SetPhone(value *string) {
+	m.phone = value
+}
+
 // SetState sets the state property value. The state property
 func (m *UpdateTenDlcBrand) SetState(value *string) {
 	m.state = value
@@ -411,6 +440,7 @@ type UpdateTenDlcBrandable interface {
 	GetEin() *string
 	GetLegalForm() *UpdateTenDlcBrand_legalForm
 	GetLegalName() *string
+	GetPhone() *string
 	GetState() *string
 	GetStockExchange() *string
 	GetStockSymbol() *string
@@ -423,6 +453,7 @@ type UpdateTenDlcBrandable interface {
 	SetEin(value *string)
 	SetLegalForm(value *UpdateTenDlcBrand_legalForm)
 	SetLegalName(value *string)
+	SetPhone(value *string)
 	SetState(value *string)
 	SetStockExchange(value *string)
 	SetStockSymbol(value *string)

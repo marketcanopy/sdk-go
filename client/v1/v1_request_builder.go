@@ -69,10 +69,22 @@ func NewV1RequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c9
 	return NewV1RequestBuilderInternal(urlParams, requestAdapter)
 }
 
+// ContactImports the contactImports property
+// returns a *ContactImportsRequestBuilder when successful
+func (m *V1RequestBuilder) ContactImports() *ContactImportsRequestBuilder {
+	return NewContactImportsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Contacts the contacts property
 // returns a *ContactsRequestBuilder when successful
 func (m *V1RequestBuilder) Contacts() *ContactsRequestBuilder {
 	return NewContactsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// ContactSources the contactSources property
+// returns a *ContactSourcesRequestBuilder when successful
+func (m *V1RequestBuilder) ContactSources() *ContactSourcesRequestBuilder {
+	return NewContactSourcesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Conversations the conversations property

@@ -39,6 +39,10 @@ type ContactResponse struct {
 	firstSeenAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The id property
 	id *string
+	// Last inbound or outbound interaction (ADR 0693)
+	lastContactedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Last interaction the contact started (ADR 0693)
+	lastInboundAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The lastName property
 	lastName *string
 	// The lastSeenAt property
@@ -51,10 +55,14 @@ type ContactResponse struct {
 	middleName *string
 	// The organizationId property
 	organizationId *string
+	// Owner (ADR 0694 decision 1); absent when the contact has no owner or its owner is no longer a member
+	ownerUserId *string
 	// The primaryEmail property
 	primaryEmail *string
 	// The primaryPhoneE164 property
 	primaryPhoneE164 *string
+	// The contact tags, sorted by name; set on the list only
+	tags []ContactTagResponseable
 	// The updatedAt property
 	updatedAt *string
 }
@@ -288,6 +296,26 @@ func (m *ContactResponse) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		return nil
 	}
+	res["lastContactedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLastContactedAt(val)
+		}
+		return nil
+	}
+	res["lastInboundAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLastInboundAt(val)
+		}
+		return nil
+	}
 	res["lastName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -348,6 +376,16 @@ func (m *ContactResponse) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		return nil
 	}
+	res["ownerUserId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOwnerUserId(val)
+		}
+		return nil
+	}
 	res["primaryEmail"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -365,6 +403,22 @@ func (m *ContactResponse) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		if val != nil {
 			m.SetPrimaryPhoneE164(val)
+		}
+		return nil
+	}
+	res["tags"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateContactTagResponseFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]ContactTagResponseable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(ContactTagResponseable)
+				}
+			}
+			m.SetTags(res)
 		}
 		return nil
 	}
@@ -397,6 +451,18 @@ func (m *ContactResponse) GetFirstSeenAt() *i336074805fc853987abe6f7fe3ad97a6a6f
 // returns a *string when successful
 func (m *ContactResponse) GetId() *string {
 	return m.id
+}
+
+// GetLastContactedAt gets the lastContactedAt property value. Last inbound or outbound interaction (ADR 0693)
+// returns a *Time when successful
+func (m *ContactResponse) GetLastContactedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.lastContactedAt
+}
+
+// GetLastInboundAt gets the lastInboundAt property value. Last interaction the contact started (ADR 0693)
+// returns a *Time when successful
+func (m *ContactResponse) GetLastInboundAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.lastInboundAt
 }
 
 // GetLastName gets the lastName property value. The lastName property
@@ -435,6 +501,12 @@ func (m *ContactResponse) GetOrganizationId() *string {
 	return m.organizationId
 }
 
+// GetOwnerUserId gets the ownerUserId property value. Owner (ADR 0694 decision 1); absent when the contact has no owner or its owner is no longer a member
+// returns a *string when successful
+func (m *ContactResponse) GetOwnerUserId() *string {
+	return m.ownerUserId
+}
+
 // GetPrimaryEmail gets the primaryEmail property value. The primaryEmail property
 // returns a *string when successful
 func (m *ContactResponse) GetPrimaryEmail() *string {
@@ -445,6 +517,12 @@ func (m *ContactResponse) GetPrimaryEmail() *string {
 // returns a *string when successful
 func (m *ContactResponse) GetPrimaryPhoneE164() *string {
 	return m.primaryPhoneE164
+}
+
+// GetTags gets the tags property value. The contact tags, sorted by name; set on the list only
+// returns a []ContactTagResponseable when successful
+func (m *ContactResponse) GetTags() []ContactTagResponseable {
+	return m.tags
 }
 
 // GetUpdatedAt gets the updatedAt property value. The updatedAt property
@@ -540,6 +618,18 @@ func (m *ContactResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 		}
 	}
 	{
+		err := writer.WriteTimeValue("lastContactedAt", m.GetLastContactedAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("lastInboundAt", m.GetLastInboundAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("lastName", m.GetLastName())
 		if err != nil {
 			return err
@@ -576,6 +666,12 @@ func (m *ContactResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 		}
 	}
 	{
+		err := writer.WriteStringValue("ownerUserId", m.GetOwnerUserId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("primaryEmail", m.GetPrimaryEmail())
 		if err != nil {
 			return err
@@ -583,6 +679,18 @@ func (m *ContactResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 	}
 	{
 		err := writer.WriteStringValue("primaryPhoneE164", m.GetPrimaryPhoneE164())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetTags() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetTags()))
+		for i, v := range m.GetTags() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("tags", cast)
 		if err != nil {
 			return err
 		}
@@ -677,6 +785,16 @@ func (m *ContactResponse) SetId(value *string) {
 	m.id = value
 }
 
+// SetLastContactedAt sets the lastContactedAt property value. Last inbound or outbound interaction (ADR 0693)
+func (m *ContactResponse) SetLastContactedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.lastContactedAt = value
+}
+
+// SetLastInboundAt sets the lastInboundAt property value. Last interaction the contact started (ADR 0693)
+func (m *ContactResponse) SetLastInboundAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.lastInboundAt = value
+}
+
 // SetLastName sets the lastName property value. The lastName property
 func (m *ContactResponse) SetLastName(value *string) {
 	m.lastName = value
@@ -707,6 +825,11 @@ func (m *ContactResponse) SetOrganizationId(value *string) {
 	m.organizationId = value
 }
 
+// SetOwnerUserId sets the ownerUserId property value. Owner (ADR 0694 decision 1); absent when the contact has no owner or its owner is no longer a member
+func (m *ContactResponse) SetOwnerUserId(value *string) {
+	m.ownerUserId = value
+}
+
 // SetPrimaryEmail sets the primaryEmail property value. The primaryEmail property
 func (m *ContactResponse) SetPrimaryEmail(value *string) {
 	m.primaryEmail = value
@@ -715,6 +838,11 @@ func (m *ContactResponse) SetPrimaryEmail(value *string) {
 // SetPrimaryPhoneE164 sets the primaryPhoneE164 property value. The primaryPhoneE164 property
 func (m *ContactResponse) SetPrimaryPhoneE164(value *string) {
 	m.primaryPhoneE164 = value
+}
+
+// SetTags sets the tags property value. The contact tags, sorted by name; set on the list only
+func (m *ContactResponse) SetTags(value []ContactTagResponseable) {
+	m.tags = value
 }
 
 // SetUpdatedAt sets the updatedAt property value. The updatedAt property
@@ -739,14 +867,18 @@ type ContactResponseable interface {
 	GetFirstName() *string
 	GetFirstSeenAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetId() *string
+	GetLastContactedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetLastInboundAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetLastName() *string
 	GetLastSeenAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetLinks() ContactLinksResponseable
 	GetMergedIntoId() *string
 	GetMiddleName() *string
 	GetOrganizationId() *string
+	GetOwnerUserId() *string
 	GetPrimaryEmail() *string
 	GetPrimaryPhoneE164() *string
+	GetTags() []ContactTagResponseable
 	GetUpdatedAt() *string
 	SetAddress(value PostalAddressable)
 	SetAvatarFileId(value *string)
@@ -762,13 +894,17 @@ type ContactResponseable interface {
 	SetFirstName(value *string)
 	SetFirstSeenAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetId(value *string)
+	SetLastContactedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetLastInboundAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetLastName(value *string)
 	SetLastSeenAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetLinks(value ContactLinksResponseable)
 	SetMergedIntoId(value *string)
 	SetMiddleName(value *string)
 	SetOrganizationId(value *string)
+	SetOwnerUserId(value *string)
 	SetPrimaryEmail(value *string)
 	SetPrimaryPhoneE164(value *string)
+	SetTags(value []ContactTagResponseable)
 	SetUpdatedAt(value *string)
 }

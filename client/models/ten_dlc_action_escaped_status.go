@@ -9,6 +9,7 @@ type TenDlcAction_status int
 const (
 	DRAFT_TENDLCACTION_STATUS TenDlcAction_status = iota
 	PENDING_TENDLCACTION_STATUS
+	REGISTRY_TENDLCACTION_STATUS
 	CHANGES_TENDLCACTION_STATUS
 	FAILED_TENDLCACTION_STATUS
 	REGISTERED_TENDLCACTION_STATUS
@@ -19,7 +20,7 @@ const (
 )
 
 func (i TenDlcAction_status) String() string {
-	return []string{"draft", "pending", "changes", "failed", "registered", "suspended", "mno", "active", "expired"}[i]
+	return []string{"draft", "pending", "registry", "changes", "failed", "registered", "suspended", "mno", "active", "expired"}[i]
 }
 
 func ParseTenDlcAction_status(v string) (any, error) {
@@ -29,6 +30,8 @@ func ParseTenDlcAction_status(v string) (any, error) {
 		result = DRAFT_TENDLCACTION_STATUS
 	case "pending":
 		result = PENDING_TENDLCACTION_STATUS
+	case "registry":
+		result = REGISTRY_TENDLCACTION_STATUS
 	case "changes":
 		result = CHANGES_TENDLCACTION_STATUS
 	case "failed":

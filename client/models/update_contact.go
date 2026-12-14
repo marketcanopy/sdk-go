@@ -30,6 +30,8 @@ type UpdateContact struct {
 	lastName *string
 	// The middleName property
 	middleName *string
+	// Owner: an active member of the organization, or null for no owner (ADR 0694 decision 1).
+	ownerUserId *string
 	// The primaryEmail property
 	primaryEmail *string
 	// The primaryPhoneE164 property
@@ -201,6 +203,16 @@ func (m *UpdateContact) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		return nil
 	}
+	res["ownerUserId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOwnerUserId(val)
+		}
+		return nil
+	}
 	res["primaryEmail"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -240,6 +252,12 @@ func (m *UpdateContact) GetLastName() *string {
 // returns a *string when successful
 func (m *UpdateContact) GetMiddleName() *string {
 	return m.middleName
+}
+
+// GetOwnerUserId gets the ownerUserId property value. Owner: an active member of the organization, or null for no owner (ADR 0694 decision 1).
+// returns a *string when successful
+func (m *UpdateContact) GetOwnerUserId() *string {
+	return m.ownerUserId
 }
 
 // GetPrimaryEmail gets the primaryEmail property value. The primaryEmail property
@@ -312,6 +330,12 @@ func (m *UpdateContact) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 	}
 	{
 		err := writer.WriteStringValue("middleName", m.GetMiddleName())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("ownerUserId", m.GetOwnerUserId())
 		if err != nil {
 			return err
 		}
@@ -392,6 +416,11 @@ func (m *UpdateContact) SetMiddleName(value *string) {
 	m.middleName = value
 }
 
+// SetOwnerUserId sets the ownerUserId property value. Owner: an active member of the organization, or null for no owner (ADR 0694 decision 1).
+func (m *UpdateContact) SetOwnerUserId(value *string) {
+	m.ownerUserId = value
+}
+
 // SetPrimaryEmail sets the primaryEmail property value. The primaryEmail property
 func (m *UpdateContact) SetPrimaryEmail(value *string) {
 	m.primaryEmail = value
@@ -415,6 +444,7 @@ type UpdateContactable interface {
 	GetFirstName() *string
 	GetLastName() *string
 	GetMiddleName() *string
+	GetOwnerUserId() *string
 	GetPrimaryEmail() *string
 	GetPrimaryPhoneE164() *string
 	SetAddress(value PostalAddressDtoable)
@@ -427,6 +457,7 @@ type UpdateContactable interface {
 	SetFirstName(value *string)
 	SetLastName(value *string)
 	SetMiddleName(value *string)
+	SetOwnerUserId(value *string)
 	SetPrimaryEmail(value *string)
 	SetPrimaryPhoneE164(value *string)
 }

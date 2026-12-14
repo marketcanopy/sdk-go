@@ -44,6 +44,10 @@ type TenDlcBrand struct {
 	organizationName *string
 	// The payment property
 	payment TenDlcBrand_paymentable
+	// The phone property
+	phone *string
+	// Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+	registration TenDlcBrand_registrationable
 	// The rejection property
 	rejection TenDlcBrand_rejectionable
 	// The state property
@@ -313,6 +317,26 @@ func (m *TenDlcBrand) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		return nil
 	}
+	res["phone"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPhone(val)
+		}
+		return nil
+	}
+	res["registration"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateTenDlcBrand_registrationFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRegistration(val.(TenDlcBrand_registrationable))
+		}
+		return nil
+	}
 	res["rejection"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateTenDlcBrand_rejectionFromDiscriminatorValue)
 		if err != nil {
@@ -500,6 +524,18 @@ func (m *TenDlcBrand) GetPayment() TenDlcBrand_paymentable {
 	return m.payment
 }
 
+// GetPhone gets the phone property value. The phone property
+// returns a *string when successful
+func (m *TenDlcBrand) GetPhone() *string {
+	return m.phone
+}
+
+// GetRegistration gets the registration property value. Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+// returns a TenDlcBrand_registrationable when successful
+func (m *TenDlcBrand) GetRegistration() TenDlcBrand_registrationable {
+	return m.registration
+}
+
 // GetRejection gets the rejection property value. The rejection property
 // returns a TenDlcBrand_rejectionable when successful
 func (m *TenDlcBrand) GetRejection() TenDlcBrand_rejectionable {
@@ -685,6 +721,18 @@ func (m *TenDlcBrand) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 		}
 	}
 	{
+		err := writer.WriteStringValue("phone", m.GetPhone())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("registration", m.GetRegistration())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("rejection", m.GetRejection())
 		if err != nil {
 			return err
@@ -864,6 +912,16 @@ func (m *TenDlcBrand) SetPayment(value TenDlcBrand_paymentable) {
 	m.payment = value
 }
 
+// SetPhone sets the phone property value. The phone property
+func (m *TenDlcBrand) SetPhone(value *string) {
+	m.phone = value
+}
+
+// SetRegistration sets the registration property value. Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+func (m *TenDlcBrand) SetRegistration(value TenDlcBrand_registrationable) {
+	m.registration = value
+}
+
 // SetRejection sets the rejection property value. The rejection property
 func (m *TenDlcBrand) SetRejection(value TenDlcBrand_rejectionable) {
 	m.rejection = value
@@ -949,6 +1007,8 @@ type TenDlcBrandable interface {
 	GetOrganizationId() *string
 	GetOrganizationName() *string
 	GetPayment() TenDlcBrand_paymentable
+	GetPhone() *string
+	GetRegistration() TenDlcBrand_registrationable
 	GetRejection() TenDlcBrand_rejectionable
 	GetState() *string
 	GetStatus() *TenDlcBrand_status
@@ -979,6 +1039,8 @@ type TenDlcBrandable interface {
 	SetOrganizationId(value *string)
 	SetOrganizationName(value *string)
 	SetPayment(value TenDlcBrand_paymentable)
+	SetPhone(value *string)
+	SetRegistration(value TenDlcBrand_registrationable)
 	SetRejection(value TenDlcBrand_rejectionable)
 	SetState(value *string)
 	SetStatus(value *TenDlcBrand_status)
