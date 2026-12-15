@@ -29,7 +29,7 @@ func NewContactsBulkRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee2
 	return NewContactsBulkRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post adds tags, removes tags, assigns an owner or deletes the selected contacts: the ids given, or every contact the list shows for a saved view, search and owner filter. Up to 500 contacts run now; more run in the background, and `GET /contacts/jobs/{jobId}` reports progress. Deleting needs `contacts.delete`, the rest `contacts.update`; without it, only contacts you created are changed.
+// Post adds tags, removes tags, assigns an owner, deletes, sets an email subscription, or enrolls in a contact-triggered workflow (once per contact; needs `workflows.execute`) the selected contacts: the ids given, or every contact the list shows for a saved view, search and owner filter. Up to 500 contacts run now; more run in the background, and `GET /contacts/jobs/{jobId}` reports progress. Deleting needs `contacts.delete`, the rest `contacts.update`; without it, only contacts you created are changed. `set_email_subscription` also needs `email_preferences.patch`, and subscribing needs `consentSource` with `consentAttested: true`.
 // returns a ContactListJobEnvelopeable when successful
 // returns a ErrorEnvelopeResponse error when the service returns a 400 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 401 status code
@@ -54,7 +54,7 @@ func (m *ContactsBulkRequestBuilder) Post(ctx context.Context, body i33036dd3eaa
 	return res.(i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.ContactListJobEnvelopeable), nil
 }
 
-// ToPostRequestInformation adds tags, removes tags, assigns an owner or deletes the selected contacts: the ids given, or every contact the list shows for a saved view, search and owner filter. Up to 500 contacts run now; more run in the background, and `GET /contacts/jobs/{jobId}` reports progress. Deleting needs `contacts.delete`, the rest `contacts.update`; without it, only contacts you created are changed.
+// ToPostRequestInformation adds tags, removes tags, assigns an owner, deletes, sets an email subscription, or enrolls in a contact-triggered workflow (once per contact; needs `workflows.execute`) the selected contacts: the ids given, or every contact the list shows for a saved view, search and owner filter. Up to 500 contacts run now; more run in the background, and `GET /contacts/jobs/{jobId}` reports progress. Deleting needs `contacts.delete`, the rest `contacts.update`; without it, only contacts you created are changed. `set_email_subscription` also needs `email_preferences.patch`, and subscribing needs `consentSource` with `consentAttested: true`.
 // returns a *RequestInformation when successful
 func (m *ContactsBulkRequestBuilder) ToPostRequestInformation(ctx context.Context, body i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.ContactBulkActionable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -10,10 +10,12 @@ const (
 	REMOVE_TAGS_CONTACTLISTJOB_ACTION
 	ASSIGN_OWNER_CONTACTLISTJOB_ACTION
 	DELETE_CONTACTLISTJOB_ACTION
+	SET_EMAIL_SUBSCRIPTION_CONTACTLISTJOB_ACTION
+	ENROLL_WORKFLOW_CONTACTLISTJOB_ACTION
 )
 
 func (i ContactListJob_action) String() string {
-	return []string{"add_tags", "remove_tags", "assign_owner", "delete"}[i]
+	return []string{"add_tags", "remove_tags", "assign_owner", "delete", "set_email_subscription", "enroll_workflow"}[i]
 }
 
 func ParseContactListJob_action(v string) (any, error) {
@@ -27,6 +29,10 @@ func ParseContactListJob_action(v string) (any, error) {
 		result = ASSIGN_OWNER_CONTACTLISTJOB_ACTION
 	case "delete":
 		result = DELETE_CONTACTLISTJOB_ACTION
+	case "set_email_subscription":
+		result = SET_EMAIL_SUBSCRIPTION_CONTACTLISTJOB_ACTION
+	case "enroll_workflow":
+		result = ENROLL_WORKFLOW_CONTACTLISTJOB_ACTION
 	default:
 		return nil, nil
 	}

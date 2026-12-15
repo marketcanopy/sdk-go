@@ -37,10 +37,12 @@ const (
 	BILLINGRUN_SCOPEDFILE_REFTYPE
 	EDITORDOCUMENT_SCOPEDFILE_REFTYPE
 	DESIGN_SCOPEDFILE_REFTYPE
+	SERVICENOTICE_SCOPEDFILE_REFTYPE
+	EMAILCAMPAIGN_SCOPEDFILE_REFTYPE
 )
 
 func (i ScopedFile_refType) String() string {
-	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design"}[i]
+	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign"}[i]
 }
 
 func ParseScopedFile_refType(v string) (any, error) {
@@ -106,6 +108,10 @@ func ParseScopedFile_refType(v string) (any, error) {
 		result = EDITORDOCUMENT_SCOPEDFILE_REFTYPE
 	case "Design":
 		result = DESIGN_SCOPEDFILE_REFTYPE
+	case "ServiceNotice":
+		result = SERVICENOTICE_SCOPEDFILE_REFTYPE
+	case "EmailCampaign":
+		result = EMAILCAMPAIGN_SCOPEDFILE_REFTYPE
 	default:
 		return nil, nil
 	}

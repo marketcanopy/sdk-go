@@ -37,10 +37,12 @@ const (
 	BILLINGRUN_INVOICE_REFTYPE
 	EDITORDOCUMENT_INVOICE_REFTYPE
 	DESIGN_INVOICE_REFTYPE
+	SERVICENOTICE_INVOICE_REFTYPE
+	EMAILCAMPAIGN_INVOICE_REFTYPE
 )
 
 func (i Invoice_refType) String() string {
-	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design"}[i]
+	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign"}[i]
 }
 
 func ParseInvoice_refType(v string) (any, error) {
@@ -106,6 +108,10 @@ func ParseInvoice_refType(v string) (any, error) {
 		result = EDITORDOCUMENT_INVOICE_REFTYPE
 	case "Design":
 		result = DESIGN_INVOICE_REFTYPE
+	case "ServiceNotice":
+		result = SERVICENOTICE_INVOICE_REFTYPE
+	case "EmailCampaign":
+		result = EMAILCAMPAIGN_INVOICE_REFTYPE
 	default:
 		return nil, nil
 	}

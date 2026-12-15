@@ -37,10 +37,12 @@ const (
 	BILLINGRUN_ACTIVITYLISTITEM_REFTYPE
 	EDITORDOCUMENT_ACTIVITYLISTITEM_REFTYPE
 	DESIGN_ACTIVITYLISTITEM_REFTYPE
+	SERVICENOTICE_ACTIVITYLISTITEM_REFTYPE
+	EMAILCAMPAIGN_ACTIVITYLISTITEM_REFTYPE
 )
 
 func (i ActivityListItem_refType) String() string {
-	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design"}[i]
+	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign"}[i]
 }
 
 func ParseActivityListItem_refType(v string) (any, error) {
@@ -106,6 +108,10 @@ func ParseActivityListItem_refType(v string) (any, error) {
 		result = EDITORDOCUMENT_ACTIVITYLISTITEM_REFTYPE
 	case "Design":
 		result = DESIGN_ACTIVITYLISTITEM_REFTYPE
+	case "ServiceNotice":
+		result = SERVICENOTICE_ACTIVITYLISTITEM_REFTYPE
+	case "EmailCampaign":
+		result = EMAILCAMPAIGN_ACTIVITYLISTITEM_REFTYPE
 	default:
 		return nil, nil
 	}

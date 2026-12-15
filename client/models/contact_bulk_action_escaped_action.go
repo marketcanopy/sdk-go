@@ -10,10 +10,12 @@ const (
 	REMOVE_TAGS_CONTACTBULKACTION_ACTION
 	ASSIGN_OWNER_CONTACTBULKACTION_ACTION
 	DELETE_CONTACTBULKACTION_ACTION
+	SET_EMAIL_SUBSCRIPTION_CONTACTBULKACTION_ACTION
+	ENROLL_WORKFLOW_CONTACTBULKACTION_ACTION
 )
 
 func (i ContactBulkAction_action) String() string {
-	return []string{"add_tags", "remove_tags", "assign_owner", "delete"}[i]
+	return []string{"add_tags", "remove_tags", "assign_owner", "delete", "set_email_subscription", "enroll_workflow"}[i]
 }
 
 func ParseContactBulkAction_action(v string) (any, error) {
@@ -27,6 +29,10 @@ func ParseContactBulkAction_action(v string) (any, error) {
 		result = ASSIGN_OWNER_CONTACTBULKACTION_ACTION
 	case "delete":
 		result = DELETE_CONTACTBULKACTION_ACTION
+	case "set_email_subscription":
+		result = SET_EMAIL_SUBSCRIPTION_CONTACTBULKACTION_ACTION
+	case "enroll_workflow":
+		result = ENROLL_WORKFLOW_CONTACTBULKACTION_ACTION
 	default:
 		return nil, nil
 	}

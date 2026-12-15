@@ -36,10 +36,12 @@ const (
 	BILLINGRUN_CREATEACTIVITY_REFTYPE
 	EDITORDOCUMENT_CREATEACTIVITY_REFTYPE
 	DESIGN_CREATEACTIVITY_REFTYPE
+	SERVICENOTICE_CREATEACTIVITY_REFTYPE
+	EMAILCAMPAIGN_CREATEACTIVITY_REFTYPE
 )
 
 func (i CreateActivity_refType) String() string {
-	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design"}[i]
+	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign"}[i]
 }
 
 func ParseCreateActivity_refType(v string) (any, error) {
@@ -105,6 +107,10 @@ func ParseCreateActivity_refType(v string) (any, error) {
 		result = EDITORDOCUMENT_CREATEACTIVITY_REFTYPE
 	case "Design":
 		result = DESIGN_CREATEACTIVITY_REFTYPE
+	case "ServiceNotice":
+		result = SERVICENOTICE_CREATEACTIVITY_REFTYPE
+	case "EmailCampaign":
+		result = EMAILCAMPAIGN_CREATEACTIVITY_REFTYPE
 	default:
 		return nil, nil
 	}

@@ -37,10 +37,12 @@ const (
 	BILLINGRUN_INITIATEUPLOADDTO_REFTYPE
 	EDITORDOCUMENT_INITIATEUPLOADDTO_REFTYPE
 	DESIGN_INITIATEUPLOADDTO_REFTYPE
+	SERVICENOTICE_INITIATEUPLOADDTO_REFTYPE
+	EMAILCAMPAIGN_INITIATEUPLOADDTO_REFTYPE
 )
 
 func (i InitiateUploadDto_refType) String() string {
-	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design"}[i]
+	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign"}[i]
 }
 
 func ParseInitiateUploadDto_refType(v string) (any, error) {
@@ -106,6 +108,10 @@ func ParseInitiateUploadDto_refType(v string) (any, error) {
 		result = EDITORDOCUMENT_INITIATEUPLOADDTO_REFTYPE
 	case "Design":
 		result = DESIGN_INITIATEUPLOADDTO_REFTYPE
+	case "ServiceNotice":
+		result = SERVICENOTICE_INITIATEUPLOADDTO_REFTYPE
+	case "EmailCampaign":
+		result = EMAILCAMPAIGN_INITIATEUPLOADDTO_REFTYPE
 	default:
 		return nil, nil
 	}

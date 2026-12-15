@@ -36,10 +36,12 @@ const (
 	BILLINGRUN_GETREFTYPEQUERYPARAMETERTYPE
 	EDITORDOCUMENT_GETREFTYPEQUERYPARAMETERTYPE
 	DESIGN_GETREFTYPEQUERYPARAMETERTYPE
+	SERVICENOTICE_GETREFTYPEQUERYPARAMETERTYPE
+	EMAILCAMPAIGN_GETREFTYPEQUERYPARAMETERTYPE
 )
 
 func (i GetRefTypeQueryParameterType) String() string {
-	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design"}[i]
+	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign"}[i]
 }
 
 func ParseGetRefTypeQueryParameterType(v string) (any, error) {
@@ -105,6 +107,10 @@ func ParseGetRefTypeQueryParameterType(v string) (any, error) {
 		result = EDITORDOCUMENT_GETREFTYPEQUERYPARAMETERTYPE
 	case "Design":
 		result = DESIGN_GETREFTYPEQUERYPARAMETERTYPE
+	case "ServiceNotice":
+		result = SERVICENOTICE_GETREFTYPEQUERYPARAMETERTYPE
+	case "EmailCampaign":
+		result = EMAILCAMPAIGN_GETREFTYPEQUERYPARAMETERTYPE
 	default:
 		return nil, nil
 	}

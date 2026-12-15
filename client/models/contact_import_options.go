@@ -18,6 +18,8 @@ type ContactImportOptions struct {
 	overwrite []ContactImportOptions_overwrite
 	// The source property
 	source *ContactImportOptions_source
+	// Subscribe every row with an email to a subscription type, with consent you attest to. Needs email_preferences.patch.
+	subscribe ContactImportSubscribeOptionsable
 	// Tag names added to every imported contact
 	tags []string
 }
@@ -107,6 +109,16 @@ func (m *ContactImportOptions) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["subscribe"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContactImportSubscribeOptionsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSubscribe(val.(ContactImportSubscribeOptionsable))
+		}
+		return nil
+	}
 	res["tags"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfPrimitiveValues("string")
 		if err != nil {
@@ -144,6 +156,12 @@ func (m *ContactImportOptions) GetSource() *ContactImportOptions_source {
 	return m.source
 }
 
+// GetSubscribe gets the subscribe property value. Subscribe every row with an email to a subscription type, with consent you attest to. Needs email_preferences.patch.
+// returns a ContactImportSubscribeOptionsable when successful
+func (m *ContactImportOptions) GetSubscribe() ContactImportSubscribeOptionsable {
+	return m.subscribe
+}
+
 // GetTags gets the tags property value. Tag names added to every imported contact
 // returns a []string when successful
 func (m *ContactImportOptions) GetTags() []string {
@@ -173,6 +191,12 @@ func (m *ContactImportOptions) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	if m.GetSource() != nil {
 		cast := (*m.GetSource()).String()
 		err := writer.WriteStringValue("source", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("subscribe", m.GetSubscribe())
 		if err != nil {
 			return err
 		}
@@ -217,6 +241,11 @@ func (m *ContactImportOptions) SetSource(value *ContactImportOptions_source) {
 	m.source = value
 }
 
+// SetSubscribe sets the subscribe property value. Subscribe every row with an email to a subscription type, with consent you attest to. Needs email_preferences.patch.
+func (m *ContactImportOptions) SetSubscribe(value ContactImportSubscribeOptionsable) {
+	m.subscribe = value
+}
+
 // SetTags sets the tags property value. Tag names added to every imported contact
 func (m *ContactImportOptions) SetTags(value []string) {
 	m.tags = value
@@ -229,10 +258,12 @@ type ContactImportOptionsable interface {
 	GetMatchOn() []ContactImportOptions_matchOn
 	GetOverwrite() []ContactImportOptions_overwrite
 	GetSource() *ContactImportOptions_source
+	GetSubscribe() ContactImportSubscribeOptionsable
 	GetTags() []string
 	SetDefaultCountry(value *string)
 	SetMatchOn(value []ContactImportOptions_matchOn)
 	SetOverwrite(value []ContactImportOptions_overwrite)
 	SetSource(value *ContactImportOptions_source)
+	SetSubscribe(value ContactImportSubscribeOptionsable)
 	SetTags(value []string)
 }

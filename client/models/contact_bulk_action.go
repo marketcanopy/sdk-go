@@ -12,12 +12,22 @@ type ContactBulkAction struct {
 	action *ContactBulkAction_action
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// set_email_subscription to subscribed: must be true, confirming every selected contact consented this way
+	consentAttested *bool
+	// set_email_subscription to subscribed: how these contacts consented. You attest to it; it is stored on every address with your user id.
+	consentSource *ContactBulkAction_consentSource
 	// assign_owner: an active member, or null for no owner
 	ownerUserId *string
 	// The selection property
 	selection ContactSelectionable
+	// set_email_subscription: the status for each contact's email
+	subscriptionStatus *ContactBulkAction_subscriptionStatus
+	// set_email_subscription: the subscription type; the organization's default when absent
+	subscriptionTypeId *string
 	// add_tags and remove_tags: the tags
 	tagIds []string
+	// enroll_workflow: a published workflow that starts on a contact trigger. Each selected contact is enrolled once; one already in the workflow is left as it is. Needs `workflows.execute`.
+	workflowId *string
 }
 
 // NewContactBulkAction instantiates a new ContactBulkAction and sets the default values.
@@ -45,6 +55,18 @@ func (m *ContactBulkAction) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetConsentAttested gets the consentAttested property value. set_email_subscription to subscribed: must be true, confirming every selected contact consented this way
+// returns a *bool when successful
+func (m *ContactBulkAction) GetConsentAttested() *bool {
+	return m.consentAttested
+}
+
+// GetConsentSource gets the consentSource property value. set_email_subscription to subscribed: how these contacts consented. You attest to it; it is stored on every address with your user id.
+// returns a *ContactBulkAction_consentSource when successful
+func (m *ContactBulkAction) GetConsentSource() *ContactBulkAction_consentSource {
+	return m.consentSource
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *ContactBulkAction) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -56,6 +78,26 @@ func (m *ContactBulkAction) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		if val != nil {
 			m.SetAction(val.(*ContactBulkAction_action))
+		}
+		return nil
+	}
+	res["consentAttested"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetConsentAttested(val)
+		}
+		return nil
+	}
+	res["consentSource"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseContactBulkAction_consentSource)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetConsentSource(val.(*ContactBulkAction_consentSource))
 		}
 		return nil
 	}
@@ -79,6 +121,26 @@ func (m *ContactBulkAction) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["subscriptionStatus"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseContactBulkAction_subscriptionStatus)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSubscriptionStatus(val.(*ContactBulkAction_subscriptionStatus))
+		}
+		return nil
+	}
+	res["subscriptionTypeId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSubscriptionTypeId(val)
+		}
+		return nil
+	}
 	res["tagIds"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfPrimitiveValues("string")
 		if err != nil {
@@ -92,6 +154,16 @@ func (m *ContactBulkAction) GetFieldDeserializers() map[string]func(i878a80d2330
 				}
 			}
 			m.SetTagIds(res)
+		}
+		return nil
+	}
+	res["workflowId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetWorkflowId(val)
 		}
 		return nil
 	}
@@ -110,10 +182,28 @@ func (m *ContactBulkAction) GetSelection() ContactSelectionable {
 	return m.selection
 }
 
+// GetSubscriptionStatus gets the subscriptionStatus property value. set_email_subscription: the status for each contact's email
+// returns a *ContactBulkAction_subscriptionStatus when successful
+func (m *ContactBulkAction) GetSubscriptionStatus() *ContactBulkAction_subscriptionStatus {
+	return m.subscriptionStatus
+}
+
+// GetSubscriptionTypeId gets the subscriptionTypeId property value. set_email_subscription: the subscription type; the organization's default when absent
+// returns a *string when successful
+func (m *ContactBulkAction) GetSubscriptionTypeId() *string {
+	return m.subscriptionTypeId
+}
+
 // GetTagIds gets the tagIds property value. add_tags and remove_tags: the tags
 // returns a []string when successful
 func (m *ContactBulkAction) GetTagIds() []string {
 	return m.tagIds
+}
+
+// GetWorkflowId gets the workflowId property value. enroll_workflow: a published workflow that starts on a contact trigger. Each selected contact is enrolled once; one already in the workflow is left as it is. Needs `workflows.execute`.
+// returns a *string when successful
+func (m *ContactBulkAction) GetWorkflowId() *string {
+	return m.workflowId
 }
 
 // Serialize serializes information the current object
@@ -121,6 +211,19 @@ func (m *ContactBulkAction) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 	if m.GetAction() != nil {
 		cast := (*m.GetAction()).String()
 		err := writer.WriteStringValue("action", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("consentAttested", m.GetConsentAttested())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetConsentSource() != nil {
+		cast := (*m.GetConsentSource()).String()
+		err := writer.WriteStringValue("consentSource", &cast)
 		if err != nil {
 			return err
 		}
@@ -137,8 +240,27 @@ func (m *ContactBulkAction) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 			return err
 		}
 	}
+	if m.GetSubscriptionStatus() != nil {
+		cast := (*m.GetSubscriptionStatus()).String()
+		err := writer.WriteStringValue("subscriptionStatus", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("subscriptionTypeId", m.GetSubscriptionTypeId())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetTagIds() != nil {
 		err := writer.WriteCollectionOfStringValues("tagIds", m.GetTagIds())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("workflowId", m.GetWorkflowId())
 		if err != nil {
 			return err
 		}
@@ -162,6 +284,16 @@ func (m *ContactBulkAction) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetConsentAttested sets the consentAttested property value. set_email_subscription to subscribed: must be true, confirming every selected contact consented this way
+func (m *ContactBulkAction) SetConsentAttested(value *bool) {
+	m.consentAttested = value
+}
+
+// SetConsentSource sets the consentSource property value. set_email_subscription to subscribed: how these contacts consented. You attest to it; it is stored on every address with your user id.
+func (m *ContactBulkAction) SetConsentSource(value *ContactBulkAction_consentSource) {
+	m.consentSource = value
+}
+
 // SetOwnerUserId sets the ownerUserId property value. assign_owner: an active member, or null for no owner
 func (m *ContactBulkAction) SetOwnerUserId(value *string) {
 	m.ownerUserId = value
@@ -172,20 +304,45 @@ func (m *ContactBulkAction) SetSelection(value ContactSelectionable) {
 	m.selection = value
 }
 
+// SetSubscriptionStatus sets the subscriptionStatus property value. set_email_subscription: the status for each contact's email
+func (m *ContactBulkAction) SetSubscriptionStatus(value *ContactBulkAction_subscriptionStatus) {
+	m.subscriptionStatus = value
+}
+
+// SetSubscriptionTypeId sets the subscriptionTypeId property value. set_email_subscription: the subscription type; the organization's default when absent
+func (m *ContactBulkAction) SetSubscriptionTypeId(value *string) {
+	m.subscriptionTypeId = value
+}
+
 // SetTagIds sets the tagIds property value. add_tags and remove_tags: the tags
 func (m *ContactBulkAction) SetTagIds(value []string) {
 	m.tagIds = value
+}
+
+// SetWorkflowId sets the workflowId property value. enroll_workflow: a published workflow that starts on a contact trigger. Each selected contact is enrolled once; one already in the workflow is left as it is. Needs `workflows.execute`.
+func (m *ContactBulkAction) SetWorkflowId(value *string) {
+	m.workflowId = value
 }
 
 type ContactBulkActionable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAction() *ContactBulkAction_action
+	GetConsentAttested() *bool
+	GetConsentSource() *ContactBulkAction_consentSource
 	GetOwnerUserId() *string
 	GetSelection() ContactSelectionable
+	GetSubscriptionStatus() *ContactBulkAction_subscriptionStatus
+	GetSubscriptionTypeId() *string
 	GetTagIds() []string
+	GetWorkflowId() *string
 	SetAction(value *ContactBulkAction_action)
+	SetConsentAttested(value *bool)
+	SetConsentSource(value *ContactBulkAction_consentSource)
 	SetOwnerUserId(value *string)
 	SetSelection(value ContactSelectionable)
+	SetSubscriptionStatus(value *ContactBulkAction_subscriptionStatus)
+	SetSubscriptionTypeId(value *string)
 	SetTagIds(value []string)
+	SetWorkflowId(value *string)
 }

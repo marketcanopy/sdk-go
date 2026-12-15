@@ -12,10 +12,11 @@ const (
 	POLICIES_WORKFLOWMANUALRUNRESULT_ENTITYTYPE
 	ACTIVITIES_WORKFLOWMANUALRUNRESULT_ENTITYTYPE
 	USERS_WORKFLOWMANUALRUNRESULT_ENTITYTYPE
+	CONTACTS_WORKFLOWMANUALRUNRESULT_ENTITYTYPE
 )
 
 func (i WorkflowManualRunResult_entityType) String() string {
-	return []string{"leads", "applications", "quotes", "policies", "activities", "users"}[i]
+	return []string{"leads", "applications", "quotes", "policies", "activities", "users", "contacts"}[i]
 }
 
 func ParseWorkflowManualRunResult_entityType(v string) (any, error) {
@@ -33,6 +34,8 @@ func ParseWorkflowManualRunResult_entityType(v string) (any, error) {
 		result = ACTIVITIES_WORKFLOWMANUALRUNRESULT_ENTITYTYPE
 	case "users":
 		result = USERS_WORKFLOWMANUALRUNRESULT_ENTITYTYPE
+	case "contacts":
+		result = CONTACTS_WORKFLOWMANUALRUNRESULT_ENTITYTYPE
 	default:
 		return nil, nil
 	}
