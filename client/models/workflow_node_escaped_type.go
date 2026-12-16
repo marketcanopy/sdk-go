@@ -14,6 +14,7 @@ const (
 	CONDITION_SWITCH_WORKFLOWNODE_TYPE
 	ACTION_SEND_EMAIL_WORKFLOWNODE_TYPE
 	ACTION_SEND_SMS_WORKFLOWNODE_TYPE
+	ACTION_SEND_MARKETING_EMAIL_WORKFLOWNODE_TYPE
 	ACTION_QUEUE_EMAIL_DRAFT_WORKFLOWNODE_TYPE
 	ACTION_QUEUE_SMS_DRAFT_WORKFLOWNODE_TYPE
 	ACTION_SEND_QUOTE_EMAIL_WORKFLOWNODE_TYPE
@@ -32,7 +33,7 @@ const (
 )
 
 func (i WorkflowNode_type) String() string {
-	return []string{"trigger_manual", "trigger_event", "trigger_schedule", "condition", "condition_switch", "action_send_email", "action_send_sms", "action_queue_email_draft", "action_queue_sms_draft", "action_send_quote_email", "action_apply_tag", "action_remove_tag", "action_update_stage", "action_update_status", "action_wait", "action_end", "action_lookup", "action_get_carrier_quote", "action_bind_policy", "action_run_browser_agent", "action_create_task", "action_update_task"}[i]
+	return []string{"trigger_manual", "trigger_event", "trigger_schedule", "condition", "condition_switch", "action_send_email", "action_send_sms", "action_send_marketing_email", "action_queue_email_draft", "action_queue_sms_draft", "action_send_quote_email", "action_apply_tag", "action_remove_tag", "action_update_stage", "action_update_status", "action_wait", "action_end", "action_lookup", "action_get_carrier_quote", "action_bind_policy", "action_run_browser_agent", "action_create_task", "action_update_task"}[i]
 }
 
 func ParseWorkflowNode_type(v string) (any, error) {
@@ -52,6 +53,8 @@ func ParseWorkflowNode_type(v string) (any, error) {
 		result = ACTION_SEND_EMAIL_WORKFLOWNODE_TYPE
 	case "action_send_sms":
 		result = ACTION_SEND_SMS_WORKFLOWNODE_TYPE
+	case "action_send_marketing_email":
+		result = ACTION_SEND_MARKETING_EMAIL_WORKFLOWNODE_TYPE
 	case "action_queue_email_draft":
 		result = ACTION_QUEUE_EMAIL_DRAFT_WORKFLOWNODE_TYPE
 	case "action_queue_sms_draft":

@@ -34,6 +34,8 @@ type CreateForm struct {
 	slug *string
 	// The status property
 	status *CreateForm_status
+	// The subscribe property
+	subscribe FormSubscribeInputable
 	// The ui property
 	ui FormUiable
 }
@@ -213,6 +215,16 @@ func (m *CreateForm) GetFieldDeserializers() map[string]func(i878a80d2330e89d268
 		}
 		return nil
 	}
+	res["subscribe"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateFormSubscribeInputFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSubscribe(val.(FormSubscribeInputable))
+		}
+		return nil
+	}
 	res["ui"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateFormUiFromDiscriminatorValue)
 		if err != nil {
@@ -266,6 +278,12 @@ func (m *CreateForm) GetSlug() *string {
 // returns a *CreateForm_status when successful
 func (m *CreateForm) GetStatus() *CreateForm_status {
 	return m.status
+}
+
+// GetSubscribe gets the subscribe property value. The subscribe property
+// returns a FormSubscribeInputable when successful
+func (m *CreateForm) GetSubscribe() FormSubscribeInputable {
+	return m.subscribe
 }
 
 // GetUi gets the ui property value. The ui property
@@ -350,6 +368,12 @@ func (m *CreateForm) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c
 		}
 	}
 	{
+		err := writer.WriteObjectValue("subscribe", m.GetSubscribe())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("ui", m.GetUi())
 		if err != nil {
 			return err
@@ -429,6 +453,11 @@ func (m *CreateForm) SetStatus(value *CreateForm_status) {
 	m.status = value
 }
 
+// SetSubscribe sets the subscribe property value. The subscribe property
+func (m *CreateForm) SetSubscribe(value FormSubscribeInputable) {
+	m.subscribe = value
+}
+
 // SetUi sets the ui property value. The ui property
 func (m *CreateForm) SetUi(value FormUiable) {
 	m.ui = value
@@ -449,6 +478,7 @@ type CreateFormable interface {
 	GetScheduling() FormSchedulingable
 	GetSlug() *string
 	GetStatus() *CreateForm_status
+	GetSubscribe() FormSubscribeInputable
 	GetUi() FormUiable
 	SetAccess(value FormAccessable)
 	SetBrand(value FormBrandInputable)
@@ -462,5 +492,6 @@ type CreateFormable interface {
 	SetScheduling(value FormSchedulingable)
 	SetSlug(value *string)
 	SetStatus(value *CreateForm_status)
+	SetSubscribe(value FormSubscribeInputable)
 	SetUi(value FormUiable)
 }

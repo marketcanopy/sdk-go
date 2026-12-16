@@ -41,6 +41,8 @@ type Form struct {
 	slug *string
 	// The status property
 	status *Form_status
+	// The subscribe property
+	subscribe FormSubscribeable
 	// The ui property
 	ui FormUiConfigable
 	// Last update timestamp
@@ -258,6 +260,16 @@ func (m *Form) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		return nil
 	}
+	res["subscribe"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateFormSubscribeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSubscribe(val.(FormSubscribeable))
+		}
+		return nil
+	}
 	res["ui"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateFormUiConfigFromDiscriminatorValue)
 		if err != nil {
@@ -333,6 +345,12 @@ func (m *Form) GetSlug() *string {
 // returns a *Form_status when successful
 func (m *Form) GetStatus() *Form_status {
 	return m.status
+}
+
+// GetSubscribe gets the subscribe property value. The subscribe property
+// returns a FormSubscribeable when successful
+func (m *Form) GetSubscribe() FormSubscribeable {
+	return m.subscribe
 }
 
 // GetUi gets the ui property value. The ui property
@@ -441,6 +459,12 @@ func (m *Form) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 		}
 	}
 	{
+		err := writer.WriteObjectValue("subscribe", m.GetSubscribe())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("ui", m.GetUi())
 		if err != nil {
 			return err
@@ -541,6 +565,11 @@ func (m *Form) SetStatus(value *Form_status) {
 	m.status = value
 }
 
+// SetSubscribe sets the subscribe property value. The subscribe property
+func (m *Form) SetSubscribe(value FormSubscribeable) {
+	m.subscribe = value
+}
+
 // SetUi sets the ui property value. The ui property
 func (m *Form) SetUi(value FormUiConfigable) {
 	m.ui = value
@@ -569,6 +598,7 @@ type Formable interface {
 	GetScheduling() FormSchedulingable
 	GetSlug() *string
 	GetStatus() *Form_status
+	GetSubscribe() FormSubscribeable
 	GetUi() FormUiConfigable
 	GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetAccess(value FormAccessable)
@@ -586,6 +616,7 @@ type Formable interface {
 	SetScheduling(value FormSchedulingable)
 	SetSlug(value *string)
 	SetStatus(value *Form_status)
+	SetSubscribe(value FormSubscribeable)
 	SetUi(value FormUiConfigable)
 	SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }
