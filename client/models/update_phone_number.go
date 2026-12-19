@@ -12,8 +12,12 @@ type UpdatePhoneNumber struct {
 	additionalData map[string]any
 	// The label property
 	label *string
+	// Who may present this number as their outbound caller ID in "Call as", whatever its inbound routing (ADR 0702). Pass null to remove the setting; omit to leave it unchanged.
+	outboundCallers UpdatePhoneNumber_outboundCallersable
 	// The agent that answers inbound SMS to this number (ADR 0423). Pass null to remove it; omit to leave unchanged. Refused unless the number receives SMS and can send it.
 	smsAgent UpdatePhoneNumber_smsAgentable
+	// When this number is a member's work number: who reads new text threads on it. `private` (the default when unset): the member and admins; `team`: everyone with the SMS inbox (ADR 0704).
+	smsVisibility *UpdatePhoneNumber_smsVisibility
 	// VoIP routing destination for inbound calls. Pass null to clear routing; omit to leave unchanged.
 	voipDestination UpdatePhoneNumber_voipDestinationable
 }
@@ -51,6 +55,16 @@ func (m *UpdatePhoneNumber) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["outboundCallers"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateUpdatePhoneNumber_outboundCallersFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOutboundCallers(val.(UpdatePhoneNumber_outboundCallersable))
+		}
+		return nil
+	}
 	res["smsAgent"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateUpdatePhoneNumber_smsAgentFromDiscriminatorValue)
 		if err != nil {
@@ -58,6 +72,16 @@ func (m *UpdatePhoneNumber) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		if val != nil {
 			m.SetSmsAgent(val.(UpdatePhoneNumber_smsAgentable))
+		}
+		return nil
+	}
+	res["smsVisibility"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseUpdatePhoneNumber_smsVisibility)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSmsVisibility(val.(*UpdatePhoneNumber_smsVisibility))
 		}
 		return nil
 	}
@@ -80,10 +104,22 @@ func (m *UpdatePhoneNumber) GetLabel() *string {
 	return m.label
 }
 
+// GetOutboundCallers gets the outboundCallers property value. Who may present this number as their outbound caller ID in "Call as", whatever its inbound routing (ADR 0702). Pass null to remove the setting; omit to leave it unchanged.
+// returns a UpdatePhoneNumber_outboundCallersable when successful
+func (m *UpdatePhoneNumber) GetOutboundCallers() UpdatePhoneNumber_outboundCallersable {
+	return m.outboundCallers
+}
+
 // GetSmsAgent gets the smsAgent property value. The agent that answers inbound SMS to this number (ADR 0423). Pass null to remove it; omit to leave unchanged. Refused unless the number receives SMS and can send it.
 // returns a UpdatePhoneNumber_smsAgentable when successful
 func (m *UpdatePhoneNumber) GetSmsAgent() UpdatePhoneNumber_smsAgentable {
 	return m.smsAgent
+}
+
+// GetSmsVisibility gets the smsVisibility property value. When this number is a member's work number: who reads new text threads on it. `private` (the default when unset): the member and admins; `team`: everyone with the SMS inbox (ADR 0704).
+// returns a *UpdatePhoneNumber_smsVisibility when successful
+func (m *UpdatePhoneNumber) GetSmsVisibility() *UpdatePhoneNumber_smsVisibility {
+	return m.smsVisibility
 }
 
 // GetVoipDestination gets the voipDestination property value. VoIP routing destination for inbound calls. Pass null to clear routing; omit to leave unchanged.
@@ -101,7 +137,20 @@ func (m *UpdatePhoneNumber) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 		}
 	}
 	{
+		err := writer.WriteObjectValue("outboundCallers", m.GetOutboundCallers())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("smsAgent", m.GetSmsAgent())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetSmsVisibility() != nil {
+		cast := (*m.GetSmsVisibility()).String()
+		err := writer.WriteStringValue("smsVisibility", &cast)
 		if err != nil {
 			return err
 		}
@@ -131,9 +180,19 @@ func (m *UpdatePhoneNumber) SetLabel(value *string) {
 	m.label = value
 }
 
+// SetOutboundCallers sets the outboundCallers property value. Who may present this number as their outbound caller ID in "Call as", whatever its inbound routing (ADR 0702). Pass null to remove the setting; omit to leave it unchanged.
+func (m *UpdatePhoneNumber) SetOutboundCallers(value UpdatePhoneNumber_outboundCallersable) {
+	m.outboundCallers = value
+}
+
 // SetSmsAgent sets the smsAgent property value. The agent that answers inbound SMS to this number (ADR 0423). Pass null to remove it; omit to leave unchanged. Refused unless the number receives SMS and can send it.
 func (m *UpdatePhoneNumber) SetSmsAgent(value UpdatePhoneNumber_smsAgentable) {
 	m.smsAgent = value
+}
+
+// SetSmsVisibility sets the smsVisibility property value. When this number is a member's work number: who reads new text threads on it. `private` (the default when unset): the member and admins; `team`: everyone with the SMS inbox (ADR 0704).
+func (m *UpdatePhoneNumber) SetSmsVisibility(value *UpdatePhoneNumber_smsVisibility) {
+	m.smsVisibility = value
 }
 
 // SetVoipDestination sets the voipDestination property value. VoIP routing destination for inbound calls. Pass null to clear routing; omit to leave unchanged.
@@ -145,9 +204,13 @@ type UpdatePhoneNumberable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetLabel() *string
+	GetOutboundCallers() UpdatePhoneNumber_outboundCallersable
 	GetSmsAgent() UpdatePhoneNumber_smsAgentable
+	GetSmsVisibility() *UpdatePhoneNumber_smsVisibility
 	GetVoipDestination() UpdatePhoneNumber_voipDestinationable
 	SetLabel(value *string)
+	SetOutboundCallers(value UpdatePhoneNumber_outboundCallersable)
 	SetSmsAgent(value UpdatePhoneNumber_smsAgentable)
+	SetSmsVisibility(value *UpdatePhoneNumber_smsVisibility)
 	SetVoipDestination(value UpdatePhoneNumber_voipDestinationable)
 }

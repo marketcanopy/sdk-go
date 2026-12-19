@@ -159,6 +159,12 @@ func (m *ConversationsRequestBuilder) Messages() *ConversationsMessagesRequestBu
 	return NewConversationsMessagesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// MyNumber the myNumber property
+// returns a *ConversationsMyNumberRequestBuilder when successful
+func (m *ConversationsRequestBuilder) MyNumber() *ConversationsMyNumberRequestBuilder {
+	return NewConversationsMyNumberRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToGetRequestInformation lists conversation threads for the current organization with filtering, pagination and sort. Returns thread-level records; message bodies are fetched per thread.Requires the API key permission `conversations.get`.
 // returns a *RequestInformation when successful
 func (m *ConversationsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ConversationsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {

@@ -37,6 +37,8 @@ type PhoneNumber struct {
 	mms *bool
 	// Organization ID
 	organizationId *string
+	// Who may present this number as their outbound caller ID, whatever its inbound routing (ADR 0702). Absent = only the people its routing reaches.
+	outboundCallers PhoneNumberOutboundCallersable
 	// Provider catalog ID
 	providerId *string
 	// Number-provider registry slug that sourced this number
@@ -51,6 +53,8 @@ type PhoneNumber struct {
 	smsOutboundA2p *bool
 	// Can send person-to-person SMS
 	smsOutboundP2p *bool
+	// Who reads new text threads on this number when it is a member's work number (ADR 0704). Absent = private.
+	smsVisibility *PhoneNumber_smsVisibility
 	// The status property
 	status *PhoneNumber_status
 	// Persisted toll-free classification. Absent on pre-backfill records.
@@ -256,6 +260,16 @@ func (m *PhoneNumber) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		return nil
 	}
+	res["outboundCallers"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreatePhoneNumberOutboundCallersFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOutboundCallers(val.(PhoneNumberOutboundCallersable))
+		}
+		return nil
+	}
 	res["providerId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -323,6 +337,16 @@ func (m *PhoneNumber) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		if val != nil {
 			m.SetSmsOutboundP2p(val)
+		}
+		return nil
+	}
+	res["smsVisibility"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParsePhoneNumber_smsVisibility)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSmsVisibility(val.(*PhoneNumber_smsVisibility))
 		}
 		return nil
 	}
@@ -441,6 +465,12 @@ func (m *PhoneNumber) GetOrganizationId() *string {
 	return m.organizationId
 }
 
+// GetOutboundCallers gets the outboundCallers property value. Who may present this number as their outbound caller ID, whatever its inbound routing (ADR 0702). Absent = only the people its routing reaches.
+// returns a PhoneNumberOutboundCallersable when successful
+func (m *PhoneNumber) GetOutboundCallers() PhoneNumberOutboundCallersable {
+	return m.outboundCallers
+}
+
 // GetProviderId gets the providerId property value. Provider catalog ID
 // returns a *string when successful
 func (m *PhoneNumber) GetProviderId() *string {
@@ -481,6 +511,12 @@ func (m *PhoneNumber) GetSmsOutboundA2p() *bool {
 // returns a *bool when successful
 func (m *PhoneNumber) GetSmsOutboundP2p() *bool {
 	return m.smsOutboundP2p
+}
+
+// GetSmsVisibility gets the smsVisibility property value. Who reads new text threads on this number when it is a member's work number (ADR 0704). Absent = private.
+// returns a *PhoneNumber_smsVisibility when successful
+func (m *PhoneNumber) GetSmsVisibility() *PhoneNumber_smsVisibility {
+	return m.smsVisibility
 }
 
 // GetStatus gets the status property value. The status property
@@ -607,6 +643,12 @@ func (m *PhoneNumber) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 		}
 	}
 	{
+		err := writer.WriteObjectValue("outboundCallers", m.GetOutboundCallers())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("providerId", m.GetProviderId())
 		if err != nil {
 			return err
@@ -644,6 +686,13 @@ func (m *PhoneNumber) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 	}
 	{
 		err := writer.WriteBoolValue("smsOutboundP2p", m.GetSmsOutboundP2p())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetSmsVisibility() != nil {
+		cast := (*m.GetSmsVisibility()).String()
+		err := writer.WriteStringValue("smsVisibility", &cast)
 		if err != nil {
 			return err
 		}
@@ -771,6 +820,11 @@ func (m *PhoneNumber) SetOrganizationId(value *string) {
 	m.organizationId = value
 }
 
+// SetOutboundCallers sets the outboundCallers property value. Who may present this number as their outbound caller ID, whatever its inbound routing (ADR 0702). Absent = only the people its routing reaches.
+func (m *PhoneNumber) SetOutboundCallers(value PhoneNumberOutboundCallersable) {
+	m.outboundCallers = value
+}
+
 // SetProviderId sets the providerId property value. Provider catalog ID
 func (m *PhoneNumber) SetProviderId(value *string) {
 	m.providerId = value
@@ -804,6 +858,11 @@ func (m *PhoneNumber) SetSmsOutboundA2p(value *bool) {
 // SetSmsOutboundP2p sets the smsOutboundP2p property value. Can send person-to-person SMS
 func (m *PhoneNumber) SetSmsOutboundP2p(value *bool) {
 	m.smsOutboundP2p = value
+}
+
+// SetSmsVisibility sets the smsVisibility property value. Who reads new text threads on this number when it is a member's work number (ADR 0704). Absent = private.
+func (m *PhoneNumber) SetSmsVisibility(value *PhoneNumber_smsVisibility) {
+	m.smsVisibility = value
 }
 
 // SetStatus sets the status property value. The status property
@@ -857,6 +916,7 @@ type PhoneNumberable interface {
 	GetMessagingProviderId() *string
 	GetMms() *bool
 	GetOrganizationId() *string
+	GetOutboundCallers() PhoneNumberOutboundCallersable
 	GetProviderId() *string
 	GetProviderName() *string
 	GetProviderOrderId() *string
@@ -864,6 +924,7 @@ type PhoneNumberable interface {
 	GetSmsInbound() *bool
 	GetSmsOutboundA2p() *bool
 	GetSmsOutboundP2p() *bool
+	GetSmsVisibility() *PhoneNumber_smsVisibility
 	GetStatus() *PhoneNumber_status
 	GetTollFree() *bool
 	GetTypeEscaped() *PhoneNumber_type
@@ -884,6 +945,7 @@ type PhoneNumberable interface {
 	SetMessagingProviderId(value *string)
 	SetMms(value *bool)
 	SetOrganizationId(value *string)
+	SetOutboundCallers(value PhoneNumberOutboundCallersable)
 	SetProviderId(value *string)
 	SetProviderName(value *string)
 	SetProviderOrderId(value *string)
@@ -891,6 +953,7 @@ type PhoneNumberable interface {
 	SetSmsInbound(value *bool)
 	SetSmsOutboundA2p(value *bool)
 	SetSmsOutboundP2p(value *bool)
+	SetSmsVisibility(value *PhoneNumber_smsVisibility)
 	SetStatus(value *PhoneNumber_status)
 	SetTollFree(value *bool)
 	SetTypeEscaped(value *PhoneNumber_type)

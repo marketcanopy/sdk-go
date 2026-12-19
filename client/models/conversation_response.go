@@ -95,6 +95,8 @@ type ConversationResponse struct {
 	unreadCount *float64
 	// The updatedAt property
 	updatedAt *string
+	// The visibility property
+	visibility *ConversationResponse_visibility
 	// createdAt of the newest message the visitor has read.
 	visitorLastReadMessageAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Last time the live-chat visitor was seen viewing the thread.
@@ -640,6 +642,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["visibility"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseConversationResponse_visibility)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetVisibility(val.(*ConversationResponse_visibility))
+		}
+		return nil
+	}
 	res["visitorLastReadMessageAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -817,6 +829,12 @@ func (m *ConversationResponse) GetUnreadCount() *float64 {
 // returns a *string when successful
 func (m *ConversationResponse) GetUpdatedAt() *string {
 	return m.updatedAt
+}
+
+// GetVisibility gets the visibility property value. The visibility property
+// returns a *ConversationResponse_visibility when successful
+func (m *ConversationResponse) GetVisibility() *ConversationResponse_visibility {
+	return m.visibility
 }
 
 // GetVisitorLastReadMessageAt gets the visitorLastReadMessageAt property value. createdAt of the newest message the visitor has read.
@@ -1089,6 +1107,13 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 			return err
 		}
 	}
+	if m.GetVisibility() != nil {
+		cast := (*m.GetVisibility()).String()
+		err := writer.WriteStringValue("visibility", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteTimeValue("visitorLastReadMessageAt", m.GetVisitorLastReadMessageAt())
 		if err != nil {
@@ -1325,6 +1350,11 @@ func (m *ConversationResponse) SetUpdatedAt(value *string) {
 	m.updatedAt = value
 }
 
+// SetVisibility sets the visibility property value. The visibility property
+func (m *ConversationResponse) SetVisibility(value *ConversationResponse_visibility) {
+	m.visibility = value
+}
+
 // SetVisitorLastReadMessageAt sets the visitorLastReadMessageAt property value. createdAt of the newest message the visitor has read.
 func (m *ConversationResponse) SetVisitorLastReadMessageAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.visitorLastReadMessageAt = value
@@ -1380,6 +1410,7 @@ type ConversationResponseable interface {
 	GetTicketStatus() *ConversationResponse_ticketStatus
 	GetUnreadCount() *float64
 	GetUpdatedAt() *string
+	GetVisibility() *ConversationResponse_visibility
 	GetVisitorLastReadMessageAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetVisitorLastSeenAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetAgent(value AgentRunProjectionable)
@@ -1424,6 +1455,7 @@ type ConversationResponseable interface {
 	SetTicketStatus(value *ConversationResponse_ticketStatus)
 	SetUnreadCount(value *float64)
 	SetUpdatedAt(value *string)
+	SetVisibility(value *ConversationResponse_visibility)
 	SetVisitorLastReadMessageAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetVisitorLastSeenAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }

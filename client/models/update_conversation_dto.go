@@ -24,6 +24,8 @@ type UpdateConversationDto struct {
 	ticketStatus *UpdateConversationDto_ticketStatus
 	// The type property
 	typeEscaped *UpdateConversationDto_type
+	// Who reads the thread: private (its assignee, and admins) or team (everyone with the channel)
+	visibility *UpdateConversationDto_visibility
 }
 
 // NewUpdateConversationDto instantiates a new UpdateConversationDto and sets the default values.
@@ -137,6 +139,16 @@ func (m *UpdateConversationDto) GetFieldDeserializers() map[string]func(i878a80d
 		}
 		return nil
 	}
+	res["visibility"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseUpdateConversationDto_visibility)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetVisibility(val.(*UpdateConversationDto_visibility))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -168,6 +180,12 @@ func (m *UpdateConversationDto) GetTicketStatus() *UpdateConversationDto_ticketS
 // returns a *UpdateConversationDto_type when successful
 func (m *UpdateConversationDto) GetTypeEscaped() *UpdateConversationDto_type {
 	return m.typeEscaped
+}
+
+// GetVisibility gets the visibility property value. Who reads the thread: private (its assignee, and admins) or team (everyone with the channel)
+// returns a *UpdateConversationDto_visibility when successful
+func (m *UpdateConversationDto) GetVisibility() *UpdateConversationDto_visibility {
+	return m.visibility
 }
 
 // Serialize serializes information the current object
@@ -213,6 +231,13 @@ func (m *UpdateConversationDto) Serialize(writer i878a80d2330e89d26896388a3f487e
 	if m.GetTypeEscaped() != nil {
 		cast := (*m.GetTypeEscaped()).String()
 		err := writer.WriteStringValue("type", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetVisibility() != nil {
+		cast := (*m.GetVisibility()).String()
+		err := writer.WriteStringValue("visibility", &cast)
 		if err != nil {
 			return err
 		}
@@ -266,6 +291,11 @@ func (m *UpdateConversationDto) SetTypeEscaped(value *UpdateConversationDto_type
 	m.typeEscaped = value
 }
 
+// SetVisibility sets the visibility property value. Who reads the thread: private (its assignee, and admins) or team (everyone with the channel)
+func (m *UpdateConversationDto) SetVisibility(value *UpdateConversationDto_visibility) {
+	m.visibility = value
+}
+
 type UpdateConversationDtoable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -276,6 +306,7 @@ type UpdateConversationDtoable interface {
 	GetTags() []string
 	GetTicketStatus() *UpdateConversationDto_ticketStatus
 	GetTypeEscaped() *UpdateConversationDto_type
+	GetVisibility() *UpdateConversationDto_visibility
 	SetAssignedUserId(value *string)
 	SetCustomerOrganizationId(value *string)
 	SetPriority(value *UpdateConversationDto_priority)
@@ -283,4 +314,5 @@ type UpdateConversationDtoable interface {
 	SetTags(value []string)
 	SetTicketStatus(value *UpdateConversationDto_ticketStatus)
 	SetTypeEscaped(value *UpdateConversationDto_type)
+	SetVisibility(value *UpdateConversationDto_visibility)
 }

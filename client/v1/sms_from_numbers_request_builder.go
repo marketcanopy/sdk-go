@@ -29,7 +29,7 @@ func NewSmsFromNumbersRequestBuilder(rawUrl string, requestAdapter i2ae4187f7dae
 	return NewSmsFromNumbersRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get requires the API key permission `phone_numbers.get`.
+// Get another member's work number is left out unless the caller may view private conversations (ADR 0704): texts on it are that member's.Requires the API key permission `phone_numbers.get`.
 // returns a SmsFromNumbersResponseable when successful
 // returns a ErrorEnvelopeResponse error when the service returns a 401 status code
 // returns a ErrorEnvelopeResponse error when the service returns a 403 status code
@@ -52,7 +52,7 @@ func (m *SmsFromNumbersRequestBuilder) Get(ctx context.Context, requestConfigura
 	return res.(i33036dd3eaabb9dc7d0e665942593a321de8c613bb40ec9d22b54448111d21b3.SmsFromNumbersResponseable), nil
 }
 
-// ToGetRequestInformation requires the API key permission `phone_numbers.get`.
+// ToGetRequestInformation another member's work number is left out unless the caller may view private conversations (ADR 0704): texts on it are that member's.Requires the API key permission `phone_numbers.get`.
 // returns a *RequestInformation when successful
 func (m *SmsFromNumbersRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

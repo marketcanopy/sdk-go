@@ -12,10 +12,11 @@ const (
 	RECURRING_TASKSOURCEINFO_TYPE
 	API_TASKSOURCEINFO_TYPE
 	ASSISTANT_TASKSOURCEINFO_TYPE
+	SUGGESTION_TASKSOURCEINFO_TYPE
 )
 
 func (i TaskSourceInfo_type) String() string {
-	return []string{"manual", "workflow", "system", "recurring", "api", "assistant"}[i]
+	return []string{"manual", "workflow", "system", "recurring", "api", "assistant", "suggestion"}[i]
 }
 
 func ParseTaskSourceInfo_type(v string) (any, error) {
@@ -33,6 +34,8 @@ func ParseTaskSourceInfo_type(v string) (any, error) {
 		result = API_TASKSOURCEINFO_TYPE
 	case "assistant":
 		result = ASSISTANT_TASKSOURCEINFO_TYPE
+	case "suggestion":
+		result = SUGGESTION_TASKSOURCEINFO_TYPE
 	default:
 		return nil, nil
 	}
