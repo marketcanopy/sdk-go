@@ -7,12 +7,13 @@ type SiteHostingResponse_edition int
 
 const (
 	FREE_SITEHOSTINGRESPONSE_EDITION SiteHostingResponse_edition = iota
+	DEALER_SITEHOSTINGRESPONSE_EDITION
 	PRO_SITEHOSTINGRESPONSE_EDITION
 	BUSINESS_SITEHOSTINGRESPONSE_EDITION
 )
 
 func (i SiteHostingResponse_edition) String() string {
-	return []string{"free", "pro", "business"}[i]
+	return []string{"free", "dealer", "pro", "business"}[i]
 }
 
 func ParseSiteHostingResponse_edition(v string) (any, error) {
@@ -20,6 +21,8 @@ func ParseSiteHostingResponse_edition(v string) (any, error) {
 	switch v {
 	case "free":
 		result = FREE_SITEHOSTINGRESPONSE_EDITION
+	case "dealer":
+		result = DEALER_SITEHOSTINGRESPONSE_EDITION
 	case "pro":
 		result = PRO_SITEHOSTINGRESPONSE_EDITION
 	case "business":

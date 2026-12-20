@@ -6,17 +6,20 @@ package models
 type SiteHostingBillingResponse_edition int
 
 const (
-	PRO_SITEHOSTINGBILLINGRESPONSE_EDITION SiteHostingBillingResponse_edition = iota
+	DEALER_SITEHOSTINGBILLINGRESPONSE_EDITION SiteHostingBillingResponse_edition = iota
+	PRO_SITEHOSTINGBILLINGRESPONSE_EDITION
 	BUSINESS_SITEHOSTINGBILLINGRESPONSE_EDITION
 )
 
 func (i SiteHostingBillingResponse_edition) String() string {
-	return []string{"pro", "business"}[i]
+	return []string{"dealer", "pro", "business"}[i]
 }
 
 func ParseSiteHostingBillingResponse_edition(v string) (any, error) {
-	result := PRO_SITEHOSTINGBILLINGRESPONSE_EDITION
+	result := DEALER_SITEHOSTINGBILLINGRESPONSE_EDITION
 	switch v {
+	case "dealer":
+		result = DEALER_SITEHOSTINGBILLINGRESPONSE_EDITION
 	case "pro":
 		result = PRO_SITEHOSTINGBILLINGRESPONSE_EDITION
 	case "business":
