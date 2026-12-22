@@ -11,10 +11,11 @@ const (
 	POLICY_PAYMENTTRANSACTION_REFTYPE
 	PAYMENT_PLAN_PAYMENTTRANSACTION_REFTYPE
 	INVOICE_PAYMENTTRANSACTION_REFTYPE
+	SITE_CHECKOUT_PAYMENTTRANSACTION_REFTYPE
 )
 
 func (i PaymentTransaction_refType) String() string {
-	return []string{"quote", "order", "policy", "payment_plan", "invoice"}[i]
+	return []string{"quote", "order", "policy", "payment_plan", "invoice", "site_checkout"}[i]
 }
 
 func ParsePaymentTransaction_refType(v string) (any, error) {
@@ -30,6 +31,8 @@ func ParsePaymentTransaction_refType(v string) (any, error) {
 		result = PAYMENT_PLAN_PAYMENTTRANSACTION_REFTYPE
 	case "invoice":
 		result = INVOICE_PAYMENTTRANSACTION_REFTYPE
+	case "site_checkout":
+		result = SITE_CHECKOUT_PAYMENTTRANSACTION_REFTYPE
 	default:
 		return nil, nil
 	}
