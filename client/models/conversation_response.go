@@ -23,6 +23,8 @@ type ConversationResponse struct {
 	closedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The closedByUserId property
 	closedByUserId *string
+	// The post a thread of public comments belongs to (ADR 0742)
+	commentThread ConversationCommentThreadable
 	// Stable API path for the anchored Contact's avatar image, populated on the same read paths as the name fields. Absent when the contact has no avatar.
 	contactAvatarUrl *string
 	// Anchored Contact's display name. A live-chat visitor is captured as a display name and may carry no first/last name, so this is what names the thread for widget conversations.
@@ -37,6 +39,8 @@ type ConversationResponse struct {
 	copilot ConversationCopilotable
 	// The createdAt property
 	createdAt *string
+	// The language the live-chat customer is served in (ISO 639-1). A reply typed in another language is translated into it before it is sent.
+	customerLanguage *string
 	// The customerOrganization property
 	customerOrganization ConversationCustomerOrganizationSummaryable
 	// The customerOrganizationId property
@@ -87,10 +91,14 @@ type ConversationResponse struct {
 	subject *string
 	// The summaryTitle property
 	summaryTitle *string
+	// The teammateQuestions property
+	teammateQuestions []ConversationTeammateQuestionable
 	// The ticket property
 	ticket ConversationTicketResponseable
 	// The ticketStatus property
 	ticketStatus *ConversationResponse_ticketStatus
+	// The triage property
+	triage ConversationTriageable
 	// The unreadCount property
 	unreadCount *float64
 	// The updatedAt property
@@ -158,6 +166,12 @@ func (m *ConversationResponse) GetClosedByUserId() *string {
 	return m.closedByUserId
 }
 
+// GetCommentThread gets the commentThread property value. The post a thread of public comments belongs to (ADR 0742)
+// returns a ConversationCommentThreadable when successful
+func (m *ConversationResponse) GetCommentThread() ConversationCommentThreadable {
+	return m.commentThread
+}
+
 // GetContactAvatarUrl gets the contactAvatarUrl property value. Stable API path for the anchored Contact's avatar image, populated on the same read paths as the name fields. Absent when the contact has no avatar.
 // returns a *string when successful
 func (m *ConversationResponse) GetContactAvatarUrl() *string {
@@ -198,6 +212,12 @@ func (m *ConversationResponse) GetCopilot() ConversationCopilotable {
 // returns a *string when successful
 func (m *ConversationResponse) GetCreatedAt() *string {
 	return m.createdAt
+}
+
+// GetCustomerLanguage gets the customerLanguage property value. The language the live-chat customer is served in (ISO 639-1). A reply typed in another language is translated into it before it is sent.
+// returns a *string when successful
+func (m *ConversationResponse) GetCustomerLanguage() *string {
+	return m.customerLanguage
 }
 
 // GetCustomerOrganization gets the customerOrganization property value. The customerOrganization property
@@ -282,6 +302,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["commentThread"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateConversationCommentThreadFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCommentThread(val.(ConversationCommentThreadable))
+		}
+		return nil
+	}
 	res["contactAvatarUrl"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -349,6 +379,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetCreatedAt(val)
+		}
+		return nil
+	}
+	res["customerLanguage"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCustomerLanguage(val)
 		}
 		return nil
 	}
@@ -602,6 +642,22 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["teammateQuestions"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateConversationTeammateQuestionFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]ConversationTeammateQuestionable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(ConversationTeammateQuestionable)
+				}
+			}
+			m.SetTeammateQuestions(res)
+		}
+		return nil
+	}
 	res["ticket"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateConversationTicketResponseFromDiscriminatorValue)
 		if err != nil {
@@ -619,6 +675,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetTicketStatus(val.(*ConversationResponse_ticketStatus))
+		}
+		return nil
+	}
+	res["triage"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateConversationTriageFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTriage(val.(ConversationTriageable))
 		}
 		return nil
 	}
@@ -807,6 +873,12 @@ func (m *ConversationResponse) GetSummaryTitle() *string {
 	return m.summaryTitle
 }
 
+// GetTeammateQuestions gets the teammateQuestions property value. The teammateQuestions property
+// returns a []ConversationTeammateQuestionable when successful
+func (m *ConversationResponse) GetTeammateQuestions() []ConversationTeammateQuestionable {
+	return m.teammateQuestions
+}
+
 // GetTicket gets the ticket property value. The ticket property
 // returns a ConversationTicketResponseable when successful
 func (m *ConversationResponse) GetTicket() ConversationTicketResponseable {
@@ -817,6 +889,12 @@ func (m *ConversationResponse) GetTicket() ConversationTicketResponseable {
 // returns a *ConversationResponse_ticketStatus when successful
 func (m *ConversationResponse) GetTicketStatus() *ConversationResponse_ticketStatus {
 	return m.ticketStatus
+}
+
+// GetTriage gets the triage property value. The triage property
+// returns a ConversationTriageable when successful
+func (m *ConversationResponse) GetTriage() ConversationTriageable {
+	return m.triage
 }
 
 // GetUnreadCount gets the unreadCount property value. The unreadCount property
@@ -888,6 +966,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 		}
 	}
 	{
+		err := writer.WriteObjectValue("commentThread", m.GetCommentThread())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("contactAvatarUrl", m.GetContactAvatarUrl())
 		if err != nil {
 			return err
@@ -925,6 +1009,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	}
 	{
 		err := writer.WriteStringValue("createdAt", m.GetCreatedAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("customerLanguage", m.GetCustomerLanguage())
 		if err != nil {
 			return err
 		}
@@ -1082,6 +1172,18 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 			return err
 		}
 	}
+	if m.GetTeammateQuestions() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetTeammateQuestions()))
+		for i, v := range m.GetTeammateQuestions() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("teammateQuestions", cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteObjectValue("ticket", m.GetTicket())
 		if err != nil {
@@ -1091,6 +1193,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	if m.GetTicketStatus() != nil {
 		cast := (*m.GetTicketStatus()).String()
 		err := writer.WriteStringValue("ticketStatus", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("triage", m.GetTriage())
 		if err != nil {
 			return err
 		}
@@ -1170,6 +1278,11 @@ func (m *ConversationResponse) SetClosedByUserId(value *string) {
 	m.closedByUserId = value
 }
 
+// SetCommentThread sets the commentThread property value. The post a thread of public comments belongs to (ADR 0742)
+func (m *ConversationResponse) SetCommentThread(value ConversationCommentThreadable) {
+	m.commentThread = value
+}
+
 // SetContactAvatarUrl sets the contactAvatarUrl property value. Stable API path for the anchored Contact's avatar image, populated on the same read paths as the name fields. Absent when the contact has no avatar.
 func (m *ConversationResponse) SetContactAvatarUrl(value *string) {
 	m.contactAvatarUrl = value
@@ -1203,6 +1316,11 @@ func (m *ConversationResponse) SetCopilot(value ConversationCopilotable) {
 // SetCreatedAt sets the createdAt property value. The createdAt property
 func (m *ConversationResponse) SetCreatedAt(value *string) {
 	m.createdAt = value
+}
+
+// SetCustomerLanguage sets the customerLanguage property value. The language the live-chat customer is served in (ISO 639-1). A reply typed in another language is translated into it before it is sent.
+func (m *ConversationResponse) SetCustomerLanguage(value *string) {
+	m.customerLanguage = value
 }
 
 // SetCustomerOrganization sets the customerOrganization property value. The customerOrganization property
@@ -1330,6 +1448,11 @@ func (m *ConversationResponse) SetSummaryTitle(value *string) {
 	m.summaryTitle = value
 }
 
+// SetTeammateQuestions sets the teammateQuestions property value. The teammateQuestions property
+func (m *ConversationResponse) SetTeammateQuestions(value []ConversationTeammateQuestionable) {
+	m.teammateQuestions = value
+}
+
 // SetTicket sets the ticket property value. The ticket property
 func (m *ConversationResponse) SetTicket(value ConversationTicketResponseable) {
 	m.ticket = value
@@ -1338,6 +1461,11 @@ func (m *ConversationResponse) SetTicket(value ConversationTicketResponseable) {
 // SetTicketStatus sets the ticketStatus property value. The ticketStatus property
 func (m *ConversationResponse) SetTicketStatus(value *ConversationResponse_ticketStatus) {
 	m.ticketStatus = value
+}
+
+// SetTriage sets the triage property value. The triage property
+func (m *ConversationResponse) SetTriage(value ConversationTriageable) {
+	m.triage = value
 }
 
 // SetUnreadCount sets the unreadCount property value. The unreadCount property
@@ -1374,6 +1502,7 @@ type ConversationResponseable interface {
 	GetBlocked() *bool
 	GetClosedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetClosedByUserId() *string
+	GetCommentThread() ConversationCommentThreadable
 	GetContactAvatarUrl() *string
 	GetContactDisplayName() *string
 	GetContactFirstName() *string
@@ -1381,6 +1510,7 @@ type ConversationResponseable interface {
 	GetContactLastName() *string
 	GetCopilot() ConversationCopilotable
 	GetCreatedAt() *string
+	GetCustomerLanguage() *string
 	GetCustomerOrganization() ConversationCustomerOrganizationSummaryable
 	GetCustomerOrganizationId() *string
 	GetCustomerPhoneE164() *string
@@ -1406,8 +1536,10 @@ type ConversationResponseable interface {
 	GetStatus() *string
 	GetSubject() *string
 	GetSummaryTitle() *string
+	GetTeammateQuestions() []ConversationTeammateQuestionable
 	GetTicket() ConversationTicketResponseable
 	GetTicketStatus() *ConversationResponse_ticketStatus
+	GetTriage() ConversationTriageable
 	GetUnreadCount() *float64
 	GetUpdatedAt() *string
 	GetVisibility() *ConversationResponse_visibility
@@ -1419,6 +1551,7 @@ type ConversationResponseable interface {
 	SetBlocked(value *bool)
 	SetClosedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetClosedByUserId(value *string)
+	SetCommentThread(value ConversationCommentThreadable)
 	SetContactAvatarUrl(value *string)
 	SetContactDisplayName(value *string)
 	SetContactFirstName(value *string)
@@ -1426,6 +1559,7 @@ type ConversationResponseable interface {
 	SetContactLastName(value *string)
 	SetCopilot(value ConversationCopilotable)
 	SetCreatedAt(value *string)
+	SetCustomerLanguage(value *string)
 	SetCustomerOrganization(value ConversationCustomerOrganizationSummaryable)
 	SetCustomerOrganizationId(value *string)
 	SetCustomerPhoneE164(value *string)
@@ -1451,8 +1585,10 @@ type ConversationResponseable interface {
 	SetStatus(value *string)
 	SetSubject(value *string)
 	SetSummaryTitle(value *string)
+	SetTeammateQuestions(value []ConversationTeammateQuestionable)
 	SetTicket(value ConversationTicketResponseable)
 	SetTicketStatus(value *ConversationResponse_ticketStatus)
+	SetTriage(value ConversationTriageable)
 	SetUnreadCount(value *float64)
 	SetUpdatedAt(value *string)
 	SetVisibility(value *ConversationResponse_visibility)

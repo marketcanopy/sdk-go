@@ -59,6 +59,8 @@ type LeadResponse struct {
 	module *LeadResponse_module
 	// The organizationId property
 	organizationId *string
+	// Present on a submission of a form that takes payment
+	payment LeadPaymentable
 	// Pipeline this lead belongs to (ADR 0243 decision 6). Denormalised from the stage and always written with it, so a client can tell whether a `stageId` change is a move within the pipeline or a move between pipelines — the latter must name `pipelineId` on the PATCH or it is refused with 422.
 	pipelineId *string
 	// Optional ProductCategory ID representing what the prospect was looking for
@@ -440,6 +442,16 @@ func (m *LeadResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		return nil
 	}
+	res["payment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateLeadPaymentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPayment(val.(LeadPaymentable))
+		}
+		return nil
+	}
 	res["pipelineId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -605,6 +617,12 @@ func (m *LeadResponse) GetModule() *LeadResponse_module {
 // returns a *string when successful
 func (m *LeadResponse) GetOrganizationId() *string {
 	return m.organizationId
+}
+
+// GetPayment gets the payment property value. Present on a submission of a form that takes payment
+// returns a LeadPaymentable when successful
+func (m *LeadResponse) GetPayment() LeadPaymentable {
+	return m.payment
 }
 
 // GetPipelineId gets the pipelineId property value. Pipeline this lead belongs to (ADR 0243 decision 6). Denormalised from the stage and always written with it, so a client can tell whether a `stageId` change is a move within the pipeline or a move between pipelines — the latter must name `pipelineId` on the PATCH or it is refused with 422.
@@ -822,6 +840,12 @@ func (m *LeadResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 		}
 	}
 	{
+		err := writer.WriteObjectValue("payment", m.GetPayment())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("pipelineId", m.GetPipelineId())
 		if err != nil {
 			return err
@@ -1022,6 +1046,11 @@ func (m *LeadResponse) SetOrganizationId(value *string) {
 	m.organizationId = value
 }
 
+// SetPayment sets the payment property value. Present on a submission of a form that takes payment
+func (m *LeadResponse) SetPayment(value LeadPaymentable) {
+	m.payment = value
+}
+
 // SetPipelineId sets the pipelineId property value. Pipeline this lead belongs to (ADR 0243 decision 6). Denormalised from the stage and always written with it, so a client can tell whether a `stageId` change is a move within the pipeline or a move between pipelines — the latter must name `pipelineId` on the PATCH or it is refused with 422.
 func (m *LeadResponse) SetPipelineId(value *string) {
 	m.pipelineId = value
@@ -1104,6 +1133,7 @@ type LeadResponseable interface {
 	GetLastSectionKey() *string
 	GetModule() *LeadResponse_module
 	GetOrganizationId() *string
+	GetPayment() LeadPaymentable
 	GetPipelineId() *string
 	GetProductCategoryId() *string
 	GetSite() SiteResponseable
@@ -1139,6 +1169,7 @@ type LeadResponseable interface {
 	SetLastSectionKey(value *string)
 	SetModule(value *LeadResponse_module)
 	SetOrganizationId(value *string)
+	SetPayment(value LeadPaymentable)
 	SetPipelineId(value *string)
 	SetProductCategoryId(value *string)
 	SetSite(value SiteResponseable)

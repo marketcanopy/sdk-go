@@ -14,6 +14,8 @@ type ContactSelection struct {
 	contactIds []string
 	// Saved contact view id
 	filterId *string
+	// Only what the Hot leads list shows
+	hotLeads *bool
 	// Owner filter: a member id, me or none
 	ownerUserId *string
 	// The list search
@@ -75,6 +77,16 @@ func (m *ContactSelection) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["hotLeads"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetHotLeads(val)
+		}
+		return nil
+	}
 	res["ownerUserId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -104,6 +116,12 @@ func (m *ContactSelection) GetFilterId() *string {
 	return m.filterId
 }
 
+// GetHotLeads gets the hotLeads property value. Only what the Hot leads list shows
+// returns a *bool when successful
+func (m *ContactSelection) GetHotLeads() *bool {
+	return m.hotLeads
+}
+
 // GetOwnerUserId gets the ownerUserId property value. Owner filter: a member id, me or none
 // returns a *string when successful
 func (m *ContactSelection) GetOwnerUserId() *string {
@@ -126,6 +144,12 @@ func (m *ContactSelection) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 	}
 	{
 		err := writer.WriteStringValue("filterId", m.GetFilterId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("hotLeads", m.GetHotLeads())
 		if err != nil {
 			return err
 		}
@@ -166,6 +190,11 @@ func (m *ContactSelection) SetFilterId(value *string) {
 	m.filterId = value
 }
 
+// SetHotLeads sets the hotLeads property value. Only what the Hot leads list shows
+func (m *ContactSelection) SetHotLeads(value *bool) {
+	m.hotLeads = value
+}
+
 // SetOwnerUserId sets the ownerUserId property value. Owner filter: a member id, me or none
 func (m *ContactSelection) SetOwnerUserId(value *string) {
 	m.ownerUserId = value
@@ -181,10 +210,12 @@ type ContactSelectionable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetContactIds() []string
 	GetFilterId() *string
+	GetHotLeads() *bool
 	GetOwnerUserId() *string
 	GetSearch() *string
 	SetContactIds(value []string)
 	SetFilterId(value *string)
+	SetHotLeads(value *bool)
 	SetOwnerUserId(value *string)
 	SetSearch(value *string)
 }

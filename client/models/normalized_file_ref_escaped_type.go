@@ -40,10 +40,11 @@ const (
 	SERVICENOTICE_NORMALIZEDFILEREF_TYPE
 	EMAILCAMPAIGN_NORMALIZEDFILEREF_TYPE
 	EMAILSEQUENCE_NORMALIZEDFILEREF_TYPE
+	STOREPRODUCT_NORMALIZEDFILEREF_TYPE
 )
 
 func (i NormalizedFileRef_type) String() string {
-	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign", "EmailSequence"}[i]
+	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign", "EmailSequence", "StoreProduct"}[i]
 }
 
 func ParseNormalizedFileRef_type(v string) (any, error) {
@@ -115,6 +116,8 @@ func ParseNormalizedFileRef_type(v string) (any, error) {
 		result = EMAILCAMPAIGN_NORMALIZEDFILEREF_TYPE
 	case "EmailSequence":
 		result = EMAILSEQUENCE_NORMALIZEDFILEREF_TYPE
+	case "StoreProduct":
+		result = STOREPRODUCT_NORMALIZEDFILEREF_TYPE
 	default:
 		return nil, nil
 	}

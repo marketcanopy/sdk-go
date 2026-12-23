@@ -21,6 +21,10 @@ type ConversationTicketResponse struct {
 	firstResponseAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The followerUserIds property
 	followerUserIds []string
+	// Merges and splits this ticket took part in, oldest first
+	links []TicketLinkResponseable
+	// The ticket this one was merged into (ADR 0731). Its messages are there, and it takes no replies.
+	mergedIntoId *string
 	// Org-sequential ticket number (rendered "#N")
 	number *float64
 	// The requesterContactId property
@@ -138,6 +142,32 @@ func (m *ConversationTicketResponse) GetFieldDeserializers() map[string]func(i87
 		}
 		return nil
 	}
+	res["links"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateTicketLinkResponseFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]TicketLinkResponseable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(TicketLinkResponseable)
+				}
+			}
+			m.SetLinks(res)
+		}
+		return nil
+	}
+	res["mergedIntoId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMergedIntoId(val)
+		}
+		return nil
+	}
 	res["number"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetFloat64Value()
 		if err != nil {
@@ -219,6 +249,18 @@ func (m *ConversationTicketResponse) GetFollowerUserIds() []string {
 	return m.followerUserIds
 }
 
+// GetLinks gets the links property value. Merges and splits this ticket took part in, oldest first
+// returns a []TicketLinkResponseable when successful
+func (m *ConversationTicketResponse) GetLinks() []TicketLinkResponseable {
+	return m.links
+}
+
+// GetMergedIntoId gets the mergedIntoId property value. The ticket this one was merged into (ADR 0731). Its messages are there, and it takes no replies.
+// returns a *string when successful
+func (m *ConversationTicketResponse) GetMergedIntoId() *string {
+	return m.mergedIntoId
+}
+
 // GetNumber gets the number property value. Org-sequential ticket number (rendered "#N")
 // returns a *float64 when successful
 func (m *ConversationTicketResponse) GetNumber() *float64 {
@@ -284,6 +326,24 @@ func (m *ConversationTicketResponse) Serialize(writer i878a80d2330e89d26896388a3
 	}
 	if m.GetFollowerUserIds() != nil {
 		err := writer.WriteCollectionOfStringValues("followerUserIds", m.GetFollowerUserIds())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetLinks() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetLinks()))
+		for i, v := range m.GetLinks() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("links", cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("mergedIntoId", m.GetMergedIntoId())
 		if err != nil {
 			return err
 		}
@@ -364,6 +424,16 @@ func (m *ConversationTicketResponse) SetFollowerUserIds(value []string) {
 	m.followerUserIds = value
 }
 
+// SetLinks sets the links property value. Merges and splits this ticket took part in, oldest first
+func (m *ConversationTicketResponse) SetLinks(value []TicketLinkResponseable) {
+	m.links = value
+}
+
+// SetMergedIntoId sets the mergedIntoId property value. The ticket this one was merged into (ADR 0731). Its messages are there, and it takes no replies.
+func (m *ConversationTicketResponse) SetMergedIntoId(value *string) {
+	m.mergedIntoId = value
+}
+
 // SetNumber sets the number property value. Org-sequential ticket number (rendered "#N")
 func (m *ConversationTicketResponse) SetNumber(value *float64) {
 	m.number = value
@@ -402,6 +472,8 @@ type ConversationTicketResponseable interface {
 	GetCustomFields() ConversationTicketResponse_customFieldsable
 	GetFirstResponseAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetFollowerUserIds() []string
+	GetLinks() []TicketLinkResponseable
+	GetMergedIntoId() *string
 	GetNumber() *float64
 	GetRequesterContactId() *string
 	GetResolvedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -413,6 +485,8 @@ type ConversationTicketResponseable interface {
 	SetCustomFields(value ConversationTicketResponse_customFieldsable)
 	SetFirstResponseAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetFollowerUserIds(value []string)
+	SetLinks(value []TicketLinkResponseable)
+	SetMergedIntoId(value *string)
 	SetNumber(value *float64)
 	SetRequesterContactId(value *string)
 	SetResolvedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

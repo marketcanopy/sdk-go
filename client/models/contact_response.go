@@ -61,6 +61,10 @@ type ContactResponse struct {
 	primaryEmail *string
 	// The primaryPhoneE164 property
 	primaryPhoneE164 *string
+	// How likely the person is to buy, from 0 to 100, with the reasons (ADR 0736). Absent while a new contact is being scored and for a blocked one. It says who to contact first; it is never an input to a price, a quote or eligibility.
+	score ContactScoreable
+	// When the person was taken off scoring and follow-ups because they asked; absent for everyone else
+	scoringStoppedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The contact tags, sorted by name; set on the list only
 	tags []ContactTagResponseable
 	// The updatedAt property
@@ -406,6 +410,26 @@ func (m *ContactResponse) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		return nil
 	}
+	res["score"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContactScoreFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetScore(val.(ContactScoreable))
+		}
+		return nil
+	}
+	res["scoringStoppedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetScoringStoppedAt(val)
+		}
+		return nil
+	}
 	res["tags"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateContactTagResponseFromDiscriminatorValue)
 		if err != nil {
@@ -517,6 +541,18 @@ func (m *ContactResponse) GetPrimaryEmail() *string {
 // returns a *string when successful
 func (m *ContactResponse) GetPrimaryPhoneE164() *string {
 	return m.primaryPhoneE164
+}
+
+// GetScore gets the score property value. How likely the person is to buy, from 0 to 100, with the reasons (ADR 0736). Absent while a new contact is being scored and for a blocked one. It says who to contact first; it is never an input to a price, a quote or eligibility.
+// returns a ContactScoreable when successful
+func (m *ContactResponse) GetScore() ContactScoreable {
+	return m.score
+}
+
+// GetScoringStoppedAt gets the scoringStoppedAt property value. When the person was taken off scoring and follow-ups because they asked; absent for everyone else
+// returns a *Time when successful
+func (m *ContactResponse) GetScoringStoppedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.scoringStoppedAt
 }
 
 // GetTags gets the tags property value. The contact tags, sorted by name; set on the list only
@@ -683,6 +719,18 @@ func (m *ContactResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 			return err
 		}
 	}
+	{
+		err := writer.WriteObjectValue("score", m.GetScore())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("scoringStoppedAt", m.GetScoringStoppedAt())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetTags() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetTags()))
 		for i, v := range m.GetTags() {
@@ -840,6 +888,16 @@ func (m *ContactResponse) SetPrimaryPhoneE164(value *string) {
 	m.primaryPhoneE164 = value
 }
 
+// SetScore sets the score property value. How likely the person is to buy, from 0 to 100, with the reasons (ADR 0736). Absent while a new contact is being scored and for a blocked one. It says who to contact first; it is never an input to a price, a quote or eligibility.
+func (m *ContactResponse) SetScore(value ContactScoreable) {
+	m.score = value
+}
+
+// SetScoringStoppedAt sets the scoringStoppedAt property value. When the person was taken off scoring and follow-ups because they asked; absent for everyone else
+func (m *ContactResponse) SetScoringStoppedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.scoringStoppedAt = value
+}
+
 // SetTags sets the tags property value. The contact tags, sorted by name; set on the list only
 func (m *ContactResponse) SetTags(value []ContactTagResponseable) {
 	m.tags = value
@@ -878,6 +936,8 @@ type ContactResponseable interface {
 	GetOwnerUserId() *string
 	GetPrimaryEmail() *string
 	GetPrimaryPhoneE164() *string
+	GetScore() ContactScoreable
+	GetScoringStoppedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetTags() []ContactTagResponseable
 	GetUpdatedAt() *string
 	SetAddress(value PostalAddressable)
@@ -905,6 +965,8 @@ type ContactResponseable interface {
 	SetOwnerUserId(value *string)
 	SetPrimaryEmail(value *string)
 	SetPrimaryPhoneE164(value *string)
+	SetScore(value ContactScoreable)
+	SetScoringStoppedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetTags(value []ContactTagResponseable)
 	SetUpdatedAt(value *string)
 }

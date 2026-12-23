@@ -39,10 +39,11 @@ const (
 	SERVICENOTICE_FILERESPONSEDTO_REFTYPE
 	EMAILCAMPAIGN_FILERESPONSEDTO_REFTYPE
 	EMAILSEQUENCE_FILERESPONSEDTO_REFTYPE
+	STOREPRODUCT_FILERESPONSEDTO_REFTYPE
 )
 
 func (i FileResponseDto_refType) String() string {
-	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign", "EmailSequence"}[i]
+	return []string{"Lead", "Application", "Policy", "Organization", "Quote", "Invoice", "Site", "Task", "User", "Activity", "Submission", "ConversationMessage", "ChannelMessage", "CustomRenewal", "Contact", "MktScheduledPost", "AssistantProfile", "KnowledgeDocument", "AssistantSession", "BrowserAgentRun", "Blog", "BlogPost", "KnowledgeArticleAsset", "TenDlcBrand", "TenDlcCampaign", "PhoneNumberPort", "PhoneNumber", "BillingRun", "EditorDocument", "Design", "ServiceNotice", "EmailCampaign", "EmailSequence", "StoreProduct"}[i]
 }
 
 func ParseFileResponseDto_refType(v string) (any, error) {
@@ -114,6 +115,8 @@ func ParseFileResponseDto_refType(v string) (any, error) {
 		result = EMAILCAMPAIGN_FILERESPONSEDTO_REFTYPE
 	case "EmailSequence":
 		result = EMAILSEQUENCE_FILERESPONSEDTO_REFTYPE
+	case "StoreProduct":
+		result = STOREPRODUCT_FILERESPONSEDTO_REFTYPE
 	default:
 		return nil, nil
 	}

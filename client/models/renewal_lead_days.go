@@ -12,6 +12,8 @@ type RenewalLeadDays struct {
 	additionalData map[string]any
 	// Days before the policy expiration date that the renewal is charged. Unset inherits from the template, then the organization.
 	billingLeadDays *float64
+	// Days before the policy expiration date by which the carrier must be told to cancel a policy that is not renewing (its notice to the obligee). Unset inherits from the template; with neither, there is no such deadline.
+	carrierCancelNoticeDays *float64
 	// Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
 	noticeLeadDays *float64
 	// Days before the policy expiration date that a customer with no card on file is asked to pay by, in the renewal reminder. Unset inherits from the template, then uses the charge day (billingLeadDays).
@@ -43,6 +45,12 @@ func (m *RenewalLeadDays) GetBillingLeadDays() *float64 {
 	return m.billingLeadDays
 }
 
+// GetCarrierCancelNoticeDays gets the carrierCancelNoticeDays property value. Days before the policy expiration date by which the carrier must be told to cancel a policy that is not renewing (its notice to the obligee). Unset inherits from the template; with neither, there is no such deadline.
+// returns a *float64 when successful
+func (m *RenewalLeadDays) GetCarrierCancelNoticeDays() *float64 {
+	return m.carrierCancelNoticeDays
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *RenewalLeadDays) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -54,6 +62,16 @@ func (m *RenewalLeadDays) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		if val != nil {
 			m.SetBillingLeadDays(val)
+		}
+		return nil
+	}
+	res["carrierCancelNoticeDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCarrierCancelNoticeDays(val)
 		}
 		return nil
 	}
@@ -101,6 +119,12 @@ func (m *RenewalLeadDays) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 		}
 	}
 	{
+		err := writer.WriteFloat64Value("carrierCancelNoticeDays", m.GetCarrierCancelNoticeDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteFloat64Value("noticeLeadDays", m.GetNoticeLeadDays())
 		if err != nil {
 			return err
@@ -131,6 +155,11 @@ func (m *RenewalLeadDays) SetBillingLeadDays(value *float64) {
 	m.billingLeadDays = value
 }
 
+// SetCarrierCancelNoticeDays sets the carrierCancelNoticeDays property value. Days before the policy expiration date by which the carrier must be told to cancel a policy that is not renewing (its notice to the obligee). Unset inherits from the template; with neither, there is no such deadline.
+func (m *RenewalLeadDays) SetCarrierCancelNoticeDays(value *float64) {
+	m.carrierCancelNoticeDays = value
+}
+
 // SetNoticeLeadDays sets the noticeLeadDays property value. Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
 func (m *RenewalLeadDays) SetNoticeLeadDays(value *float64) {
 	m.noticeLeadDays = value
@@ -145,9 +174,11 @@ type RenewalLeadDaysable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetBillingLeadDays() *float64
+	GetCarrierCancelNoticeDays() *float64
 	GetNoticeLeadDays() *float64
 	GetPayByLeadDays() *float64
 	SetBillingLeadDays(value *float64)
+	SetCarrierCancelNoticeDays(value *float64)
 	SetNoticeLeadDays(value *float64)
 	SetPayByLeadDays(value *float64)
 }

@@ -34,6 +34,8 @@ type SchedulingEventType struct {
 	listed *bool
 	// Minimum notice, in minutes
 	minimumBookingNotice *float64
+	// Absent when nothing is paid when booking
+	payment SchedulingEventTypePaymentable
 	// The title property
 	title *string
 }
@@ -217,6 +219,16 @@ func (m *SchedulingEventType) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		return nil
 	}
+	res["payment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateSchedulingEventTypePaymentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPayment(val.(SchedulingEventTypePaymentable))
+		}
+		return nil
+	}
 	res["title"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -264,6 +276,12 @@ func (m *SchedulingEventType) GetListed() *bool {
 // returns a *float64 when successful
 func (m *SchedulingEventType) GetMinimumBookingNotice() *float64 {
 	return m.minimumBookingNotice
+}
+
+// GetPayment gets the payment property value. Absent when nothing is paid when booking
+// returns a SchedulingEventTypePaymentable when successful
+func (m *SchedulingEventType) GetPayment() SchedulingEventTypePaymentable {
+	return m.payment
 }
 
 // GetTitle gets the title property value. The title property
@@ -349,6 +367,12 @@ func (m *SchedulingEventType) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteObjectValue("payment", m.GetPayment())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("title", m.GetTitle())
 		if err != nil {
 			return err
@@ -428,6 +452,11 @@ func (m *SchedulingEventType) SetMinimumBookingNotice(value *float64) {
 	m.minimumBookingNotice = value
 }
 
+// SetPayment sets the payment property value. Absent when nothing is paid when booking
+func (m *SchedulingEventType) SetPayment(value SchedulingEventTypePaymentable) {
+	m.payment = value
+}
+
 // SetTitle sets the title property value. The title property
 func (m *SchedulingEventType) SetTitle(value *string) {
 	m.title = value
@@ -448,6 +477,7 @@ type SchedulingEventTypeable interface {
 	GetLengthInMinutes() *float64
 	GetListed() *bool
 	GetMinimumBookingNotice() *float64
+	GetPayment() SchedulingEventTypePaymentable
 	GetTitle() *string
 	SetAfterEventBuffer(value *float64)
 	SetBeforeEventBuffer(value *float64)
@@ -461,5 +491,6 @@ type SchedulingEventTypeable interface {
 	SetLengthInMinutes(value *float64)
 	SetListed(value *bool)
 	SetMinimumBookingNotice(value *float64)
+	SetPayment(value SchedulingEventTypePaymentable)
 	SetTitle(value *string)
 }

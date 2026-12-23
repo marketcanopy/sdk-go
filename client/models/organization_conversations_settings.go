@@ -16,6 +16,10 @@ type OrganizationConversationsSettings struct {
 	satisfaction OrganizationConversationsSatisfactionable
 	// Email template used to wrap outbound ticket-update emails (ref: EmailTemplate). Points at a system template (or the org override of one). When unset, the system default ticket template is used.
 	ticketEmailTemplateId *string
+	// Topic insights across conversations (ADR 0725).
+	topics OrganizationConversationsTopicsable
+	// AI triage of new tickets (ADR 0102).
+	triage OrganizationConversationsTriageable
 }
 
 // NewOrganizationConversationsSettings instantiates a new OrganizationConversationsSettings and sets the default values.
@@ -77,6 +81,26 @@ func (m *OrganizationConversationsSettings) GetFieldDeserializers() map[string]f
 		}
 		return nil
 	}
+	res["topics"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateOrganizationConversationsTopicsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTopics(val.(OrganizationConversationsTopicsable))
+		}
+		return nil
+	}
+	res["triage"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateOrganizationConversationsTriageFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTriage(val.(OrganizationConversationsTriageable))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -90,6 +114,18 @@ func (m *OrganizationConversationsSettings) GetSatisfaction() OrganizationConver
 // returns a *string when successful
 func (m *OrganizationConversationsSettings) GetTicketEmailTemplateId() *string {
 	return m.ticketEmailTemplateId
+}
+
+// GetTopics gets the topics property value. Topic insights across conversations (ADR 0725).
+// returns a OrganizationConversationsTopicsable when successful
+func (m *OrganizationConversationsSettings) GetTopics() OrganizationConversationsTopicsable {
+	return m.topics
+}
+
+// GetTriage gets the triage property value. AI triage of new tickets (ADR 0102).
+// returns a OrganizationConversationsTriageable when successful
+func (m *OrganizationConversationsSettings) GetTriage() OrganizationConversationsTriageable {
+	return m.triage
 }
 
 // Serialize serializes information the current object
@@ -108,6 +144,18 @@ func (m *OrganizationConversationsSettings) Serialize(writer i878a80d2330e89d268
 	}
 	{
 		err := writer.WriteStringValue("ticketEmailTemplateId", m.GetTicketEmailTemplateId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("topics", m.GetTopics())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("triage", m.GetTriage())
 		if err != nil {
 			return err
 		}
@@ -141,13 +189,27 @@ func (m *OrganizationConversationsSettings) SetTicketEmailTemplateId(value *stri
 	m.ticketEmailTemplateId = value
 }
 
+// SetTopics sets the topics property value. Topic insights across conversations (ADR 0725).
+func (m *OrganizationConversationsSettings) SetTopics(value OrganizationConversationsTopicsable) {
+	m.topics = value
+}
+
+// SetTriage sets the triage property value. AI triage of new tickets (ADR 0102).
+func (m *OrganizationConversationsSettings) SetTriage(value OrganizationConversationsTriageable) {
+	m.triage = value
+}
+
 type OrganizationConversationsSettingsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCopilot() OrganizationConversationsCopilotable
 	GetSatisfaction() OrganizationConversationsSatisfactionable
 	GetTicketEmailTemplateId() *string
+	GetTopics() OrganizationConversationsTopicsable
+	GetTriage() OrganizationConversationsTriageable
 	SetCopilot(value OrganizationConversationsCopilotable)
 	SetSatisfaction(value OrganizationConversationsSatisfactionable)
 	SetTicketEmailTemplateId(value *string)
+	SetTopics(value OrganizationConversationsTopicsable)
+	SetTriage(value OrganizationConversationsTriageable)
 }

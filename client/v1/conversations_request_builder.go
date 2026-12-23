@@ -22,6 +22,10 @@ type ConversationsRequestBuilderGetQueryParameters struct {
 	AggregateId *string "uriparametername:\"aggregateId\""
 	// Filter by assignee user id
 	AssignedUserId *string "uriparametername:\"assignedUserId\""
+	// Comments on one published post, by the network's id for the post (ADR 0742)
+	CommentPostId *string "uriparametername:\"commentPostId\""
+	// Isolate comments on published posts when true, or every other thread when false (ADR 0742)
+	Comments *bool "uriparametername:\"comments\""
 	// Filter by anchored Contact's email
 	ContactEmail *string "uriparametername:\"contactEmail\""
 	// Filter by anchored Contact's first name
@@ -55,7 +59,7 @@ type ConversationsRequestBuilderGetQueryParameters struct {
 	HasUnread *bool "uriparametername:\"hasUnread\""
 	// Items per page
 	Limit *float64 "uriparametername:\"limit\""
-	// Isolate live-chat threads (non-null handoverState) when true, or SMS threads (handoverState absent or null) when false
+	// Isolate live-chat and direct-message threads when true, or threads that are neither (nor comments) when false
 	LiveChat *bool "uriparametername:\"liveChat\""
 	// Conversations whose latest agent run has a failed evaluator or a failed evaluation
 	NeedsFollowUp *bool "uriparametername:\"needsFollowUp\""
@@ -102,7 +106,7 @@ func (m *ConversationsRequestBuilder) ByConversationId(conversationId string) *C
 // NewConversationsRequestBuilderInternal instantiates a new ConversationsRequestBuilder and sets the default values.
 func NewConversationsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ConversationsRequestBuilder {
 	m := &ConversationsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/conversations{?aggregateFor*,aggregateId*,assignedUserId*,contactEmail*,contactFirstName*,contactLastName*,contactPhone*,createdAfter*,createdBefore*,customerOrganizationId*,customerPhoneE164*,dateFrom*,dateTo*,email*,evaluatorKey*,evaluatorOutcome*,handoverState*,hasTicket*,hasUnread*,limit*,liveChat*,needsFollowUp*,page*,populateCustomerOrganization*,priority*,refId*,refType*,search*,sortBy*,sortOrder*,status*,tag*,ticketStatus*,type*,unassigned*,updatedAfter*,updatedBefore*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/conversations{?aggregateFor*,aggregateId*,assignedUserId*,commentPostId*,comments*,contactEmail*,contactFirstName*,contactLastName*,contactPhone*,createdAfter*,createdBefore*,customerOrganizationId*,customerPhoneE164*,dateFrom*,dateTo*,email*,evaluatorKey*,evaluatorOutcome*,handoverState*,hasTicket*,hasUnread*,limit*,liveChat*,needsFollowUp*,page*,populateCustomerOrganization*,priority*,refId*,refType*,search*,sortBy*,sortOrder*,status*,tag*,ticketStatus*,type*,unassigned*,updatedAfter*,updatedBefore*}", pathParameters),
 	}
 	return m
 }

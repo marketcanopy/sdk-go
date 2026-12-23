@@ -8,9 +8,11 @@ import (
 )
 
 type UpdateCannedMessage struct {
+	// Ticket changes made in the same click (a macro). `null` on an update removes them.
+	actions UpdateCannedMessage_actionsable
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+	// Message body inserted into the composer. Placeholders such as {{first_name}} are filled in when the message is used on a conversation. Required unless `actions` changes something.
 	body *string
 	// Human-friendly title shown in the picker
 	label *string
@@ -33,13 +35,19 @@ func CreateUpdateCannedMessageFromDiscriminatorValue(parseNode i878a80d2330e89d2
 	return NewUpdateCannedMessage(), nil
 }
 
+// GetActions gets the actions property value. Ticket changes made in the same click (a macro). `null` on an update removes them.
+// returns a UpdateCannedMessage_actionsable when successful
+func (m *UpdateCannedMessage) GetActions() UpdateCannedMessage_actionsable {
+	return m.actions
+}
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
 func (m *UpdateCannedMessage) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetBody gets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+// GetBody gets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are filled in when the message is used on a conversation. Required unless `actions` changes something.
 // returns a *string when successful
 func (m *UpdateCannedMessage) GetBody() *string {
 	return m.body
@@ -49,6 +57,16 @@ func (m *UpdateCannedMessage) GetBody() *string {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *UpdateCannedMessage) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["actions"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateUpdateCannedMessage_actionsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetActions(val.(UpdateCannedMessage_actionsable))
+		}
+		return nil
+	}
 	res["body"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -119,6 +137,12 @@ func (m *UpdateCannedMessage) GetTypes() []UpdateCannedMessage_types {
 // Serialize serializes information the current object
 func (m *UpdateCannedMessage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteObjectValue("actions", m.GetActions())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("body", m.GetBody())
 		if err != nil {
 			return err
@@ -151,12 +175,17 @@ func (m *UpdateCannedMessage) Serialize(writer i878a80d2330e89d26896388a3f487eef
 	return nil
 }
 
+// SetActions sets the actions property value. Ticket changes made in the same click (a macro). `null` on an update removes them.
+func (m *UpdateCannedMessage) SetActions(value UpdateCannedMessage_actionsable) {
+	m.actions = value
+}
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 func (m *UpdateCannedMessage) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetBody sets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+// SetBody sets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are filled in when the message is used on a conversation. Required unless `actions` changes something.
 func (m *UpdateCannedMessage) SetBody(value *string) {
 	m.body = value
 }
@@ -179,10 +208,12 @@ func (m *UpdateCannedMessage) SetTypes(value []UpdateCannedMessage_types) {
 type UpdateCannedMessageable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetActions() UpdateCannedMessage_actionsable
 	GetBody() *string
 	GetLabel() *string
 	GetShortcut() *string
 	GetTypes() []UpdateCannedMessage_types
+	SetActions(value UpdateCannedMessage_actionsable)
 	SetBody(value *string)
 	SetLabel(value *string)
 	SetShortcut(value *string)

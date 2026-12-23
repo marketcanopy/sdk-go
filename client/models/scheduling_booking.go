@@ -14,6 +14,8 @@ type SchedulingBooking struct {
 	attendeeEmail *string
 	// The attendeeName property
 	attendeeName *string
+	// The attendeePhone property
+	attendeePhone *string
 	// The attendees property
 	attendees []SchedulingBookingPersonable
 	// The attendeeTimeZone property
@@ -36,6 +38,8 @@ type SchedulingBooking struct {
 	location *string
 	// Conference URL for the meeting
 	meetingUrl *string
+	// The payment property
+	payment SchedulingBookingPaymentable
 	// Start, ISO 8601 instant
 	start *string
 	// The status property
@@ -75,6 +79,12 @@ func (m *SchedulingBooking) GetAttendeeEmail() *string {
 // returns a *string when successful
 func (m *SchedulingBooking) GetAttendeeName() *string {
 	return m.attendeeName
+}
+
+// GetAttendeePhone gets the attendeePhone property value. The attendeePhone property
+// returns a *string when successful
+func (m *SchedulingBooking) GetAttendeePhone() *string {
+	return m.attendeePhone
 }
 
 // GetAttendees gets the attendees property value. The attendees property
@@ -128,6 +138,16 @@ func (m *SchedulingBooking) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		if val != nil {
 			m.SetAttendeeName(val)
+		}
+		return nil
+	}
+	res["attendeePhone"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAttendeePhone(val)
 		}
 		return nil
 	}
@@ -259,6 +279,16 @@ func (m *SchedulingBooking) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["payment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateSchedulingBookingPaymentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPayment(val.(SchedulingBookingPaymentable))
+		}
+		return nil
+	}
 	res["start"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -338,6 +368,12 @@ func (m *SchedulingBooking) GetMeetingUrl() *string {
 	return m.meetingUrl
 }
 
+// GetPayment gets the payment property value. The payment property
+// returns a SchedulingBookingPaymentable when successful
+func (m *SchedulingBooking) GetPayment() SchedulingBookingPaymentable {
+	return m.payment
+}
+
 // GetStart gets the start property value. Start, ISO 8601 instant
 // returns a *string when successful
 func (m *SchedulingBooking) GetStart() *string {
@@ -372,6 +408,12 @@ func (m *SchedulingBooking) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 	}
 	{
 		err := writer.WriteStringValue("attendeeName", m.GetAttendeeName())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("attendeePhone", m.GetAttendeePhone())
 		if err != nil {
 			return err
 		}
@@ -457,6 +499,12 @@ func (m *SchedulingBooking) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 		}
 	}
 	{
+		err := writer.WriteObjectValue("payment", m.GetPayment())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("start", m.GetStart())
 		if err != nil {
 			return err
@@ -502,6 +550,11 @@ func (m *SchedulingBooking) SetAttendeeEmail(value *string) {
 // SetAttendeeName sets the attendeeName property value. The attendeeName property
 func (m *SchedulingBooking) SetAttendeeName(value *string) {
 	m.attendeeName = value
+}
+
+// SetAttendeePhone sets the attendeePhone property value. The attendeePhone property
+func (m *SchedulingBooking) SetAttendeePhone(value *string) {
+	m.attendeePhone = value
 }
 
 // SetAttendees sets the attendees property value. The attendees property
@@ -559,6 +612,11 @@ func (m *SchedulingBooking) SetMeetingUrl(value *string) {
 	m.meetingUrl = value
 }
 
+// SetPayment sets the payment property value. The payment property
+func (m *SchedulingBooking) SetPayment(value SchedulingBookingPaymentable) {
+	m.payment = value
+}
+
 // SetStart sets the start property value. Start, ISO 8601 instant
 func (m *SchedulingBooking) SetStart(value *string) {
 	m.start = value
@@ -584,6 +642,7 @@ type SchedulingBookingable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAttendeeEmail() *string
 	GetAttendeeName() *string
+	GetAttendeePhone() *string
 	GetAttendees() []SchedulingBookingPersonable
 	GetAttendeeTimeZone() *string
 	GetConferencingProvider() *SchedulingBooking_conferencingProvider
@@ -595,12 +654,14 @@ type SchedulingBookingable interface {
 	GetHosts() []SchedulingBookingPersonable
 	GetLocation() *string
 	GetMeetingUrl() *string
+	GetPayment() SchedulingBookingPaymentable
 	GetStart() *string
 	GetStatus() *string
 	GetTitle() *string
 	GetUid() *string
 	SetAttendeeEmail(value *string)
 	SetAttendeeName(value *string)
+	SetAttendeePhone(value *string)
 	SetAttendees(value []SchedulingBookingPersonable)
 	SetAttendeeTimeZone(value *string)
 	SetConferencingProvider(value *SchedulingBooking_conferencingProvider)
@@ -612,6 +673,7 @@ type SchedulingBookingable interface {
 	SetHosts(value []SchedulingBookingPersonable)
 	SetLocation(value *string)
 	SetMeetingUrl(value *string)
+	SetPayment(value SchedulingBookingPaymentable)
 	SetStart(value *string)
 	SetStatus(value *string)
 	SetTitle(value *string)

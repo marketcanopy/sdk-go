@@ -7,36 +7,50 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type CancelSchedulingBooking struct {
+type CancelOwnSchedulingBooking struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Keep what the visitor paid. Left out, a cancelled booking is refunded in full.
+	keepPayment *bool
 	// Why the booking is being cancelled. Optional here, but Cal requires a reason, so one naming who cancelled is substituted when this is absent.
 	reason *string
 }
 
-// NewCancelSchedulingBooking instantiates a new CancelSchedulingBooking and sets the default values.
-func NewCancelSchedulingBooking() *CancelSchedulingBooking {
-	m := &CancelSchedulingBooking{}
+// NewCancelOwnSchedulingBooking instantiates a new CancelOwnSchedulingBooking and sets the default values.
+func NewCancelOwnSchedulingBooking() *CancelOwnSchedulingBooking {
+	m := &CancelOwnSchedulingBooking{}
 	m.SetAdditionalData(make(map[string]any))
+	keepPaymentValue := false
+	m.SetKeepPayment(&keepPaymentValue)
 	return m
 }
 
-// CreateCancelSchedulingBookingFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateCancelOwnSchedulingBookingFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateCancelSchedulingBookingFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewCancelSchedulingBooking(), nil
+func CreateCancelOwnSchedulingBookingFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewCancelOwnSchedulingBooking(), nil
 }
 
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *CancelSchedulingBooking) GetAdditionalData() map[string]any {
+func (m *CancelOwnSchedulingBooking) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CancelSchedulingBooking) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *CancelOwnSchedulingBooking) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["keepPayment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetKeepPayment(val)
+		}
+		return nil
+	}
 	res["reason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -50,14 +64,26 @@ func (m *CancelSchedulingBooking) GetFieldDeserializers() map[string]func(i878a8
 	return res
 }
 
+// GetKeepPayment gets the keepPayment property value. Keep what the visitor paid. Left out, a cancelled booking is refunded in full.
+// returns a *bool when successful
+func (m *CancelOwnSchedulingBooking) GetKeepPayment() *bool {
+	return m.keepPayment
+}
+
 // GetReason gets the reason property value. Why the booking is being cancelled. Optional here, but Cal requires a reason, so one naming who cancelled is substituted when this is absent.
 // returns a *string when successful
-func (m *CancelSchedulingBooking) GetReason() *string {
+func (m *CancelOwnSchedulingBooking) GetReason() *string {
 	return m.reason
 }
 
 // Serialize serializes information the current object
-func (m *CancelSchedulingBooking) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *CancelOwnSchedulingBooking) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteBoolValue("keepPayment", m.GetKeepPayment())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteStringValue("reason", m.GetReason())
 		if err != nil {
@@ -74,18 +100,25 @@ func (m *CancelSchedulingBooking) Serialize(writer i878a80d2330e89d26896388a3f48
 }
 
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *CancelSchedulingBooking) SetAdditionalData(value map[string]any) {
+func (m *CancelOwnSchedulingBooking) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetKeepPayment sets the keepPayment property value. Keep what the visitor paid. Left out, a cancelled booking is refunded in full.
+func (m *CancelOwnSchedulingBooking) SetKeepPayment(value *bool) {
+	m.keepPayment = value
+}
+
 // SetReason sets the reason property value. Why the booking is being cancelled. Optional here, but Cal requires a reason, so one naming who cancelled is substituted when this is absent.
-func (m *CancelSchedulingBooking) SetReason(value *string) {
+func (m *CancelOwnSchedulingBooking) SetReason(value *string) {
 	m.reason = value
 }
 
-type CancelSchedulingBookingable interface {
+type CancelOwnSchedulingBookingable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetKeepPayment() *bool
 	GetReason() *string
+	SetKeepPayment(value *bool)
 	SetReason(value *string)
 }

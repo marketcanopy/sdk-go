@@ -29,6 +29,10 @@ type ContactsRequestBuilderGetQueryParameters struct {
 	FaxPhone *string "uriparametername:\"faxPhone\""
 	// Saved contact view to apply (ADR 0694 decision 3): a saved view id of refType `contact`
 	FilterId *string "uriparametername:\"filterId\""
+	// The Hot leads list (ADR 0736): only contacts scored hot, highest score first. Customers are left out unless the scoring settings include them.
+	HotLeads *bool "uriparametername:\"hotLeads\""
+	// Only these contacts, as a comma-separated list of up to 100 ids: the scores of the people on a page of leads, applications or conversations
+	Ids *string "uriparametername:\"ids\""
 	// Items per page
 	Limit *float64 "uriparametername:\"limit\""
 	// Owner filter (ADR 0694 decision 1): a member id, `me` for the caller, or `none` for contacts with no owner
@@ -77,7 +81,7 @@ func (m *ContactsRequestBuilder) ByLead() *ContactsByLeadRequestBuilder {
 // NewContactsRequestBuilderInternal instantiates a new ContactsRequestBuilder and sets the default values.
 func NewContactsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ContactsRequestBuilder {
 	m := &ContactsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/contacts{?contactPhone*,createdBy*,dateFrom*,dateTo*,faxPhone*,filterId*,limit*,ownerUserId*,page*,search*,sortBy*,sortOrder*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/contacts{?contactPhone*,createdBy*,dateFrom*,dateTo*,faxPhone*,filterId*,hotLeads*,ids*,limit*,ownerUserId*,page*,search*,sortBy*,sortOrder*}", pathParameters),
 	}
 	return m
 }

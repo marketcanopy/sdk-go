@@ -61,6 +61,8 @@ type Lead struct {
 	module *Lead_module
 	// Organization ID (tenant boundary)
 	organizationId *string
+	// Present on a submission of a form that takes payment
+	payment LeadPaymentable
 	// Pipeline this lead belongs to. Denormalised from the stage on purpose: the funnel groups by it, and a lead that has not yet entered a stage still belongs to a pipeline (ADR 0243 decision 6).
 	pipelineId *string
 	// Optional ProductCategory ID representing what the prospect was looking for
@@ -452,6 +454,16 @@ func (m *Lead) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		return nil
 	}
+	res["payment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateLeadPaymentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPayment(val.(LeadPaymentable))
+		}
+		return nil
+	}
 	res["pipelineId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -623,6 +635,12 @@ func (m *Lead) GetModule() *Lead_module {
 // returns a *string when successful
 func (m *Lead) GetOrganizationId() *string {
 	return m.organizationId
+}
+
+// GetPayment gets the payment property value. Present on a submission of a form that takes payment
+// returns a LeadPaymentable when successful
+func (m *Lead) GetPayment() LeadPaymentable {
+	return m.payment
 }
 
 // GetPipelineId gets the pipelineId property value. Pipeline this lead belongs to. Denormalised from the stage on purpose: the funnel groups by it, and a lead that has not yet entered a stage still belongs to a pipeline (ADR 0243 decision 6).
@@ -846,6 +864,12 @@ func (m *Lead) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 		}
 	}
 	{
+		err := writer.WriteObjectValue("payment", m.GetPayment())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("pipelineId", m.GetPipelineId())
 		if err != nil {
 			return err
@@ -1051,6 +1075,11 @@ func (m *Lead) SetOrganizationId(value *string) {
 	m.organizationId = value
 }
 
+// SetPayment sets the payment property value. Present on a submission of a form that takes payment
+func (m *Lead) SetPayment(value LeadPaymentable) {
+	m.payment = value
+}
+
 // SetPipelineId sets the pipelineId property value. Pipeline this lead belongs to. Denormalised from the stage on purpose: the funnel groups by it, and a lead that has not yet entered a stage still belongs to a pipeline (ADR 0243 decision 6).
 func (m *Lead) SetPipelineId(value *string) {
 	m.pipelineId = value
@@ -1134,6 +1163,7 @@ type Leadable interface {
 	GetLastSectionKey() *string
 	GetModule() *Lead_module
 	GetOrganizationId() *string
+	GetPayment() LeadPaymentable
 	GetPipelineId() *string
 	GetProductCategoryId() *string
 	GetSiteId() *string
@@ -1170,6 +1200,7 @@ type Leadable interface {
 	SetLastSectionKey(value *string)
 	SetModule(value *Lead_module)
 	SetOrganizationId(value *string)
+	SetPayment(value LeadPaymentable)
 	SetPipelineId(value *string)
 	SetProductCategoryId(value *string)
 	SetSiteId(value *string)

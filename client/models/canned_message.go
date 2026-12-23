@@ -9,13 +9,15 @@ import (
 )
 
 type CannedMessage struct {
+	// Ticket changes made in the same click (a macro). Absent on a plain text message.
+	actions CannedMessageActionsable
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// When this record was archived
 	archivedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// User who archived this record
 	archivedBy *string
-	// Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+	// Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim and filled in when the message is used on a conversation. Empty on a macro that only changes the ticket.
 	body *string
 	// Creation timestamp
 	createdAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -54,6 +56,12 @@ func CreateCannedMessageFromDiscriminatorValue(parseNode i878a80d2330e89d2689638
 	return NewCannedMessage(), nil
 }
 
+// GetActions gets the actions property value. Ticket changes made in the same click (a macro). Absent on a plain text message.
+// returns a CannedMessageActionsable when successful
+func (m *CannedMessage) GetActions() CannedMessageActionsable {
+	return m.actions
+}
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
 func (m *CannedMessage) GetAdditionalData() map[string]any {
@@ -72,7 +80,7 @@ func (m *CannedMessage) GetArchivedBy() *string {
 	return m.archivedBy
 }
 
-// GetBody gets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+// GetBody gets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim and filled in when the message is used on a conversation. Empty on a macro that only changes the ticket.
 // returns a *string when successful
 func (m *CannedMessage) GetBody() *string {
 	return m.body
@@ -94,6 +102,16 @@ func (m *CannedMessage) GetCreatedBy() *string {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *CannedMessage) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["actions"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCannedMessageActionsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetActions(val.(CannedMessageActionsable))
+		}
+		return nil
+	}
 	res["archivedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -284,6 +302,12 @@ func (m *CannedMessage) GetUpdatedBy() *string {
 // Serialize serializes information the current object
 func (m *CannedMessage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteObjectValue("actions", m.GetActions())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteTimeValue("archivedAt", m.GetArchivedAt())
 		if err != nil {
 			return err
@@ -371,6 +395,11 @@ func (m *CannedMessage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 	return nil
 }
 
+// SetActions sets the actions property value. Ticket changes made in the same click (a macro). Absent on a plain text message.
+func (m *CannedMessage) SetActions(value CannedMessageActionsable) {
+	m.actions = value
+}
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 func (m *CannedMessage) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
@@ -386,7 +415,7 @@ func (m *CannedMessage) SetArchivedBy(value *string) {
 	m.archivedBy = value
 }
 
-// SetBody sets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+// SetBody sets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim and filled in when the message is used on a conversation. Empty on a macro that only changes the ticket.
 func (m *CannedMessage) SetBody(value *string) {
 	m.body = value
 }
@@ -444,6 +473,7 @@ func (m *CannedMessage) SetUpdatedBy(value *string) {
 type CannedMessageable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetActions() CannedMessageActionsable
 	GetArchivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetArchivedBy() *string
 	GetBody() *string
@@ -457,6 +487,7 @@ type CannedMessageable interface {
 	GetTypes() []CannedMessage_types
 	GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetUpdatedBy() *string
+	SetActions(value CannedMessageActionsable)
 	SetArchivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetArchivedBy(value *string)
 	SetBody(value *string)

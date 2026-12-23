@@ -122,6 +122,24 @@ func (m *ConversationsConversationItemRequestBuilder) HandBackToAgent() *Convers
 	return NewConversationsItemHandBackToAgentRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Macros the macros property
+// returns a *ConversationsItemMacrosRequestBuilder when successful
+func (m *ConversationsConversationItemRequestBuilder) Macros() *ConversationsItemMacrosRequestBuilder {
+	return NewConversationsItemMacrosRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Merge the merge property
+// returns a *ConversationsItemMergeRequestBuilder when successful
+func (m *ConversationsConversationItemRequestBuilder) Merge() *ConversationsItemMergeRequestBuilder {
+	return NewConversationsItemMergeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// MergeCandidates the mergeCandidates property
+// returns a *ConversationsItemMergeCandidatesRequestBuilder when successful
+func (m *ConversationsConversationItemRequestBuilder) MergeCandidates() *ConversationsItemMergeCandidatesRequestBuilder {
+	return NewConversationsItemMergeCandidatesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Messages the messages property
 // returns a *ConversationsItemMessagesRequestBuilder when successful
 func (m *ConversationsConversationItemRequestBuilder) Messages() *ConversationsItemMessagesRequestBuilder {
@@ -185,6 +203,18 @@ func (m *ConversationsConversationItemRequestBuilder) Reopen() *ConversationsIte
 	return NewConversationsItemReopenRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// SideConversations the sideConversations property
+// returns a *ConversationsItemSideConversationsRequestBuilder when successful
+func (m *ConversationsConversationItemRequestBuilder) SideConversations() *ConversationsItemSideConversationsRequestBuilder {
+	return NewConversationsItemSideConversationsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Split the split property
+// returns a *ConversationsItemSplitRequestBuilder when successful
+func (m *ConversationsConversationItemRequestBuilder) Split() *ConversationsItemSplitRequestBuilder {
+	return NewConversationsItemSplitRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToDeleteRequestInformation soft-deletes the thread by stamping deletedAt. The record is retained and excluded from listings rather than erased.Requires the API key permission `conversations.delete`.
 // returns a *RequestInformation when successful
 func (m *ConversationsConversationItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ConversationsConversationItemRequestBuilderDeleteQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
@@ -214,6 +244,12 @@ func (m *ConversationsConversationItemRequestBuilder) ToPatchRequestInformation(
 		return nil, err
 	}
 	return requestInfo, nil
+}
+
+// Triage the triage property
+// returns a *ConversationsItemTriageRequestBuilder when successful
+func (m *ConversationsConversationItemRequestBuilder) Triage() *ConversationsItemTriageRequestBuilder {
+	return NewConversationsItemTriageRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Unblock the unblock property

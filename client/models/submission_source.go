@@ -16,6 +16,8 @@ type SubmissionSource struct {
 	embedId *string
 	// Google Ads click ID (gclid), captured for attribution and future offline conversion uploads
 	gclid *string
+	// The first page of the visit, without its query string
+	landingUrl *string
 	// Microsoft Ads click ID (msclkid), captured for attribution and future offline conversion uploads
 	msclkid *string
 	// Org where lead originated (if different from owner org)
@@ -91,6 +93,16 @@ func (m *SubmissionSource) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["landingUrl"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLandingUrl(val)
+		}
+		return nil
+	}
 	res["msclkid"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -140,6 +152,12 @@ func (m *SubmissionSource) GetGclid() *string {
 	return m.gclid
 }
 
+// GetLandingUrl gets the landingUrl property value. The first page of the visit, without its query string
+// returns a *string when successful
+func (m *SubmissionSource) GetLandingUrl() *string {
+	return m.landingUrl
+}
+
 // GetMsclkid gets the msclkid property value. Microsoft Ads click ID (msclkid), captured for attribution and future offline conversion uploads
 // returns a *string when successful
 func (m *SubmissionSource) GetMsclkid() *string {
@@ -181,6 +199,12 @@ func (m *SubmissionSource) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 	}
 	{
 		err := writer.WriteStringValue("gclid", m.GetGclid())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("landingUrl", m.GetLandingUrl())
 		if err != nil {
 			return err
 		}
@@ -238,6 +262,11 @@ func (m *SubmissionSource) SetGclid(value *string) {
 	m.gclid = value
 }
 
+// SetLandingUrl sets the landingUrl property value. The first page of the visit, without its query string
+func (m *SubmissionSource) SetLandingUrl(value *string) {
+	m.landingUrl = value
+}
+
 // SetMsclkid sets the msclkid property value. Microsoft Ads click ID (msclkid), captured for attribution and future offline conversion uploads
 func (m *SubmissionSource) SetMsclkid(value *string) {
 	m.msclkid = value
@@ -264,6 +293,7 @@ type SubmissionSourceable interface {
 	GetChannel() *SubmissionSource_channel
 	GetEmbedId() *string
 	GetGclid() *string
+	GetLandingUrl() *string
 	GetMsclkid() *string
 	GetOriginOrgId() *string
 	GetReferrerUrl() *string
@@ -271,6 +301,7 @@ type SubmissionSourceable interface {
 	SetChannel(value *SubmissionSource_channel)
 	SetEmbedId(value *string)
 	SetGclid(value *string)
+	SetLandingUrl(value *string)
 	SetMsclkid(value *string)
 	SetOriginOrgId(value *string)
 	SetReferrerUrl(value *string)

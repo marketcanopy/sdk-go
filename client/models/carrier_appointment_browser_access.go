@@ -13,10 +13,6 @@ type CarrierAppointmentBrowserAccess struct {
 	additionalData map[string]any
 	// When the connection was last replaced
 	connectionUpdatedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// Saved organization credential id
-	credentialId ObjectIdable
-	// The fields property
-	fields []CarrierAppointmentBrowserCredentialFieldable
 	// Values for the playbook's named appointment inputs (producer code, agency id). Not secrets.
 	inputs CarrierAppointmentBrowserAccess_inputsable
 	// Agency instructions for the browser agent; never secrets
@@ -27,8 +23,8 @@ type CarrierAppointmentBrowserAccess struct {
 	lastVerifiedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// `verified` once a browser run signed in with this connection; reset when the connection changes
 	loginStatus *CarrierAppointmentBrowserAccess_loginStatus
-	// The source property
-	source *CarrierAppointmentBrowserAccess_source
+	// The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+	signInId ObjectIdable
 }
 
 // NewCarrierAppointmentBrowserAccess instantiates a new CarrierAppointmentBrowserAccess and sets the default values.
@@ -58,12 +54,6 @@ func (m *CarrierAppointmentBrowserAccess) GetConnectionUpdatedAt() *i336074805fc
 	return m.connectionUpdatedAt
 }
 
-// GetCredentialId gets the credentialId property value. Saved organization credential id
-// returns a ObjectIdable when successful
-func (m *CarrierAppointmentBrowserAccess) GetCredentialId() ObjectIdable {
-	return m.credentialId
-}
-
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *CarrierAppointmentBrowserAccess) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -75,32 +65,6 @@ func (m *CarrierAppointmentBrowserAccess) GetFieldDeserializers() map[string]fun
 		}
 		if val != nil {
 			m.SetConnectionUpdatedAt(val)
-		}
-		return nil
-	}
-	res["credentialId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateObjectIdFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetCredentialId(val.(ObjectIdable))
-		}
-		return nil
-	}
-	res["fields"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateCarrierAppointmentBrowserCredentialFieldFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			res := make([]CarrierAppointmentBrowserCredentialFieldable, len(val))
-			for i, v := range val {
-				if v != nil {
-					res[i] = v.(CarrierAppointmentBrowserCredentialFieldable)
-				}
-			}
-			m.SetFields(res)
 		}
 		return nil
 	}
@@ -154,23 +118,17 @@ func (m *CarrierAppointmentBrowserAccess) GetFieldDeserializers() map[string]fun
 		}
 		return nil
 	}
-	res["source"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseCarrierAppointmentBrowserAccess_source)
+	res["signInId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateObjectIdFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetSource(val.(*CarrierAppointmentBrowserAccess_source))
+			m.SetSignInId(val.(ObjectIdable))
 		}
 		return nil
 	}
 	return res
-}
-
-// GetFields gets the fields property value. The fields property
-// returns a []CarrierAppointmentBrowserCredentialFieldable when successful
-func (m *CarrierAppointmentBrowserAccess) GetFields() []CarrierAppointmentBrowserCredentialFieldable {
-	return m.fields
 }
 
 // GetInputs gets the inputs property value. Values for the playbook's named appointment inputs (producer code, agency id). Not secrets.
@@ -203,34 +161,16 @@ func (m *CarrierAppointmentBrowserAccess) GetLoginStatus() *CarrierAppointmentBr
 	return m.loginStatus
 }
 
-// GetSource gets the source property value. The source property
-// returns a *CarrierAppointmentBrowserAccess_source when successful
-func (m *CarrierAppointmentBrowserAccess) GetSource() *CarrierAppointmentBrowserAccess_source {
-	return m.source
+// GetSignInId gets the signInId property value. The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+// returns a ObjectIdable when successful
+func (m *CarrierAppointmentBrowserAccess) GetSignInId() ObjectIdable {
+	return m.signInId
 }
 
 // Serialize serializes information the current object
 func (m *CarrierAppointmentBrowserAccess) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteTimeValue("connectionUpdatedAt", m.GetConnectionUpdatedAt())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("credentialId", m.GetCredentialId())
-		if err != nil {
-			return err
-		}
-	}
-	if m.GetFields() != nil {
-		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetFields()))
-		for i, v := range m.GetFields() {
-			if v != nil {
-				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
-			}
-		}
-		err := writer.WriteCollectionOfObjectValues("fields", cast)
 		if err != nil {
 			return err
 		}
@@ -266,9 +206,8 @@ func (m *CarrierAppointmentBrowserAccess) Serialize(writer i878a80d2330e89d26896
 			return err
 		}
 	}
-	if m.GetSource() != nil {
-		cast := (*m.GetSource()).String()
-		err := writer.WriteStringValue("source", &cast)
+	{
+		err := writer.WriteObjectValue("signInId", m.GetSignInId())
 		if err != nil {
 			return err
 		}
@@ -290,16 +229,6 @@ func (m *CarrierAppointmentBrowserAccess) SetAdditionalData(value map[string]any
 // SetConnectionUpdatedAt sets the connectionUpdatedAt property value. When the connection was last replaced
 func (m *CarrierAppointmentBrowserAccess) SetConnectionUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.connectionUpdatedAt = value
-}
-
-// SetCredentialId sets the credentialId property value. Saved organization credential id
-func (m *CarrierAppointmentBrowserAccess) SetCredentialId(value ObjectIdable) {
-	m.credentialId = value
-}
-
-// SetFields sets the fields property value. The fields property
-func (m *CarrierAppointmentBrowserAccess) SetFields(value []CarrierAppointmentBrowserCredentialFieldable) {
-	m.fields = value
 }
 
 // SetInputs sets the inputs property value. Values for the playbook's named appointment inputs (producer code, agency id). Not secrets.
@@ -327,30 +256,26 @@ func (m *CarrierAppointmentBrowserAccess) SetLoginStatus(value *CarrierAppointme
 	m.loginStatus = value
 }
 
-// SetSource sets the source property value. The source property
-func (m *CarrierAppointmentBrowserAccess) SetSource(value *CarrierAppointmentBrowserAccess_source) {
-	m.source = value
+// SetSignInId sets the signInId property value. The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+func (m *CarrierAppointmentBrowserAccess) SetSignInId(value ObjectIdable) {
+	m.signInId = value
 }
 
 type CarrierAppointmentBrowserAccessable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetConnectionUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	GetCredentialId() ObjectIdable
-	GetFields() []CarrierAppointmentBrowserCredentialFieldable
 	GetInputs() CarrierAppointmentBrowserAccess_inputsable
 	GetInstructions() *string
 	GetLastLoginError() *string
 	GetLastVerifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetLoginStatus() *CarrierAppointmentBrowserAccess_loginStatus
-	GetSource() *CarrierAppointmentBrowserAccess_source
+	GetSignInId() ObjectIdable
 	SetConnectionUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
-	SetCredentialId(value ObjectIdable)
-	SetFields(value []CarrierAppointmentBrowserCredentialFieldable)
 	SetInputs(value CarrierAppointmentBrowserAccess_inputsable)
 	SetInstructions(value *string)
 	SetLastLoginError(value *string)
 	SetLastVerifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetLoginStatus(value *CarrierAppointmentBrowserAccess_loginStatus)
-	SetSource(value *CarrierAppointmentBrowserAccess_source)
+	SetSignInId(value ObjectIdable)
 }

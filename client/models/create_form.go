@@ -26,6 +26,8 @@ type CreateForm struct {
 	legal FormLegalInputable
 	// The name property
 	name *string
+	// What a visitor pays when they send the form. Written whole; null asks for nothing.
+	payment CreateForm_paymentable
 	// The postSubmit property
 	postSubmit FormPostSubmitable
 	// The scheduling property
@@ -175,6 +177,16 @@ func (m *CreateForm) GetFieldDeserializers() map[string]func(i878a80d2330e89d268
 		}
 		return nil
 	}
+	res["payment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCreateForm_paymentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPayment(val.(CreateForm_paymentable))
+		}
+		return nil
+	}
 	res["postSubmit"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateFormPostSubmitFromDiscriminatorValue)
 		if err != nil {
@@ -254,6 +266,12 @@ func (m *CreateForm) GetLegal() FormLegalInputable {
 // returns a *string when successful
 func (m *CreateForm) GetName() *string {
 	return m.name
+}
+
+// GetPayment gets the payment property value. What a visitor pays when they send the form. Written whole; null asks for nothing.
+// returns a CreateForm_paymentable when successful
+func (m *CreateForm) GetPayment() CreateForm_paymentable {
+	return m.payment
 }
 
 // GetPostSubmit gets the postSubmit property value. The postSubmit property
@@ -338,6 +356,12 @@ func (m *CreateForm) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c
 	}
 	{
 		err := writer.WriteStringValue("name", m.GetName())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("payment", m.GetPayment())
 		if err != nil {
 			return err
 		}
@@ -433,6 +457,11 @@ func (m *CreateForm) SetName(value *string) {
 	m.name = value
 }
 
+// SetPayment sets the payment property value. What a visitor pays when they send the form. Written whole; null asks for nothing.
+func (m *CreateForm) SetPayment(value CreateForm_paymentable) {
+	m.payment = value
+}
+
 // SetPostSubmit sets the postSubmit property value. The postSubmit property
 func (m *CreateForm) SetPostSubmit(value FormPostSubmitable) {
 	m.postSubmit = value
@@ -474,6 +503,7 @@ type CreateFormable interface {
 	GetFieldSetId() *string
 	GetLegal() FormLegalInputable
 	GetName() *string
+	GetPayment() CreateForm_paymentable
 	GetPostSubmit() FormPostSubmitable
 	GetScheduling() FormSchedulingable
 	GetSlug() *string
@@ -488,6 +518,7 @@ type CreateFormable interface {
 	SetFieldSetId(value *string)
 	SetLegal(value FormLegalInputable)
 	SetName(value *string)
+	SetPayment(value CreateForm_paymentable)
 	SetPostSubmit(value FormPostSubmitable)
 	SetScheduling(value FormSchedulingable)
 	SetSlug(value *string)

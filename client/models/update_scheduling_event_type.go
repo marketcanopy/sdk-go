@@ -28,6 +28,8 @@ type UpdateSchedulingEventType struct {
 	listed *bool
 	// The minimumBookingNotice property
 	minimumBookingNotice *float64
+	// What a visitor pays when they book, replaced as a whole. Null takes payment off.
+	payment UpdateSchedulingEventType_paymentable
 	// The title property
 	title *string
 }
@@ -175,6 +177,16 @@ func (m *UpdateSchedulingEventType) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["payment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateUpdateSchedulingEventType_paymentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPayment(val.(UpdateSchedulingEventType_paymentable))
+		}
+		return nil
+	}
 	res["title"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -210,6 +222,12 @@ func (m *UpdateSchedulingEventType) GetListed() *bool {
 // returns a *float64 when successful
 func (m *UpdateSchedulingEventType) GetMinimumBookingNotice() *float64 {
 	return m.minimumBookingNotice
+}
+
+// GetPayment gets the payment property value. What a visitor pays when they book, replaced as a whole. Null takes payment off.
+// returns a UpdateSchedulingEventType_paymentable when successful
+func (m *UpdateSchedulingEventType) GetPayment() UpdateSchedulingEventType_paymentable {
+	return m.payment
 }
 
 // GetTitle gets the title property value. The title property
@@ -272,6 +290,12 @@ func (m *UpdateSchedulingEventType) Serialize(writer i878a80d2330e89d26896388a3f
 	}
 	{
 		err := writer.WriteFloat64Value("minimumBookingNotice", m.GetMinimumBookingNotice())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("payment", m.GetPayment())
 		if err != nil {
 			return err
 		}
@@ -341,6 +365,11 @@ func (m *UpdateSchedulingEventType) SetMinimumBookingNotice(value *float64) {
 	m.minimumBookingNotice = value
 }
 
+// SetPayment sets the payment property value. What a visitor pays when they book, replaced as a whole. Null takes payment off.
+func (m *UpdateSchedulingEventType) SetPayment(value UpdateSchedulingEventType_paymentable) {
+	m.payment = value
+}
+
 // SetTitle sets the title property value. The title property
 func (m *UpdateSchedulingEventType) SetTitle(value *string) {
 	m.title = value
@@ -358,6 +387,7 @@ type UpdateSchedulingEventTypeable interface {
 	GetLengthInMinutes() *float64
 	GetListed() *bool
 	GetMinimumBookingNotice() *float64
+	GetPayment() UpdateSchedulingEventType_paymentable
 	GetTitle() *string
 	SetAfterEventBuffer(value *float64)
 	SetBeforeEventBuffer(value *float64)
@@ -368,5 +398,6 @@ type UpdateSchedulingEventTypeable interface {
 	SetLengthInMinutes(value *float64)
 	SetListed(value *bool)
 	SetMinimumBookingNotice(value *float64)
+	SetPayment(value UpdateSchedulingEventType_paymentable)
 	SetTitle(value *string)
 }
