@@ -10,6 +10,8 @@ import (
 type SchedulingEventType struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Where they meet, when hostingKind is in_person
+	address *string
 	// Buffer after, in minutes
 	afterEventBuffer *float64
 	// Buffer before, in minutes
@@ -36,6 +38,8 @@ type SchedulingEventType struct {
 	minimumBookingNotice *float64
 	// Absent when nothing is paid when booking
 	payment SchedulingEventTypePaymentable
+	// The number the attendee calls, when hostingKind is phone. Absent, the host calls the attendee.
+	phoneNumber *string
 	// The title property
 	title *string
 }
@@ -57,6 +61,12 @@ func CreateSchedulingEventTypeFromDiscriminatorValue(parseNode i878a80d2330e89d2
 // returns a map[string]any when successful
 func (m *SchedulingEventType) GetAdditionalData() map[string]any {
 	return m.additionalData
+}
+
+// GetAddress gets the address property value. Where they meet, when hostingKind is in_person
+// returns a *string when successful
+func (m *SchedulingEventType) GetAddress() *string {
+	return m.address
 }
 
 // GetAfterEventBuffer gets the afterEventBuffer property value. Buffer after, in minutes
@@ -99,6 +109,16 @@ func (m *SchedulingEventType) GetEventSlug() *string {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *SchedulingEventType) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["address"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAddress(val)
+		}
+		return nil
+	}
 	res["afterEventBuffer"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetFloat64Value()
 		if err != nil {
@@ -229,6 +249,16 @@ func (m *SchedulingEventType) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		return nil
 	}
+	res["phoneNumber"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPhoneNumber(val)
+		}
+		return nil
+	}
 	res["title"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -284,6 +314,12 @@ func (m *SchedulingEventType) GetPayment() SchedulingEventTypePaymentable {
 	return m.payment
 }
 
+// GetPhoneNumber gets the phoneNumber property value. The number the attendee calls, when hostingKind is phone. Absent, the host calls the attendee.
+// returns a *string when successful
+func (m *SchedulingEventType) GetPhoneNumber() *string {
+	return m.phoneNumber
+}
+
 // GetTitle gets the title property value. The title property
 // returns a *string when successful
 func (m *SchedulingEventType) GetTitle() *string {
@@ -292,6 +328,12 @@ func (m *SchedulingEventType) GetTitle() *string {
 
 // Serialize serializes information the current object
 func (m *SchedulingEventType) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteStringValue("address", m.GetAddress())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteFloat64Value("afterEventBuffer", m.GetAfterEventBuffer())
 		if err != nil {
@@ -373,6 +415,12 @@ func (m *SchedulingEventType) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteStringValue("phoneNumber", m.GetPhoneNumber())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("title", m.GetTitle())
 		if err != nil {
 			return err
@@ -390,6 +438,11 @@ func (m *SchedulingEventType) Serialize(writer i878a80d2330e89d26896388a3f487eef
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 func (m *SchedulingEventType) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
+}
+
+// SetAddress sets the address property value. Where they meet, when hostingKind is in_person
+func (m *SchedulingEventType) SetAddress(value *string) {
+	m.address = value
 }
 
 // SetAfterEventBuffer sets the afterEventBuffer property value. Buffer after, in minutes
@@ -457,6 +510,11 @@ func (m *SchedulingEventType) SetPayment(value SchedulingEventTypePaymentable) {
 	m.payment = value
 }
 
+// SetPhoneNumber sets the phoneNumber property value. The number the attendee calls, when hostingKind is phone. Absent, the host calls the attendee.
+func (m *SchedulingEventType) SetPhoneNumber(value *string) {
+	m.phoneNumber = value
+}
+
 // SetTitle sets the title property value. The title property
 func (m *SchedulingEventType) SetTitle(value *string) {
 	m.title = value
@@ -465,6 +523,7 @@ func (m *SchedulingEventType) SetTitle(value *string) {
 type SchedulingEventTypeable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAddress() *string
 	GetAfterEventBuffer() *float64
 	GetBeforeEventBuffer() *float64
 	GetCalEventTypeId() *float64
@@ -478,7 +537,9 @@ type SchedulingEventTypeable interface {
 	GetListed() *bool
 	GetMinimumBookingNotice() *float64
 	GetPayment() SchedulingEventTypePaymentable
+	GetPhoneNumber() *string
 	GetTitle() *string
+	SetAddress(value *string)
 	SetAfterEventBuffer(value *float64)
 	SetBeforeEventBuffer(value *float64)
 	SetCalEventTypeId(value *float64)
@@ -492,5 +553,6 @@ type SchedulingEventTypeable interface {
 	SetListed(value *bool)
 	SetMinimumBookingNotice(value *float64)
 	SetPayment(value SchedulingEventTypePaymentable)
+	SetPhoneNumber(value *string)
 	SetTitle(value *string)
 }

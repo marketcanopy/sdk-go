@@ -7,6 +7,7 @@ type LeadScoreReasonKind int
 
 const (
 	ASKED_FOR_CONTACT_LEADSCOREREASONKIND LeadScoreReasonKind = iota
+	PAYMENT_UNFINISHED_LEADSCOREREASONKIND
 	FORM_SUBMITTED_LEADSCOREREASONKIND
 	QUOTE_ENGAGED_LEADSCOREREASONKIND
 	FORM_UNFINISHED_LEADSCOREREASONKIND
@@ -21,7 +22,7 @@ const (
 )
 
 func (i LeadScoreReasonKind) String() string {
-	return []string{"asked_for_contact", "form_submitted", "quote_engaged", "form_unfinished", "replied", "key_page_returned", "email_clicked", "key_page_viewed", "served_state", "open_request", "reachable", "company"}[i]
+	return []string{"asked_for_contact", "payment_unfinished", "form_submitted", "quote_engaged", "form_unfinished", "replied", "key_page_returned", "email_clicked", "key_page_viewed", "served_state", "open_request", "reachable", "company"}[i]
 }
 
 func ParseLeadScoreReasonKind(v string) (any, error) {
@@ -29,6 +30,8 @@ func ParseLeadScoreReasonKind(v string) (any, error) {
 	switch v {
 	case "asked_for_contact":
 		result = ASKED_FOR_CONTACT_LEADSCOREREASONKIND
+	case "payment_unfinished":
+		result = PAYMENT_UNFINISHED_LEADSCOREREASONKIND
 	case "form_submitted":
 		result = FORM_SUBMITTED_LEADSCOREREASONKIND
 	case "quote_engaged":

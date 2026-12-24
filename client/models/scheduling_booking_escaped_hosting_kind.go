@@ -8,10 +8,12 @@ type SchedulingBooking_hostingKind int
 const (
 	MARKET_CANOPY_SCHEDULINGBOOKING_HOSTINGKIND SchedulingBooking_hostingKind = iota
 	CAL_CONFERENCING_SCHEDULINGBOOKING_HOSTINGKIND
+	IN_PERSON_SCHEDULINGBOOKING_HOSTINGKIND
+	PHONE_SCHEDULINGBOOKING_HOSTINGKIND
 )
 
 func (i SchedulingBooking_hostingKind) String() string {
-	return []string{"market_canopy", "cal_conferencing"}[i]
+	return []string{"market_canopy", "cal_conferencing", "in_person", "phone"}[i]
 }
 
 func ParseSchedulingBooking_hostingKind(v string) (any, error) {
@@ -21,6 +23,10 @@ func ParseSchedulingBooking_hostingKind(v string) (any, error) {
 		result = MARKET_CANOPY_SCHEDULINGBOOKING_HOSTINGKIND
 	case "cal_conferencing":
 		result = CAL_CONFERENCING_SCHEDULINGBOOKING_HOSTINGKIND
+	case "in_person":
+		result = IN_PERSON_SCHEDULINGBOOKING_HOSTINGKIND
+	case "phone":
+		result = PHONE_SCHEDULINGBOOKING_HOSTINGKIND
 	default:
 		return nil, nil
 	}

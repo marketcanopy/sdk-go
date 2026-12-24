@@ -23,7 +23,7 @@ type CarrierAppointmentBrowserAccess struct {
 	lastVerifiedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// `verified` once a browser run signed in with this connection; reset when the connection changes
 	loginStatus *CarrierAppointmentBrowserAccess_loginStatus
-	// The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+	// The saved sign-in of the organization
 	signInId ObjectIdable
 }
 
@@ -161,7 +161,7 @@ func (m *CarrierAppointmentBrowserAccess) GetLoginStatus() *CarrierAppointmentBr
 	return m.loginStatus
 }
 
-// GetSignInId gets the signInId property value. The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+// GetSignInId gets the signInId property value. The saved sign-in of the organization
 // returns a ObjectIdable when successful
 func (m *CarrierAppointmentBrowserAccess) GetSignInId() ObjectIdable {
 	return m.signInId
@@ -256,7 +256,7 @@ func (m *CarrierAppointmentBrowserAccess) SetLoginStatus(value *CarrierAppointme
 	m.loginStatus = value
 }
 
-// SetSignInId sets the signInId property value. The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+// SetSignInId sets the signInId property value. The saved sign-in of the organization
 func (m *CarrierAppointmentBrowserAccess) SetSignInId(value ObjectIdable) {
 	m.signInId = value
 }

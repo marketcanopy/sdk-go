@@ -39,6 +39,8 @@ type ApplicationResponse struct {
 	lastSectionKey *string
 	// The leadId property
 	leadId *string
+	// Why an open application needs someone, and what to do. Absent when it is bought or closed, or the person is not scored. Sort by `nextStep` for who to contact first.
+	nextStep ApplicationNextStepable
 	// The organizationId property
 	organizationId *string
 	// Summary of the most recent PaymentPlan for this application (latest by createdAt). Present only when at least one PaymentPlan exists. Use the `subscription` subdoc to detect renewal subscriptions and render subscription badges.
@@ -284,6 +286,16 @@ func (m *ApplicationResponse) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		return nil
 	}
+	res["nextStep"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateApplicationNextStepFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetNextStep(val.(ApplicationNextStepable))
+		}
+		return nil
+	}
 	res["organizationId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -445,6 +457,12 @@ func (m *ApplicationResponse) GetLastSectionKey() *string {
 // returns a *string when successful
 func (m *ApplicationResponse) GetLeadId() *string {
 	return m.leadId
+}
+
+// GetNextStep gets the nextStep property value. Why an open application needs someone, and what to do. Absent when it is bought or closed, or the person is not scored. Sort by `nextStep` for who to contact first.
+// returns a ApplicationNextStepable when successful
+func (m *ApplicationResponse) GetNextStep() ApplicationNextStepable {
+	return m.nextStep
 }
 
 // GetOrganizationId gets the organizationId property value. The organizationId property
@@ -612,6 +630,12 @@ func (m *ApplicationResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteObjectValue("nextStep", m.GetNextStep())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("organizationId", m.GetOrganizationId())
 		if err != nil {
 			return err
@@ -774,6 +798,11 @@ func (m *ApplicationResponse) SetLeadId(value *string) {
 	m.leadId = value
 }
 
+// SetNextStep sets the nextStep property value. Why an open application needs someone, and what to do. Absent when it is bought or closed, or the person is not scored. Sort by `nextStep` for who to contact first.
+func (m *ApplicationResponse) SetNextStep(value ApplicationNextStepable) {
+	m.nextStep = value
+}
+
 // SetOrganizationId sets the organizationId property value. The organizationId property
 func (m *ApplicationResponse) SetOrganizationId(value *string) {
 	m.organizationId = value
@@ -856,6 +885,7 @@ type ApplicationResponseable interface {
 	GetId() *string
 	GetLastSectionKey() *string
 	GetLeadId() *string
+	GetNextStep() ApplicationNextStepable
 	GetOrganizationId() *string
 	GetPaymentPlan() PaymentPlanSummaryable
 	GetProduct() InsuranceProductable
@@ -883,6 +913,7 @@ type ApplicationResponseable interface {
 	SetId(value *string)
 	SetLastSectionKey(value *string)
 	SetLeadId(value *string)
+	SetNextStep(value ApplicationNextStepable)
 	SetOrganizationId(value *string)
 	SetPaymentPlan(value PaymentPlanSummaryable)
 	SetProduct(value InsuranceProductable)

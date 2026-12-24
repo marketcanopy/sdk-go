@@ -10,6 +10,8 @@ import (
 type UpdateSchedulingEventType struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// The address property
+	address *string
 	// The afterEventBuffer property
 	afterEventBuffer *float64
 	// The beforeEventBuffer property
@@ -30,6 +32,8 @@ type UpdateSchedulingEventType struct {
 	minimumBookingNotice *float64
 	// What a visitor pays when they book, replaced as a whole. Null takes payment off.
 	payment UpdateSchedulingEventType_paymentable
+	// With hostingKind phone: the number the attendee calls. Null when you call the attendee instead.
+	phoneNumber *string
 	// The title property
 	title *string
 }
@@ -51,6 +55,12 @@ func CreateUpdateSchedulingEventTypeFromDiscriminatorValue(parseNode i878a80d233
 // returns a map[string]any when successful
 func (m *UpdateSchedulingEventType) GetAdditionalData() map[string]any {
 	return m.additionalData
+}
+
+// GetAddress gets the address property value. The address property
+// returns a *string when successful
+func (m *UpdateSchedulingEventType) GetAddress() *string {
+	return m.address
 }
 
 // GetAfterEventBuffer gets the afterEventBuffer property value. The afterEventBuffer property
@@ -87,6 +97,16 @@ func (m *UpdateSchedulingEventType) GetEventSlug() *string {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *UpdateSchedulingEventType) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["address"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAddress(val)
+		}
+		return nil
+	}
 	res["afterEventBuffer"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetFloat64Value()
 		if err != nil {
@@ -187,6 +207,16 @@ func (m *UpdateSchedulingEventType) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["phoneNumber"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPhoneNumber(val)
+		}
+		return nil
+	}
 	res["title"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -230,6 +260,12 @@ func (m *UpdateSchedulingEventType) GetPayment() UpdateSchedulingEventType_payme
 	return m.payment
 }
 
+// GetPhoneNumber gets the phoneNumber property value. With hostingKind phone: the number the attendee calls. Null when you call the attendee instead.
+// returns a *string when successful
+func (m *UpdateSchedulingEventType) GetPhoneNumber() *string {
+	return m.phoneNumber
+}
+
 // GetTitle gets the title property value. The title property
 // returns a *string when successful
 func (m *UpdateSchedulingEventType) GetTitle() *string {
@@ -238,6 +274,12 @@ func (m *UpdateSchedulingEventType) GetTitle() *string {
 
 // Serialize serializes information the current object
 func (m *UpdateSchedulingEventType) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteStringValue("address", m.GetAddress())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteFloat64Value("afterEventBuffer", m.GetAfterEventBuffer())
 		if err != nil {
@@ -301,6 +343,12 @@ func (m *UpdateSchedulingEventType) Serialize(writer i878a80d2330e89d26896388a3f
 		}
 	}
 	{
+		err := writer.WriteStringValue("phoneNumber", m.GetPhoneNumber())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("title", m.GetTitle())
 		if err != nil {
 			return err
@@ -318,6 +366,11 @@ func (m *UpdateSchedulingEventType) Serialize(writer i878a80d2330e89d26896388a3f
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 func (m *UpdateSchedulingEventType) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
+}
+
+// SetAddress sets the address property value. The address property
+func (m *UpdateSchedulingEventType) SetAddress(value *string) {
+	m.address = value
 }
 
 // SetAfterEventBuffer sets the afterEventBuffer property value. The afterEventBuffer property
@@ -370,6 +423,11 @@ func (m *UpdateSchedulingEventType) SetPayment(value UpdateSchedulingEventType_p
 	m.payment = value
 }
 
+// SetPhoneNumber sets the phoneNumber property value. With hostingKind phone: the number the attendee calls. Null when you call the attendee instead.
+func (m *UpdateSchedulingEventType) SetPhoneNumber(value *string) {
+	m.phoneNumber = value
+}
+
 // SetTitle sets the title property value. The title property
 func (m *UpdateSchedulingEventType) SetTitle(value *string) {
 	m.title = value
@@ -378,6 +436,7 @@ func (m *UpdateSchedulingEventType) SetTitle(value *string) {
 type UpdateSchedulingEventTypeable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAddress() *string
 	GetAfterEventBuffer() *float64
 	GetBeforeEventBuffer() *float64
 	GetConferencingProvider() *UpdateSchedulingEventType_conferencingProvider
@@ -388,7 +447,9 @@ type UpdateSchedulingEventTypeable interface {
 	GetListed() *bool
 	GetMinimumBookingNotice() *float64
 	GetPayment() UpdateSchedulingEventType_paymentable
+	GetPhoneNumber() *string
 	GetTitle() *string
+	SetAddress(value *string)
 	SetAfterEventBuffer(value *float64)
 	SetBeforeEventBuffer(value *float64)
 	SetConferencingProvider(value *UpdateSchedulingEventType_conferencingProvider)
@@ -399,5 +460,6 @@ type UpdateSchedulingEventTypeable interface {
 	SetListed(value *bool)
 	SetMinimumBookingNotice(value *float64)
 	SetPayment(value UpdateSchedulingEventType_paymentable)
+	SetPhoneNumber(value *string)
 	SetTitle(value *string)
 }

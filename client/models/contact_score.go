@@ -19,6 +19,8 @@ type ContactScore struct {
 	band *LeadScoreBand
 	// How well the person matches what the business sells
 	fit *float64
+	// When the person last bought. Set only while they ask for nothing else, so they are a customer and not a lead: show this instead of the score.
+	purchasedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// What the score is made of, largest first
 	reasons []ContactScoreReasonable
 	// The updatedAt property
@@ -108,6 +110,16 @@ func (m *ContactScore) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		return nil
 	}
+	res["purchasedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPurchasedAt(val)
+		}
+		return nil
+	}
 	res["reasons"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateContactScoreReasonFromDiscriminatorValue)
 		if err != nil {
@@ -153,6 +165,12 @@ func (m *ContactScore) GetFit() *float64 {
 	return m.fit
 }
 
+// GetPurchasedAt gets the purchasedAt property value. When the person last bought. Set only while they ask for nothing else, so they are a customer and not a lead: show this instead of the score.
+// returns a *Time when successful
+func (m *ContactScore) GetPurchasedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.purchasedAt
+}
+
 // GetReasons gets the reasons property value. What the score is made of, largest first
 // returns a []ContactScoreReasonable when successful
 func (m *ContactScore) GetReasons() []ContactScoreReasonable {
@@ -194,6 +212,12 @@ func (m *ContactScore) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 	}
 	{
 		err := writer.WriteFloat64Value("fit", m.GetFit())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("purchasedAt", m.GetPurchasedAt())
 		if err != nil {
 			return err
 		}
@@ -256,6 +280,11 @@ func (m *ContactScore) SetFit(value *float64) {
 	m.fit = value
 }
 
+// SetPurchasedAt sets the purchasedAt property value. When the person last bought. Set only while they ask for nothing else, so they are a customer and not a lead: show this instead of the score.
+func (m *ContactScore) SetPurchasedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.purchasedAt = value
+}
+
 // SetReasons sets the reasons property value. What the score is made of, largest first
 func (m *ContactScore) SetReasons(value []ContactScoreReasonable) {
 	m.reasons = value
@@ -278,6 +307,7 @@ type ContactScoreable interface {
 	GetAskedUntil() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetBand() *LeadScoreBand
 	GetFit() *float64
+	GetPurchasedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetReasons() []ContactScoreReasonable
 	GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetValue() *float64
@@ -285,6 +315,7 @@ type ContactScoreable interface {
 	SetAskedUntil(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetBand(value *LeadScoreBand)
 	SetFit(value *float64)
+	SetPurchasedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetReasons(value []ContactScoreReasonable)
 	SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetValue(value *float64)

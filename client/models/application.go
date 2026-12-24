@@ -55,6 +55,8 @@ type Application struct {
 	lastSectionKey *string
 	// Reference to originating Lead
 	leadId *string
+	// The nextStep property
+	nextStep ApplicationNextStepable
 	// Organization ID (tenant boundary)
 	organizationId *string
 	// Product ID
@@ -402,6 +404,16 @@ func (m *Application) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		return nil
 	}
+	res["nextStep"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateApplicationNextStepFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetNextStep(val.(ApplicationNextStepable))
+		}
+		return nil
+	}
 	res["organizationId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -557,6 +569,12 @@ func (m *Application) GetLastSectionKey() *string {
 // returns a *string when successful
 func (m *Application) GetLeadId() *string {
 	return m.leadId
+}
+
+// GetNextStep gets the nextStep property value. The nextStep property
+// returns a ApplicationNextStepable when successful
+func (m *Application) GetNextStep() ApplicationNextStepable {
+	return m.nextStep
 }
 
 // GetOrganizationId gets the organizationId property value. Organization ID (tenant boundary)
@@ -755,6 +773,12 @@ func (m *Application) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 		}
 	}
 	{
+		err := writer.WriteObjectValue("nextStep", m.GetNextStep())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("organizationId", m.GetOrganizationId())
 		if err != nil {
 			return err
@@ -939,6 +963,11 @@ func (m *Application) SetLeadId(value *string) {
 	m.leadId = value
 }
 
+// SetNextStep sets the nextStep property value. The nextStep property
+func (m *Application) SetNextStep(value ApplicationNextStepable) {
+	m.nextStep = value
+}
+
 // SetOrganizationId sets the organizationId property value. Organization ID (tenant boundary)
 func (m *Application) SetOrganizationId(value *string) {
 	m.organizationId = value
@@ -1014,6 +1043,7 @@ type Applicationable interface {
 	GetLastDialerOutcome() *Application_lastDialerOutcome
 	GetLastSectionKey() *string
 	GetLeadId() *string
+	GetNextStep() ApplicationNextStepable
 	GetOrganizationId() *string
 	GetProductId() *string
 	GetPublicEditUnlockedAt() Application_publicEditUnlockedAtable
@@ -1046,6 +1076,7 @@ type Applicationable interface {
 	SetLastDialerOutcome(value *Application_lastDialerOutcome)
 	SetLastSectionKey(value *string)
 	SetLeadId(value *string)
+	SetNextStep(value ApplicationNextStepable)
 	SetOrganizationId(value *string)
 	SetProductId(value *string)
 	SetPublicEditUnlockedAt(value Application_publicEditUnlockedAtable)

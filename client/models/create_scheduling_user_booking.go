@@ -14,6 +14,8 @@ type CreateSchedulingUserBooking struct {
 	attendeeEmail *string
 	// The attendeeName property
 	attendeeName *string
+	// The attendee's phone number. Required when the host calls the attendee (`attendeePhoneRequired`).
+	attendeePhone *string
 	// The attendee's IANA timezone
 	attendeeTimeZone *string
 	// The event type to book
@@ -61,6 +63,12 @@ func (m *CreateSchedulingUserBooking) GetAttendeeName() *string {
 	return m.attendeeName
 }
 
+// GetAttendeePhone gets the attendeePhone property value. The attendee's phone number. Required when the host calls the attendee (`attendeePhoneRequired`).
+// returns a *string when successful
+func (m *CreateSchedulingUserBooking) GetAttendeePhone() *string {
+	return m.attendeePhone
+}
+
 // GetAttendeeTimeZone gets the attendeeTimeZone property value. The attendee's IANA timezone
 // returns a *string when successful
 func (m *CreateSchedulingUserBooking) GetAttendeeTimeZone() *string {
@@ -94,6 +102,16 @@ func (m *CreateSchedulingUserBooking) GetFieldDeserializers() map[string]func(i8
 		}
 		if val != nil {
 			m.SetAttendeeName(val)
+		}
+		return nil
+	}
+	res["attendeePhone"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAttendeePhone(val)
 		}
 		return nil
 	}
@@ -221,6 +239,12 @@ func (m *CreateSchedulingUserBooking) Serialize(writer i878a80d2330e89d26896388a
 		}
 	}
 	{
+		err := writer.WriteStringValue("attendeePhone", m.GetAttendeePhone())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("attendeeTimeZone", m.GetAttendeeTimeZone())
 		if err != nil {
 			return err
@@ -286,6 +310,11 @@ func (m *CreateSchedulingUserBooking) SetAttendeeName(value *string) {
 	m.attendeeName = value
 }
 
+// SetAttendeePhone sets the attendeePhone property value. The attendee's phone number. Required when the host calls the attendee (`attendeePhoneRequired`).
+func (m *CreateSchedulingUserBooking) SetAttendeePhone(value *string) {
+	m.attendeePhone = value
+}
+
 // SetAttendeeTimeZone sets the attendeeTimeZone property value. The attendee's IANA timezone
 func (m *CreateSchedulingUserBooking) SetAttendeeTimeZone(value *string) {
 	m.attendeeTimeZone = value
@@ -326,6 +355,7 @@ type CreateSchedulingUserBookingable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAttendeeEmail() *string
 	GetAttendeeName() *string
+	GetAttendeePhone() *string
 	GetAttendeeTimeZone() *string
 	GetEventTypeId() *string
 	GetGuests() []string
@@ -335,6 +365,7 @@ type CreateSchedulingUserBookingable interface {
 	GetUserId() *string
 	SetAttendeeEmail(value *string)
 	SetAttendeeName(value *string)
+	SetAttendeePhone(value *string)
 	SetAttendeeTimeZone(value *string)
 	SetEventTypeId(value *string)
 	SetGuests(value []string)

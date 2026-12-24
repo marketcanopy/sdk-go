@@ -34,7 +34,7 @@ type SchedulingBooking struct {
 	hostName *string
 	// The hosts property
 	hosts []SchedulingBookingPersonable
-	// Human-readable meeting location
+	// The join link, the address, or the phone number to call; see `hostingKind`
 	location *string
 	// Conference URL for the meeting
 	meetingUrl *string
@@ -356,7 +356,7 @@ func (m *SchedulingBooking) GetHosts() []SchedulingBookingPersonable {
 	return m.hosts
 }
 
-// GetLocation gets the location property value. Human-readable meeting location
+// GetLocation gets the location property value. The join link, the address, or the phone number to call; see `hostingKind`
 // returns a *string when successful
 func (m *SchedulingBooking) GetLocation() *string {
 	return m.location
@@ -602,7 +602,7 @@ func (m *SchedulingBooking) SetHosts(value []SchedulingBookingPersonable) {
 	m.hosts = value
 }
 
-// SetLocation sets the location property value. Human-readable meeting location
+// SetLocation sets the location property value. The join link, the address, or the phone number to call; see `hostingKind`
 func (m *SchedulingBooking) SetLocation(value *string) {
 	m.location = value
 }

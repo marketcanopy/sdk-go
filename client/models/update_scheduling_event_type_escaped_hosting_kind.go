@@ -8,10 +8,12 @@ type UpdateSchedulingEventType_hostingKind int
 const (
 	MARKET_CANOPY_UPDATESCHEDULINGEVENTTYPE_HOSTINGKIND UpdateSchedulingEventType_hostingKind = iota
 	CAL_CONFERENCING_UPDATESCHEDULINGEVENTTYPE_HOSTINGKIND
+	IN_PERSON_UPDATESCHEDULINGEVENTTYPE_HOSTINGKIND
+	PHONE_UPDATESCHEDULINGEVENTTYPE_HOSTINGKIND
 )
 
 func (i UpdateSchedulingEventType_hostingKind) String() string {
-	return []string{"market_canopy", "cal_conferencing"}[i]
+	return []string{"market_canopy", "cal_conferencing", "in_person", "phone"}[i]
 }
 
 func ParseUpdateSchedulingEventType_hostingKind(v string) (any, error) {
@@ -21,6 +23,10 @@ func ParseUpdateSchedulingEventType_hostingKind(v string) (any, error) {
 		result = MARKET_CANOPY_UPDATESCHEDULINGEVENTTYPE_HOSTINGKIND
 	case "cal_conferencing":
 		result = CAL_CONFERENCING_UPDATESCHEDULINGEVENTTYPE_HOSTINGKIND
+	case "in_person":
+		result = IN_PERSON_UPDATESCHEDULINGEVENTTYPE_HOSTINGKIND
+	case "phone":
+		result = PHONE_UPDATESCHEDULINGEVENTTYPE_HOSTINGKIND
 	default:
 		return nil, nil
 	}
