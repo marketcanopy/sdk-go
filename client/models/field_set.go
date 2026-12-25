@@ -27,6 +27,8 @@ type FieldSet struct {
 	createdBy *string
 	// The description property
 	description *string
+	// Set to offer filling in the form from uploaded documents. Absent means the form is only filled in by hand.
+	documentIntake FieldSetDocumentIntakeable
 	// Entity type this FieldSet applies to (null = general/any)
 	entityType *FieldSet_entityType
 	// The groups property
@@ -132,6 +134,12 @@ func (m *FieldSet) GetDescription() *string {
 	return m.description
 }
 
+// GetDocumentIntake gets the documentIntake property value. Set to offer filling in the form from uploaded documents. Absent means the form is only filled in by hand.
+// returns a FieldSetDocumentIntakeable when successful
+func (m *FieldSet) GetDocumentIntake() FieldSetDocumentIntakeable {
+	return m.documentIntake
+}
+
 // GetEntityType gets the entityType property value. Entity type this FieldSet applies to (null = general/any)
 // returns a *FieldSet_entityType when successful
 func (m *FieldSet) GetEntityType() *FieldSet_entityType {
@@ -225,6 +233,16 @@ func (m *FieldSet) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896
 		}
 		if val != nil {
 			m.SetDescription(val)
+		}
+		return nil
+	}
+	res["documentIntake"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateFieldSetDocumentIntakeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDocumentIntake(val.(FieldSetDocumentIntakeable))
 		}
 		return nil
 	}
@@ -567,6 +585,12 @@ func (m *FieldSet) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 			return err
 		}
 	}
+	{
+		err := writer.WriteObjectValue("documentIntake", m.GetDocumentIntake())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetEntityType() != nil {
 		cast := (*m.GetEntityType()).String()
 		err := writer.WriteStringValue("entityType", &cast)
@@ -743,6 +767,11 @@ func (m *FieldSet) SetDescription(value *string) {
 	m.description = value
 }
 
+// SetDocumentIntake sets the documentIntake property value. Set to offer filling in the form from uploaded documents. Absent means the form is only filled in by hand.
+func (m *FieldSet) SetDocumentIntake(value FieldSetDocumentIntakeable) {
+	m.documentIntake = value
+}
+
 // SetEntityType sets the entityType property value. Entity type this FieldSet applies to (null = general/any)
 func (m *FieldSet) SetEntityType(value *FieldSet_entityType) {
 	m.entityType = value
@@ -834,6 +863,7 @@ type FieldSetable interface {
 	GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetCreatedBy() *string
 	GetDescription() *string
+	GetDocumentIntake() FieldSetDocumentIntakeable
 	GetEntityType() *FieldSet_entityType
 	GetGroups() []FieldSetGroupable
 	GetId() *string
@@ -858,6 +888,7 @@ type FieldSetable interface {
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetCreatedBy(value *string)
 	SetDescription(value *string)
+	SetDocumentIntake(value FieldSetDocumentIntakeable)
 	SetEntityType(value *FieldSet_entityType)
 	SetGroups(value []FieldSetGroupable)
 	SetId(value *string)

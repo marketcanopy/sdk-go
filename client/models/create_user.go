@@ -16,6 +16,8 @@ type CreateUser struct {
 	faxNumber *string
 	// The firstName property
 	firstName *string
+	// Invite the person to set their own password, by email, by text to `mobile`, or both. Give this or `password`, not both.
+	inviteChannels []CreateUser_inviteChannels
 	// Job title shown after the name in outbound emails (e.g. "Producer").
 	jobTitle *string
 	// The lastName property
@@ -26,7 +28,7 @@ type CreateUser struct {
 	mobile *string
 	// Office ID this user belongs to (ref: Office)
 	officeId *string
-	// Min 8 chars, must contain uppercase, lowercase, number, and special char
+	// The password to set now. Min 8 chars, must contain uppercase, lowercase, number, and special char. Give this or `inviteChannels`, not both.
 	password *string
 	// The phone property
 	phone *string
@@ -100,6 +102,22 @@ func (m *CreateUser) GetFieldDeserializers() map[string]func(i878a80d2330e89d268
 		}
 		if val != nil {
 			m.SetFirstName(val)
+		}
+		return nil
+	}
+	res["inviteChannels"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfEnumValues(ParseCreateUser_inviteChannels)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]CreateUser_inviteChannels, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*CreateUser_inviteChannels))
+				}
+			}
+			m.SetInviteChannels(res)
 		}
 		return nil
 	}
@@ -202,6 +220,12 @@ func (m *CreateUser) GetFirstName() *string {
 	return m.firstName
 }
 
+// GetInviteChannels gets the inviteChannels property value. Invite the person to set their own password, by email, by text to `mobile`, or both. Give this or `password`, not both.
+// returns a []CreateUser_inviteChannels when successful
+func (m *CreateUser) GetInviteChannels() []CreateUser_inviteChannels {
+	return m.inviteChannels
+}
+
 // GetJobTitle gets the jobTitle property value. Job title shown after the name in outbound emails (e.g. "Producer").
 // returns a *string when successful
 func (m *CreateUser) GetJobTitle() *string {
@@ -232,7 +256,7 @@ func (m *CreateUser) GetOfficeId() *string {
 	return m.officeId
 }
 
-// GetPassword gets the password property value. Min 8 chars, must contain uppercase, lowercase, number, and special char
+// GetPassword gets the password property value. The password to set now. Min 8 chars, must contain uppercase, lowercase, number, and special char. Give this or `inviteChannels`, not both.
 // returns a *string when successful
 func (m *CreateUser) GetPassword() *string {
 	return m.password
@@ -272,6 +296,12 @@ func (m *CreateUser) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c
 	}
 	{
 		err := writer.WriteStringValue("firstName", m.GetFirstName())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetInviteChannels() != nil {
+		err := writer.WriteCollectionOfStringValues("inviteChannels", SerializeCreateUser_inviteChannels(m.GetInviteChannels()))
 		if err != nil {
 			return err
 		}
@@ -360,6 +390,11 @@ func (m *CreateUser) SetFirstName(value *string) {
 	m.firstName = value
 }
 
+// SetInviteChannels sets the inviteChannels property value. Invite the person to set their own password, by email, by text to `mobile`, or both. Give this or `password`, not both.
+func (m *CreateUser) SetInviteChannels(value []CreateUser_inviteChannels) {
+	m.inviteChannels = value
+}
+
 // SetJobTitle sets the jobTitle property value. Job title shown after the name in outbound emails (e.g. "Producer").
 func (m *CreateUser) SetJobTitle(value *string) {
 	m.jobTitle = value
@@ -385,7 +420,7 @@ func (m *CreateUser) SetOfficeId(value *string) {
 	m.officeId = value
 }
 
-// SetPassword sets the password property value. Min 8 chars, must contain uppercase, lowercase, number, and special char
+// SetPassword sets the password property value. The password to set now. Min 8 chars, must contain uppercase, lowercase, number, and special char. Give this or `inviteChannels`, not both.
 func (m *CreateUser) SetPassword(value *string) {
 	m.password = value
 }
@@ -411,6 +446,7 @@ type CreateUserable interface {
 	GetEmail() *string
 	GetFaxNumber() *string
 	GetFirstName() *string
+	GetInviteChannels() []CreateUser_inviteChannels
 	GetJobTitle() *string
 	GetLastName() *string
 	GetMiddleName() *string
@@ -423,6 +459,7 @@ type CreateUserable interface {
 	SetEmail(value *string)
 	SetFaxNumber(value *string)
 	SetFirstName(value *string)
+	SetInviteChannels(value []CreateUser_inviteChannels)
 	SetJobTitle(value *string)
 	SetLastName(value *string)
 	SetMiddleName(value *string)

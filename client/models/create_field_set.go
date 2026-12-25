@@ -14,6 +14,8 @@ type CreateFieldSet struct {
 	conditions []FieldSetConditionRuleDtoable
 	// The description property
 	description *string
+	// Set to offer filling in the form from uploaded documents (ADR 0764).
+	documentIntake FieldSetDocumentIntakeDtoable
 	// Entity type this FieldSet applies to (null = general/any)
 	entityType *CreateFieldSet_entityType
 	// The groups property
@@ -73,6 +75,12 @@ func (m *CreateFieldSet) GetDescription() *string {
 	return m.description
 }
 
+// GetDocumentIntake gets the documentIntake property value. Set to offer filling in the form from uploaded documents (ADR 0764).
+// returns a FieldSetDocumentIntakeDtoable when successful
+func (m *CreateFieldSet) GetDocumentIntake() FieldSetDocumentIntakeDtoable {
+	return m.documentIntake
+}
+
 // GetEntityType gets the entityType property value. Entity type this FieldSet applies to (null = general/any)
 // returns a *CreateFieldSet_entityType when successful
 func (m *CreateFieldSet) GetEntityType() *CreateFieldSet_entityType {
@@ -106,6 +114,16 @@ func (m *CreateFieldSet) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		if val != nil {
 			m.SetDescription(val)
+		}
+		return nil
+	}
+	res["documentIntake"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateFieldSetDocumentIntakeDtoFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDocumentIntake(val.(FieldSetDocumentIntakeDtoable))
 		}
 		return nil
 	}
@@ -332,6 +350,12 @@ func (m *CreateFieldSet) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 			return err
 		}
 	}
+	{
+		err := writer.WriteObjectValue("documentIntake", m.GetDocumentIntake())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetEntityType() != nil {
 		cast := (*m.GetEntityType()).String()
 		err := writer.WriteStringValue("entityType", &cast)
@@ -448,6 +472,11 @@ func (m *CreateFieldSet) SetDescription(value *string) {
 	m.description = value
 }
 
+// SetDocumentIntake sets the documentIntake property value. Set to offer filling in the form from uploaded documents (ADR 0764).
+func (m *CreateFieldSet) SetDocumentIntake(value FieldSetDocumentIntakeDtoable) {
+	m.documentIntake = value
+}
+
 // SetEntityType sets the entityType property value. Entity type this FieldSet applies to (null = general/any)
 func (m *CreateFieldSet) SetEntityType(value *CreateFieldSet_entityType) {
 	m.entityType = value
@@ -508,6 +537,7 @@ type CreateFieldSetable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetConditions() []FieldSetConditionRuleDtoable
 	GetDescription() *string
+	GetDocumentIntake() FieldSetDocumentIntakeDtoable
 	GetEntityType() *CreateFieldSet_entityType
 	GetGroups() []FieldSetGroupDtoable
 	GetIsTemplate() *bool
@@ -521,6 +551,7 @@ type CreateFieldSetable interface {
 	GetStatus() *CreateFieldSet_status
 	SetConditions(value []FieldSetConditionRuleDtoable)
 	SetDescription(value *string)
+	SetDocumentIntake(value FieldSetDocumentIntakeDtoable)
 	SetEntityType(value *CreateFieldSet_entityType)
 	SetGroups(value []FieldSetGroupDtoable)
 	SetIsTemplate(value *bool)

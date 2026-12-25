@@ -12,6 +12,8 @@ type CheckoutSettings struct {
 	additionalData map[string]any
 	// Embed payment on the single-step page. Only honored when singleStep is on and the product is instant-issue with a price known before pay (premiumType fixed or formula); otherwise the standard post-application payment step is used.
 	inlinePayment *bool
+	// Set to false to show the quote without taking a payment, even when the storefront takes payments. An agent follows up instead (ADR 0763).
+	onlinePayment *bool
 	// Render contact + all dynamic sections on a single page with one Submit, instead of the step-per-section wizard.
 	singleStep *bool
 }
@@ -49,6 +51,16 @@ func (m *CheckoutSettings) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["onlinePayment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOnlinePayment(val)
+		}
+		return nil
+	}
 	res["singleStep"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -68,6 +80,12 @@ func (m *CheckoutSettings) GetInlinePayment() *bool {
 	return m.inlinePayment
 }
 
+// GetOnlinePayment gets the onlinePayment property value. Set to false to show the quote without taking a payment, even when the storefront takes payments. An agent follows up instead (ADR 0763).
+// returns a *bool when successful
+func (m *CheckoutSettings) GetOnlinePayment() *bool {
+	return m.onlinePayment
+}
+
 // GetSingleStep gets the singleStep property value. Render contact + all dynamic sections on a single page with one Submit, instead of the step-per-section wizard.
 // returns a *bool when successful
 func (m *CheckoutSettings) GetSingleStep() *bool {
@@ -78,6 +96,12 @@ func (m *CheckoutSettings) GetSingleStep() *bool {
 func (m *CheckoutSettings) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteBoolValue("inlinePayment", m.GetInlinePayment())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("onlinePayment", m.GetOnlinePayment())
 		if err != nil {
 			return err
 		}
@@ -107,6 +131,11 @@ func (m *CheckoutSettings) SetInlinePayment(value *bool) {
 	m.inlinePayment = value
 }
 
+// SetOnlinePayment sets the onlinePayment property value. Set to false to show the quote without taking a payment, even when the storefront takes payments. An agent follows up instead (ADR 0763).
+func (m *CheckoutSettings) SetOnlinePayment(value *bool) {
+	m.onlinePayment = value
+}
+
 // SetSingleStep sets the singleStep property value. Render contact + all dynamic sections on a single page with one Submit, instead of the step-per-section wizard.
 func (m *CheckoutSettings) SetSingleStep(value *bool) {
 	m.singleStep = value
@@ -116,7 +145,9 @@ type CheckoutSettingsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetInlinePayment() *bool
+	GetOnlinePayment() *bool
 	GetSingleStep() *bool
 	SetInlinePayment(value *bool)
+	SetOnlinePayment(value *bool)
 	SetSingleStep(value *bool)
 }

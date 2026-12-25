@@ -14,6 +14,8 @@ type RenewalLeadDays struct {
 	billingLeadDays *float64
 	// Days before the policy expiration date by which the carrier must be told to cancel a policy that is not renewing (its notice to the obligee). Unset inherits from the template; with neither, there is no such deadline.
 	carrierCancelNoticeDays *float64
+	// How many times a declined renewal card is charged again (1, 3 and 7 days after each decline), counting every declined attempt for the term; 0 retries none. Never on or after the day the carrier must be told to cancel. Unset inherits from the template, then 3.
+	declineRetryLimit *float64
 	// Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
 	noticeLeadDays *float64
 	// Days before the policy expiration date that a customer with no card on file is asked to pay by, in the renewal reminder. Unset inherits from the template, then uses the charge day (billingLeadDays).
@@ -51,6 +53,12 @@ func (m *RenewalLeadDays) GetCarrierCancelNoticeDays() *float64 {
 	return m.carrierCancelNoticeDays
 }
 
+// GetDeclineRetryLimit gets the declineRetryLimit property value. How many times a declined renewal card is charged again (1, 3 and 7 days after each decline), counting every declined attempt for the term; 0 retries none. Never on or after the day the carrier must be told to cancel. Unset inherits from the template, then 3.
+// returns a *float64 when successful
+func (m *RenewalLeadDays) GetDeclineRetryLimit() *float64 {
+	return m.declineRetryLimit
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *RenewalLeadDays) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -72,6 +80,16 @@ func (m *RenewalLeadDays) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		if val != nil {
 			m.SetCarrierCancelNoticeDays(val)
+		}
+		return nil
+	}
+	res["declineRetryLimit"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDeclineRetryLimit(val)
 		}
 		return nil
 	}
@@ -125,6 +143,12 @@ func (m *RenewalLeadDays) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 		}
 	}
 	{
+		err := writer.WriteFloat64Value("declineRetryLimit", m.GetDeclineRetryLimit())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteFloat64Value("noticeLeadDays", m.GetNoticeLeadDays())
 		if err != nil {
 			return err
@@ -160,6 +184,11 @@ func (m *RenewalLeadDays) SetCarrierCancelNoticeDays(value *float64) {
 	m.carrierCancelNoticeDays = value
 }
 
+// SetDeclineRetryLimit sets the declineRetryLimit property value. How many times a declined renewal card is charged again (1, 3 and 7 days after each decline), counting every declined attempt for the term; 0 retries none. Never on or after the day the carrier must be told to cancel. Unset inherits from the template, then 3.
+func (m *RenewalLeadDays) SetDeclineRetryLimit(value *float64) {
+	m.declineRetryLimit = value
+}
+
 // SetNoticeLeadDays sets the noticeLeadDays property value. Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
 func (m *RenewalLeadDays) SetNoticeLeadDays(value *float64) {
 	m.noticeLeadDays = value
@@ -175,10 +204,12 @@ type RenewalLeadDaysable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetBillingLeadDays() *float64
 	GetCarrierCancelNoticeDays() *float64
+	GetDeclineRetryLimit() *float64
 	GetNoticeLeadDays() *float64
 	GetPayByLeadDays() *float64
 	SetBillingLeadDays(value *float64)
 	SetCarrierCancelNoticeDays(value *float64)
+	SetDeclineRetryLimit(value *float64)
 	SetNoticeLeadDays(value *float64)
 	SetPayByLeadDays(value *float64)
 }

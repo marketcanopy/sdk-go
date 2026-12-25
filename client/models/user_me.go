@@ -37,6 +37,8 @@ type UserMe struct {
 	homeOrganization UserHomeOrganizationable
 	// User ID
 	id *string
+	// Only in the answer to `POST /users` with `inviteChannels`: whether each invite went out.
+	invites []InviteDeliveryable
 	// Whether this user is the primary administrator of the active organization.
 	isPrimaryAdmin *bool
 	// Job title shown after the name in outbound emails
@@ -294,6 +296,22 @@ func (m *UserMe) GetFieldDeserializers() map[string]func(i878a80d2330e89d2689638
 		}
 		return nil
 	}
+	res["invites"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateInviteDeliveryFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]InviteDeliveryable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InviteDeliveryable)
+				}
+			}
+			m.SetInvites(res)
+		}
+		return nil
+	}
 	res["isPrimaryAdmin"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -531,6 +549,12 @@ func (m *UserMe) GetId() *string {
 	return m.id
 }
 
+// GetInvites gets the invites property value. Only in the answer to `POST /users` with `inviteChannels`: whether each invite went out.
+// returns a []InviteDeliveryable when successful
+func (m *UserMe) GetInvites() []InviteDeliveryable {
+	return m.invites
+}
+
 // GetIsPrimaryAdmin gets the isPrimaryAdmin property value. Whether this user is the primary administrator of the active organization.
 // returns a *bool when successful
 func (m *UserMe) GetIsPrimaryAdmin() *bool {
@@ -734,6 +758,18 @@ func (m *UserMe) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c
 	}
 	{
 		err := writer.WriteStringValue("id", m.GetId())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetInvites() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetInvites()))
+		for i, v := range m.GetInvites() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("invites", cast)
 		if err != nil {
 			return err
 		}
@@ -951,6 +987,11 @@ func (m *UserMe) SetId(value *string) {
 	m.id = value
 }
 
+// SetInvites sets the invites property value. Only in the answer to `POST /users` with `inviteChannels`: whether each invite went out.
+func (m *UserMe) SetInvites(value []InviteDeliveryable) {
+	m.invites = value
+}
+
 // SetIsPrimaryAdmin sets the isPrimaryAdmin property value. Whether this user is the primary administrator of the active organization.
 func (m *UserMe) SetIsPrimaryAdmin(value *bool) {
 	m.isPrimaryAdmin = value
@@ -1072,6 +1113,7 @@ type UserMeable interface {
 	GetFirstName() *string
 	GetHomeOrganization() UserHomeOrganizationable
 	GetId() *string
+	GetInvites() []InviteDeliveryable
 	GetIsPrimaryAdmin() *bool
 	GetJobTitle() *string
 	GetLanguage() *string
@@ -1106,6 +1148,7 @@ type UserMeable interface {
 	SetFirstName(value *string)
 	SetHomeOrganization(value UserHomeOrganizationable)
 	SetId(value *string)
+	SetInvites(value []InviteDeliveryable)
 	SetIsPrimaryAdmin(value *bool)
 	SetJobTitle(value *string)
 	SetLanguage(value *string)

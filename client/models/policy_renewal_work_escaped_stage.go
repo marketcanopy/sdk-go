@@ -13,10 +13,12 @@ const (
 	RENEWED_POLICYRENEWALWORK_STAGE
 	LOST_POLICYRENEWALWORK_STAGE
 	NOT_RENEWING_POLICYRENEWALWORK_STAGE
+	CANCELLATION_PENDING_POLICYRENEWALWORK_STAGE
+	CANCELED_POLICYRENEWALWORK_STAGE
 )
 
 func (i PolicyRenewalWork_stage) String() string {
-	return []string{"not_started", "in_progress", "remarketing", "waiting_on_client", "renewed", "lost", "not_renewing"}[i]
+	return []string{"not_started", "in_progress", "remarketing", "waiting_on_client", "renewed", "lost", "not_renewing", "cancellation_pending", "canceled"}[i]
 }
 
 func ParsePolicyRenewalWork_stage(v string) (any, error) {
@@ -36,6 +38,10 @@ func ParsePolicyRenewalWork_stage(v string) (any, error) {
 		result = LOST_POLICYRENEWALWORK_STAGE
 	case "not_renewing":
 		result = NOT_RENEWING_POLICYRENEWALWORK_STAGE
+	case "cancellation_pending":
+		result = CANCELLATION_PENDING_POLICYRENEWALWORK_STAGE
+	case "canceled":
+		result = CANCELED_POLICYRENEWALWORK_STAGE
 	default:
 		return nil, nil
 	}
